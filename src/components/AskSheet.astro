@@ -1,0 +1,175 @@
+---
+/**
+ * Ask Min: the site assistant as a sheet (Doop AskSheet). A 440px side sheet
+ * from the right at ≥640px, a 92% bottom sheet with a drag handle below; a 10%
+ * scrim behind. Rendered on every page by Base, inside a transition:persist
+ * wrapper so a conversation survives ClientRouter navigations. Behaviour lives
+ * in scripts/ask/. No <form>: a submit would be intercepted by the ClientRouter.
+ *
+ * The dialog keeps id="chat-panel" (triggers point aria-controls at it) and the
+ * composer keeps id="chat-input" (global.css pins it to 16px on iOS).
+ *
+ * This block also styles the bubbles, chips, typing dots and composer that the
+ * Home preview renders, since this component is on every page.
+ */
+import { getCollection } from "astro:content";
+import OwlMark from "./OwlMark.astro";
+import PromptChip from "./PromptChip.astro";
+
+// Labels for source pills: an on-site URL in an answer becomes "<label> ↗".
+const routes: Record<string, string> = {
+  "/": "Home",
+  "/projects": "Work",
+  "/writing": "Writing",
+  "/lab": "Lab",
+  "/resume": "Résumé",
+  "/privacy": "Privacy notice",
+  "/policy": "Use policy",
+  "/stack": "Stack",
+};
+for (const p of await getCollection("projects")) routes[`/projects/${p.id}`] = `${p.data.title} case study`;
+for (const w of await getCollection("writing", (e) => !e.data.draft)) routes[`/writing/${w.id}`] = w.data.title;
+---
+<div id="chat-assistant" transition:persist>
+  <div class="scrim" data-ask-scrim hidden></div>
+  <aside id="chat-panel" class="ask" role="dialog" aria-modal="true" aria-labelledby="ask-title" data-open="false" hidden>
+    <span class="ask__grab" aria-hidden="true"></span>
+    <header class="ask__head">
+      <OwlMark size="md" decorative />
+      <div class="ask__ttl">
+        <b id="ask-title">Ask Min <span lang="my">မေးကြည့်ပါ</span></b>
+        <span class="ask__sub" data-ask-status>Answers come from this site</span>
+      </div>
+      <button type="button" class="ask__ic" aria-label="Clear conversation" data-ask-clear><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+      <button type="button" class="ask__ic" aria-label="Close" data-ask-close><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg></button>
+    </header>
+    <div class="ask__thread" data-ask-thread role="log" aria-live="polite">
+      <p class="ask__day">Today</p>
+    </div>
+    <footer class="ask__foot">
+      <div class="ask__chips">
+        <PromptChip label="What is he building now?" />
+        <PromptChip label="What did he build at KBZ?" />
+        <PromptChip label="Show me the Lab" />
+      </div>
+      <div class="cmp ask__cmp">
+        <textarea id="chat-input" rows="1" placeholder="Ask anything about Min…" enterkeyhint="send" autocomplete="off" aria-label="Ask a question"></textarea>
+        <span class="cmp__note" aria-hidden="true">Esc to close</span>
+        <button class="cmp__send" id="chat-send" type="button" aria-label="Send"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 11.5v-9M3 6.5l4-4 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+      </div>
+    </footer>
+  </aside>
+  <script type="application/json" id="ask-routes" set:html={JSON.stringify(routes)} />
+</div>
+
+<script>
+  import "../scripts/ask/index";
+</script>
+
+<style is:global>
+  /* ── Thread pieces, shared with Home's preview ─────────────────────────── */
+  @keyframes bubcaret{50%{opacity:0}}
+  .bub {max-width:78%;display:flex;flex-direction:column;gap:4px;align-self:flex-start;font-family:var(--font-sans)}
+  .bub__t {margin:0;padding:10px 14px;border-radius:18px 18px 18px 6px;background:var(--color-raised);color:var(--color-ink);font-size:var(--text-sm);line-height:1.5;box-shadow:0 0 0 1px var(--color-line);white-space:pre-wrap;overflow-wrap:anywhere}
+  .bub__t:empty {display:none}
+  .bub[data-from="visitor"] {align-self:flex-end}
+  .bub[data-from="visitor"] .bub__t {border-radius:18px 18px 6px 18px;background:var(--color-enamel);color:#fff;box-shadow:none}
+  .bub[data-from="quote"] .bub__t {font:600 var(--text-base)/1.45 var(--font-display);border-left:3px solid var(--color-milktea);border-radius:6px 18px 18px 6px}
+  .bub__who {font:500 11px/1.2 var(--font-mono);color:var(--color-ink-faint);padding:0 6px}
+  .bub[data-from="visitor"] .bub__who {text-align:right}
+  .bub[data-state="streaming"] .bub__t::after {content:"";display:inline-block;width:7px;height:14px;margin-left:3px;vertical-align:-2px;border-radius:1px;background:var(--color-accent);animation:bubcaret .9s steps(2) infinite}
+
+  .chip {display:inline-flex;align-items:center;flex:none;height:30px;padding:0 12px;border:0;border-radius:var(--radius-pill);background:var(--color-raised);box-shadow:0 0 0 1px var(--color-line);color:var(--color-ink-muted);font:500 13px/1 var(--font-sans);cursor:pointer;white-space:nowrap;transition:color .15s,box-shadow .15s,transform .12s var(--ease-out)}
+  .chip:active {transform:scale(.97)}
+  .chip:focus-visible {outline:2px solid var(--color-accent);outline-offset:2px;color:var(--color-ink)}
+
+  @keyframes typdot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-3px);opacity:1}}
+  .typing {display:flex;gap:4px;align-self:flex-start;padding:12px 14px;border-radius:18px 18px 18px 6px;background:var(--color-raised);box-shadow:0 0 0 1px var(--color-line)}
+  .typing i {width:6px;height:6px;border-radius:50%;background:var(--color-ink-faint);animation:typdot 1.2s ease-in-out infinite}
+  .typing i:nth-child(2) {animation-delay:.15s}
+  .typing i:nth-child(3) {animation-delay:.3s}
+
+  .cmp {display:flex;align-items:center;gap:12px;height:48px;padding:0 6px 0 16px;border:0;border-radius:var(--radius-pill);background:var(--color-raised);box-shadow:0 0 0 1px var(--color-line),0 6px 20px -14px rgba(0,0,0,.25);font-family:var(--font-sans)}
+  .cmp__note {font:500 11px/1 var(--font-mono);color:var(--color-ink-faint);white-space:nowrap}
+  .cmp__send {display:grid;place-items:center;flex:none;width:36px;height:36px;border:0;border-radius:50%;background:var(--color-accent);color:var(--color-on-accent);cursor:pointer;transition:transform .12s var(--ease-out),opacity .15s}
+
+  .src {display:inline-flex;align-items:center;gap:6px;align-self:flex-start;max-width:100%;height:26px;padding:0 10px;margin:-2px 0 2px 2px;border-radius:var(--radius-pill);background:var(--color-raised);box-shadow:0 0 0 1px var(--color-line);font:500 12px/1 var(--font-sans);color:var(--color-ink);text-decoration:none;transition:box-shadow .15s}
+  .src span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .src svg {flex:none;color:var(--color-accent);transition:transform .2s var(--ease-out)}
+  .src:focus-visible {outline:2px solid var(--color-accent);outline-offset:2px}
+
+  @media (hover:hover) and (pointer:fine) {
+    .chip:hover {color:var(--color-ink);box-shadow:0 0 0 1px var(--color-ink-faint)}
+    .src:hover {box-shadow:0 0 0 1px var(--color-ink-faint)}
+    .src:hover svg {transform:translate(2px,-2px)}
+    .ask__ic:hover {background:var(--color-surface);color:var(--color-ink)}
+  }
+  @media (max-width:639.98px) {
+    .cmp__note {display:none}
+  }
+
+  /* ── The sheet ─────────────────────────────────────────────────────────── */
+  .scrim {position:fixed;inset:0;z-index:50;background:color-mix(in srgb,var(--color-ink) 10%,transparent);opacity:0;transition:opacity .3s cubic-bezier(.32,.72,0,1)}
+  .ask {position:fixed;z-index:51;display:flex;flex-direction:column;background:var(--color-ground);font-family:var(--font-sans);box-shadow:0 0 0 1px var(--color-line),0 24px 60px -20px rgba(0,0,0,.35)}
+  .scrim[data-open="true"] {opacity:1}
+
+  /* Side sheet (≥640px): floats 12px in from the right; short slide. */
+  .ask {top:12px;right:12px;bottom:12px;width:440px;max-width:calc(100vw - 24px);border-radius:var(--radius-lg);transform:translateX(calc(100% + 24px));opacity:0;transition:transform .3s cubic-bezier(.32,.72,0,1),opacity .2s ease}
+  .ask[data-open="true"] {transform:none;opacity:1}
+  .ask[data-open="false"] {transition-duration:.24s,.16s}
+
+  .ask__grab {display:none}
+  .ask__head {display:flex;align-items:center;gap:12px;padding:16px 16px 14px 18px;border-bottom:1px solid var(--color-line)}
+  .ask__ttl {display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+  .ask__ttl b {display:flex;align-items:baseline;gap:8px;font-size:var(--text-base);font-weight:600;letter-spacing:-.01em;color:var(--color-ink)}
+  .ask__ttl b span {font:400 14px/1.4 var(--font-myanmar-display);color:var(--color-accent);letter-spacing:0}
+  .ask__sub {font:500 11px/1 var(--font-mono);color:var(--color-ink-faint)}
+  .ask__ic {display:grid;place-items:center;flex:none;width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:var(--color-ink-muted);cursor:pointer;transition:background-color .15s,color .15s,transform .12s var(--ease-out)}
+  .ask__ic:active {transform:scale(.92)}
+  .ask__ic:focus-visible {outline:2px solid var(--color-accent);outline-offset:2px}
+  .ask__thread {flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:8px;padding:18px 16px}
+  .ask:focus {outline:none}
+  .ask__day {margin:0 0 6px;text-align:center;font:500 11px/1 var(--font-mono);color:var(--color-ink-faint)}
+  .ask__foot {display:flex;flex-direction:column;gap:10px;padding:12px 14px 14px;border-top:1px solid var(--color-line);background:var(--color-ground);border-radius:0 0 var(--radius-lg) var(--radius-lg)}
+  .ask__chips {display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:2px 14px}
+  .ask__chips::-webkit-scrollbar {display:none}
+
+  /* Composer: the textarea takes the placeholder's slot and grows to 120px. */
+  .ask__cmp {height:auto;min-height:48px;align-items:flex-end;padding:6px 6px 6px 16px;border-radius:24px;transition:box-shadow .15s}
+  .ask__cmp:focus-within {box-shadow:0 0 0 1.5px var(--color-accent),0 6px 20px -14px rgba(0,0,0,.25)}
+  .ask__cmp textarea {flex:1;min-width:0;align-self:center;max-height:120px;margin:0;padding:6px 0;border:0;outline:0;background:transparent;resize:none;font:400 var(--text-sm)/1.45 var(--font-sans);color:var(--color-ink)}
+  .ask__cmp textarea::placeholder {color:var(--color-ink-faint)}
+  .ask__cmp textarea:disabled {opacity:.6}
+  .ask__cmp .cmp__note {align-self:center}
+  .cmp__send:active {transform:scale(.92)}
+  .cmp__send:disabled {opacity:.45;cursor:default;transform:none}
+  .cmp__send:focus-visible {outline:2px solid var(--color-accent);outline-offset:2px}
+
+  /* Thinking: night eyes (set by the script) and pupils glancing side to side. */
+  @keyframes askthink{0%,100%{transform:translate(-1.5px,-1px)}50%{transform:translate(1.5px,-1px)}}
+  .ask[data-thinking] .owlm__pupils {animation:askthink 2.4s ease-in-out infinite}
+
+  /* Keyboard-initiated open/close (⌘K, Escape) never animates; doubled class beats the reduced-motion fade below. */
+  .ask.ask[data-instant], .scrim.scrim[data-instant] {transition:none}
+
+  /* Bottom sheet (<640px): edge-attached, the iOS sheet curve (Vaul), drag handle. */
+  @media (max-width:639.98px) {
+    .ask {top:auto;left:0;right:0;bottom:0;width:auto;max-width:none;height:92dvh;max-height:calc(100dvh - 12px);border-radius:24px 24px 0 0;opacity:1;transform:translateY(100%);transition:transform .5s cubic-bezier(.32,.72,0,1)}
+    .ask[data-open="false"] {transition-duration:.4s}
+    .scrim {transition-duration:.5s}
+    .ask__grab {display:block;flex:none;width:40px;height:5px;margin:8px auto 0;border-radius:3px;background:var(--color-surface-2)}
+    .ask__grab, .ask__head {touch-action:none}
+    .ask__head {padding-top:10px;cursor:grab}
+    .ask__foot {border-radius:0;padding-bottom:calc(14px + env(safe-area-inset-bottom, 0px))}
+  }
+
+  @media (prefers-reduced-motion:reduce) {
+    .ask, .ask[data-open="false"] {transform:none;transition:opacity .2s ease}
+    .ask[data-open="false"] {opacity:0}
+    .scrim {transition:opacity .2s ease}
+    .bub[data-state="streaming"] .bub__t::after, .ask[data-thinking] .owlm__pupils {animation:none}
+  }
+
+  /* While the sheet is open the page behind can't scroll (scripts/ask/sheet.ts). */
+  html.ask-locked {overflow:hidden}
+</style>

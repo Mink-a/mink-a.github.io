@@ -13,7 +13,7 @@ const options = [
 ] as const;
 ---
 {import.meta.env.DEV && (
-  <nav aria-label="Demo data" style="position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:90;display:flex;gap:2px;padding:3px;border-radius:999px;background:#e5e5e5;font:500 12px/1 system-ui,sans-serif">
+  <nav aria-label="Demo data" style="position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:40;display:flex;gap:2px;padding:3px;border-radius:999px;background:#e5e5e5;font:500 12px/1 system-ui,sans-serif">
     {options.map(([key, href, label]) => (
       <a href={href} aria-current={key === current ? "true" : undefined} style={`padding:6px 10px;border-radius:999px;text-decoration:none;${key === current ? "background:#fff;color:#111" : "color:#404040"}`}>{label}</a>
     ))}
