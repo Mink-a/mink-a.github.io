@@ -28,7 +28,7 @@ const formatter = new Intl.DateTimeFormat("en-US", {
           <p class="text-xs uppercase tracking-[0.16em] font-semibold text-ink-faint mb-3">
             {formatter.format(entry.data.pubDate)}
           </p>
-          <h3 class="h-3 mb-3 inline-flex items-center gap-2">
+          <h3 class="title-3 mb-3 inline-flex items-center gap-2">
             <span lang={burmeseLang(entry.data.title)} class="text-ink group-hover:text-accent transition-colors">{entry.data.title}</span>
             <span aria-hidden="true" class="text-ink-muted group-hover:text-accent group-hover:translate-x-0.5 transition-all">→</span>
           </h3>

@@ -219,14 +219,15 @@ img, svg {
   }
 }
 
-.h-2 {
+/* Not .h-2/.h-3: those are Tailwind height utilities (8px/12px) and would clip wrapped titles. */
+.title-2 {
   font-size: clamp(24px, 3.5vw, 32px);
   line-height: 1.15;
   letter-spacing: -0.02em;
   font-weight: 600;
 }
 
-.h-3 {
+.title-3 {
   font-size: 1.2rem;
   line-height: 1.3;
   letter-spacing: -0.01em;
