@@ -1,10 +1,12 @@
 /**
- * Thread rendering for the Ask sheet. Text only ever goes in via textContent,
- * so model output can't inject markup. Styles (`.bub*`) live in components/AskSheet.astro.
+ * Thread rendering for the Ask sheet. Text only ever goes in via text nodes
+ * (visitor bubbles as-is, assistant bubbles through ./rich.ts), so model output
+ * can't inject markup. Styles (`.bub*`) live in components/AskSheet.astro.
  *
  * DOM inserts use appendChild/insertBefore: the Workers types merged into this
  * project redeclare Element.append/after with HTMLRewriter signatures.
  */
+import { renderRich } from "./rich";
 import type { Source } from "./sources";
 
 export type From = "assistant" | "visitor";
@@ -25,16 +27,19 @@ export function renderBubble(from: From, text: string): HTMLElement {
   bubble.className = "bub";
   bubble.dataset.from = from;
   bubble.dataset.state = "done";
-  const p = document.createElement("p");
-  p.className = "bub__t";
-  p.textContent = text;
-  bubble.appendChild(p);
+  // Assistant text can hold paragraphs and lists, so its body is a <div>.
+  const body = document.createElement(from === "assistant" ? "div" : "p");
+  body.className = "bub__t";
+  bubble.appendChild(body);
+  setBubbleText(bubble, text);
   return bubble;
 }
 
 export function setBubbleText(bubble: HTMLElement, text: string): void {
-  const p = bubble.querySelector<HTMLElement>(".bub__t");
-  if (p) p.textContent = text;
+  const body = bubble.querySelector<HTMLElement>(".bub__t");
+  if (!body) return;
+  if (bubble.dataset.from === "assistant") body.replaceChildren(...renderRich(text));
+  else body.textContent = text;
 }
 
 export function setStreaming(bubble: HTMLElement, on: boolean): void {

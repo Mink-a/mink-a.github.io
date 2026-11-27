@@ -66,11 +66,23 @@ for (const w of await getCollection("writing", (e) => !e.data.draft)) routes[`/w
   /* ── Thread pieces ───────────────────────────────────────────────────── */
   @keyframes bubcaret{50%{opacity:0}}
   .bub {max-width:78%;display:flex;flex-direction:column;gap:4px;align-self:flex-start;font-family:var(--font-sans)}
-  .bub__t {margin:0;padding:10px 14px;border-radius:18px 18px 18px 6px;background:var(--color-raised);color:var(--color-ink);font-size:var(--text-sm);line-height:1.5;box-shadow:0 0 0 1px var(--color-line);white-space:pre-wrap;overflow-wrap:anywhere}
+  .bub__t {margin:0;padding:10px 14px;border-radius:18px 18px 18px 6px;background:var(--color-raised);color:var(--color-ink);font-size:var(--text-sm);line-height:1.5;box-shadow:0 0 0 1px var(--color-line);overflow-wrap:anywhere}
+  p.bub__t {white-space:pre-wrap}
+  /* Assistant replies (scripts/ask/rich.ts): tight paragraphs and lists. */
+  .bub__t > * {margin:0}
+  .bub__t > * + * {margin-top:8px}
+  .bub__t ul {padding-left:18px;list-style:disc}
+  .bub__t ol {padding-left:20px;list-style:decimal}
+  .bub__t li + li {margin-top:4px}
+  .bub__t li::marker {color:var(--color-ink-faint)}
+  .bub__t strong {font-weight:600}
+  .bub__t code {padding:1px 4px;border-radius:4px;background:var(--color-surface);font:500 .92em var(--font-mono)}
   .bub__t:empty {display:none}
   .bub[data-from="visitor"] {align-self:flex-end}
   .bub[data-from="visitor"] .bub__t {border-radius:18px 18px 6px 18px;background:var(--color-enamel);color:#fff;box-shadow:none}
-  .bub[data-state="streaming"] .bub__t::after {content:"";display:inline-block;width:7px;height:14px;margin-left:3px;vertical-align:-2px;border-radius:1px;background:var(--color-accent);animation:bubcaret .9s steps(2) infinite}
+  .bub[data-state="streaming"] p.bub__t::after,
+  .bub[data-state="streaming"] .bub__t > p:last-child::after,
+  .bub[data-state="streaming"] .bub__t > :is(ul, ol):last-child > li:last-child::after {content:"";display:inline-block;width:7px;height:14px;margin-left:3px;vertical-align:-2px;border-radius:1px;background:var(--color-accent);animation:bubcaret .9s steps(2) infinite}
 
   .chip {display:inline-flex;align-items:center;flex:none;height:30px;padding:0 12px;border:0;border-radius:var(--radius-pill);background:var(--color-raised);box-shadow:0 0 0 1px var(--color-line);color:var(--color-ink-muted);font:500 13px/1 var(--font-sans);cursor:pointer;white-space:nowrap;transition:color .15s,box-shadow .15s,transform .12s var(--ease-out)}
   .chip:active {transform:scale(.97)}
@@ -121,6 +133,8 @@ for (const w of await getCollection("writing", (e) => !e.data.draft)) routes[`/w
   .ask__ic:active {transform:scale(.92)}
   .ask__ic:focus-visible {outline:2px solid var(--color-accent);outline-offset:2px}
   .ask__thread {flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:8px;padding:18px 16px}
+  /* A scrolling flex column would otherwise squash fixed-height items (source pills) once the thread overflows. */
+  .ask__thread > * {flex-shrink:0}
   .ask:focus {outline:none}
   .ask__day {margin:0 0 6px;text-align:center;font:500 11px/1 var(--font-mono);color:var(--color-ink-faint)}
   .ask__day a {color:inherit;text-decoration:underline;text-decoration-color:var(--color-line);text-underline-offset:3px;transition:color .15s}
@@ -165,7 +179,7 @@ for (const w of await getCollection("writing", (e) => !e.data.draft)) routes[`/w
     .ask, .ask[data-open="false"] {transform:none;transition:opacity .2s ease}
     .ask[data-open="false"] {opacity:0}
     .scrim {transition:opacity .2s ease}
-    .bub[data-state="streaming"] .bub__t::after, .ask[data-thinking] .owlm__pupils {animation:none}
+    .bub[data-state="streaming"] :is(.bub__t, .bub__t p, .bub__t li)::after, .ask[data-thinking] .owlm__pupils {animation:none}
   }
 
   /* While the sheet is open the page behind can't scroll (scripts/ask/sheet.ts). */
