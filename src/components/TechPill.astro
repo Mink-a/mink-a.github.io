@@ -2,7 +2,7 @@
 /**
  * One tool in the Tech stack (Doop TechPill): a monochrome brand mark and its
  * name. On hover (fine pointers only) the mark takes its brand colour, or ink
- * when it has none.
+ * when it has none, and plays one small motion: a tilt, a half spin or a hop.
  */
 import { Icon } from "astro-icon/components";
 
@@ -12,17 +12,43 @@ interface Props {
   icon: string;
   /** Brand colour for the hover state. */
   color?: string;
+  motion?: "tilt" | "spin" | "hop";
 }
 
-const { name, icon, color } = Astro.props;
+const { name, icon, color, motion = "tilt" } = Astro.props;
 ---
-<li class="tech" style={color ? `--brand:${color}` : undefined}><Icon name={icon} width="14" height="14" aria-hidden="true" /><span>{name}</span></li>
+<li class="tech" data-motion={motion} style={color ? `--brand:${color}` : undefined}><Icon name={icon} width="14" height="14" aria-hidden="true" /><span>{name}</span></li>
 
 <style is:global>
   .tech {display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px 0 10px;border-radius:var(--radius-pill);background:var(--color-raised);box-shadow:0 0 0 1px var(--color-line);font:500 13px/1 var(--font-sans);color:var(--color-ink);white-space:nowrap;transition:box-shadow 150ms var(--ease-out)}
   .tech svg {flex:none;color:var(--color-ink-muted);transition:color 150ms var(--ease-out)}
+
+  /* One-shot motions on hover-in; each ends at rest, so leaving mid-way just stops. */
+  @keyframes tech-tilt {
+    0% {transform:none}
+    30% {transform:rotate(-14deg) scale(1.15)}
+    60% {transform:rotate(9deg) scale(1.1)}
+    85% {transform:rotate(-3deg) scale(1.03)}
+    100% {transform:none}
+  }
+  @keyframes tech-spin {
+    from {transform:none}
+    to {transform:rotate(180deg)}
+  }
+  @keyframes tech-hop {
+    0%, 100% {transform:none}
+    35% {transform:translateY(-3px) scale(1.08)}
+    65% {transform:translateY(0) scale(.96, 1.04)}
+    82% {transform:translateY(-1px)}
+  }
+
   @media (hover:hover) and (pointer:fine) {
     .tech:hover {box-shadow:0 0 0 1px var(--color-ink-faint)}
-    .tech:hover svg {color:var(--brand, var(--color-ink))}
+    .tech:hover svg {color:var(--brand, var(--color-ink));animation:tech-tilt 420ms var(--ease-out)}
+    .tech[data-motion="spin"]:hover svg {animation:tech-spin 600ms var(--ease-out)}
+    .tech[data-motion="hop"]:hover svg {animation:tech-hop 420ms var(--ease-out)}
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .tech:hover svg {animation:none}
   }
 </style>

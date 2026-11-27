@@ -8,6 +8,12 @@ export interface StackItem {
    * would vanish in dark mode; those go to ink instead.
    */
   color?: string;
+  /**
+   * Hover micro-motion of the mark: "tilt" (default, a small wiggle), "spin"
+   * (a half turn, only for marks that look the same upside down, like React's
+   * atom) or "hop" (a little bounce, for things that sit on a base).
+   */
+  motion?: "tilt" | "spin" | "hop";
 }
 
 export interface StackCategory {
@@ -32,7 +38,7 @@ export const stack: StackCategory[] = [
   {
     category: "Frontend",
     items: [
-      { name: "React", icon: "simple-icons:react", color: "#61DAFB" },
+      { name: "React", icon: "simple-icons:react", color: "#61DAFB", motion: "spin" },
       { name: "Next.js", icon: "simple-icons:nextdotjs" },
       { name: "Astro", icon: "simple-icons:astro", color: "#BC52EE" },
       { name: "Tailwind CSS", icon: "simple-icons:tailwindcss", color: "#06B6D4" },
@@ -44,7 +50,7 @@ export const stack: StackCategory[] = [
     items: [
       { name: "Node.js", icon: "simple-icons:nodedotjs", color: "#5FA04E" },
       { name: "NestJS", icon: "simple-icons:nestjs", color: "#E0234E" },
-      { name: "Bun", icon: "simple-icons:bun" },
+      { name: "Bun", icon: "simple-icons:bun", motion: "hop" },
       { name: "Hono", icon: "simple-icons:hono", color: "#E36002" },
     ],
   },
@@ -62,8 +68,8 @@ export const stack: StackCategory[] = [
     items: [
       { name: "AWS", icon: "simple-icons:amazonwebservices" },
       { name: "Cloudflare", icon: "simple-icons:cloudflare", color: "#F38020" },
-      { name: "Vercel", icon: "simple-icons:vercel" },
-      { name: "Docker", icon: "simple-icons:docker", color: "#2496ED" },
+      { name: "Vercel", icon: "simple-icons:vercel", motion: "hop" },
+      { name: "Docker", icon: "simple-icons:docker", color: "#2496ED", motion: "hop" },
       { name: "GitHub Actions", icon: "simple-icons:githubactions", color: "#2088FF" },
     ],
   },

@@ -14,7 +14,7 @@ import { stack } from "../data/stack";
       <dt>{group.category}</dt>
       <dd>
         <ul>
-          {group.items.map((item) => <TechPill name={item.name} icon={item.icon} color={item.color} />)}
+          {group.items.map((item) => <TechPill name={item.name} icon={item.icon} color={item.color} motion={item.motion} />)}
         </ul>
       </dd>
     </div>
