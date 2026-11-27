@@ -40,7 +40,7 @@ for (const w of await getCollection("writing", (e) => !e.data.draft)) routes[`/w
       <button type="button" class="ask__ic" aria-label="Close" data-ask-close><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg></button>
     </header>
     <div class="ask__thread" data-ask-thread role="log" aria-live="polite">
-      <p class="ask__day">Today</p>
+      <p class="ask__day">Today · <a href="/privacy#ai-chat" data-ask-source>How this works</a></p>
     </div>
     <footer class="ask__foot">
       <div class="ask__chips">
@@ -123,6 +123,11 @@ for (const w of await getCollection("writing", (e) => !e.data.draft)) routes[`/w
   .ask__thread {flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:8px;padding:18px 16px}
   .ask:focus {outline:none}
   .ask__day {margin:0 0 6px;text-align:center;font:500 11px/1 var(--font-mono);color:var(--color-ink-faint)}
+  .ask__day a {color:inherit;text-decoration:underline;text-decoration-color:var(--color-line);text-underline-offset:3px;transition:color .15s}
+  .ask__day a:focus-visible {outline:2px solid var(--color-accent);outline-offset:2px;border-radius:2px}
+  @media (hover:hover) and (pointer:fine) {
+    .ask__day a:hover {color:var(--color-ink)}
+  }
   .ask__foot {display:flex;flex-direction:column;gap:10px;padding:12px 14px 14px;border-top:1px solid var(--color-line);background:var(--color-ground);border-radius:0 0 var(--radius-lg) var(--radius-lg)}
   .ask__chips {display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:2px 14px}
   .ask__chips::-webkit-scrollbar {display:none}
