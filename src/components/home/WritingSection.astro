@@ -2,7 +2,7 @@
 import PostRow from "../PostRow.astro";
 import SectionHead from "../SectionHead.astro";
 
-type Props = { posts: { title: string; href: string; date: string; lang: string }[] };
+type Props = { posts: { title: string; href: string; date: string }[] };
 
 const { posts } = Astro.props;
 ---
@@ -12,7 +12,7 @@ const { posts } = Astro.props;
       <a slot="aside" class="sh__m sh__rss" href="/rss.xml">RSS</a>
     </SectionHead>
     <div class="posts">
-      {posts.map((p) => <PostRow date={p.date} title={p.title} lang={p.lang} href={p.href} />)}
+      {posts.map((p) => <PostRow date={p.date} title={p.title} href={p.href} />)}
     </div>
   </section>
 )}

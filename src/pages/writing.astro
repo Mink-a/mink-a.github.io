@@ -15,18 +15,6 @@ const posts = (await getCollection("writing", (p) => !p.data.draft)).sort(
 const day = new Intl.DateTimeFormat("en-US", { month: "short", day: "2-digit", timeZone: "UTC" });
 const pad = (n: number) => String(n).padStart(2, "0");
 
-// Language filter: one button per language present, most posts first.
-const counts = new Map<string, number>();
-for (const p of posts) counts.set(p.data.lang, (counts.get(p.data.lang) ?? 0) + 1);
-const languages = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-const langName = (code: string) => {
-  try {
-    return new Intl.DisplayNames(["en"], { type: "language" }).of(code) ?? code;
-  } catch {
-    return code;
-  }
-};
-
 const latest = posts[0];
 const LatestStage = latest ? latestStages[latest.id] : undefined;
 ---
@@ -55,7 +43,7 @@ const LatestStage = latest ? latestStages[latest.id] : undefined;
         title={latest.data.title}
         titleLang={burmeseLang(latest.data.title)}
         href={`/writing/${latest.id}`}
-        year={`${day.format(latest.data.pubDate)} · ${latest.data.lang.toUpperCase()}`}
+        year={day.format(latest.data.pubDate)}
         blurb={latest.data.description}
         blurbLang={burmeseLang(latest.data.description)}
         tech={latest.data.tags.join(" · ") || undefined}
@@ -69,7 +57,6 @@ const LatestStage = latest ? latestStages[latest.id] : undefined;
           ) : (
             <div class="latest__type" aria-hidden="true">
               <span class="latest__date">{day.format(latest.data.pubDate)}</span>
-              <span class="latest__lang">{latest.data.lang.toUpperCase()}</span>
             </div>
           )}
         </Fragment>
@@ -79,31 +66,17 @@ const LatestStage = latest ? latestStages[latest.id] : undefined;
 
   <section class="writing-list page-col">
     {posts.length > 0 ? (
-      <>
-        {languages.length > 1 && (
-          <div class="wf" role="group" aria-label="Filter by language" data-wf>
-            <button type="button" data-f="all" aria-pressed="true">All<i>{pad(posts.length)}</i></button>
-            {languages.map(([code, n]) => (
-              <button type="button" data-f={code} lang={code === "my" ? "my" : undefined} aria-pressed="false">
-                {code === "my" ? "မြန်မာ" : code === "en" ? "English" : langName(code)}<i>{pad(n)}</i>
-              </button>
-            ))}
-          </div>
-        )}
-        <div class="posts">
-          {posts.map((p) => (
-            <PostItem
-              href={`/writing/${p.id}`}
-              date={day.format(p.data.pubDate)}
-              script={p.data.lang}
-              title={p.data.title}
-              desc={p.data.description}
-              tags={p.data.tags.join(" · ") || undefined}
-              langLabel={p.data.lang.toUpperCase()}
-            />
-          ))}
-        </div>
-      </>
+      <div class="posts">
+        {posts.map((p) => (
+          <PostItem
+            href={`/writing/${p.id}`}
+            date={day.format(p.data.pubDate)}
+            title={p.data.title}
+            desc={p.data.description}
+            tags={p.data.tags.join(" · ") || undefined}
+          />
+        ))}
+      </div>
     ) : (
       <p class="writing-list__empty">No posts yet — first one coming soon.</p>
     )}
@@ -117,17 +90,7 @@ const LatestStage = latest ? latestStages[latest.id] : undefined;
   .latest .work__stage--media {aspect-ratio:auto}
   .latest__type {display:flex;flex-direction:column;align-items:center;gap:12px}
   .latest__date {font:500 var(--text-3xl)/1 var(--font-mono);letter-spacing:var(--tracking-tight);color:var(--color-ink)}
-  .latest__lang {font:500 var(--text-xs)/1 var(--font-mono);padding:5px 9px;border-radius:var(--radius-pill);background:var(--color-raised);color:var(--color-ink-muted)}
   .writing-list__empty {margin:0;color:var(--color-ink-muted)}
-  .wf {display:inline-flex;gap:2px;padding:3px;border-radius:var(--radius-pill);background:var(--color-surface);margin-bottom:var(--spacing-4)}
-  .wf button {height:30px;padding:0 12px;border:0;border-radius:var(--radius-pill);background:transparent;color:var(--color-ink-muted);font:500 13px/1 var(--font-sans);cursor:pointer;transition:background-color .2s,color .2s}
-  .wf button[lang="my"] {font-family:var(--font-myanmar)}
-  .wf button i {font:500 11px/1 var(--font-mono);font-style:normal;color:var(--color-ink-faint);margin-left:6px}
-  .wf button[aria-pressed="true"] {background:var(--color-raised);color:var(--color-ink);box-shadow:0 0 0 1px var(--color-line)}
-  .wf button:focus-visible {outline:2px solid var(--color-accent);outline-offset:2px}
-  @media (hover:hover) and (pointer:fine) {
-    .wf button:hover {color:var(--color-ink)}
-  }
   .posts {display:flex;flex-direction:column;gap:2px}
   @media (max-width:639.98px) {
     .latest {padding-bottom:var(--spacing-12)}
@@ -136,6 +99,5 @@ const LatestStage = latest ? latestStages[latest.id] : undefined;
 </style>
 
 <script>
-  import "../scripts/writing-filter";
   import "../scripts/inview";
 </script>

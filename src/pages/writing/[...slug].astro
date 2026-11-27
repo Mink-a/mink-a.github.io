@@ -3,7 +3,6 @@ import Base from "../../layouts/Base.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
 import PostToolbar from "../../components/PostToolbar.astro";
 import Article from "../../components/Article.astro";
-import Badge from "../../components/Badge.astro";
 import { postMarkdownUrl, postEnglishMarkdownUrl, llmPrompt } from "../../lib/postMarkdown";
 import { getCollection, render } from "astro:content";
 import { getEnglishDoc } from "../../lib/buildTranslate";
@@ -29,18 +28,6 @@ const formatter = new Intl.DateTimeFormat("en-US", {
   month: "long",
   day: "numeric",
 });
-
-// English name of the source language, for the header badge (omitted for English).
-const langName =
-  post.data.lang === "en"
-    ? null
-    : (() => {
-        try {
-          return new Intl.DisplayNames(["en"], { type: "language" }).of(post.data.lang) ?? post.data.lang;
-        } catch {
-          return post.data.lang;
-        }
-      })();
 
 const site = Astro.site ?? new URL("https://minkhantkyaw.com");
 const schema = {
@@ -81,12 +68,6 @@ const schema = {
     <header class="post-head page-col">
       <p class="post-head__meta">
         <time datetime={post.data.pubDate.toISOString()}>{formatter.format(post.data.pubDate)}</time>
-        {langName && (
-          <>
-            <span aria-hidden="true">·</span>
-            <Badge title={langName}>{post.data.lang.toUpperCase()}</Badge>
-          </>
-        )}
       </p>
       <h1 lang={burmeseLang(post.data.title)} class="post-head__title">{post.data.title}</h1>
       <p lang={burmeseLang(post.data.description)} class="post-head__lead">{post.data.description}</p>

@@ -1,0 +1,22 @@
+---
+/** One tool in the Tech stack (Doop TechPill): a monochrome brand mark and its name. */
+import { Icon } from "astro-icon/components";
+
+interface Props {
+  name: string;
+  /** astro-icon name, e.g. "simple-icons:react" */
+  icon: string;
+}
+
+const { name, icon } = Astro.props;
+---
+<li class="tech"><Icon name={icon} width="14" height="14" aria-hidden="true" /><span>{name}</span></li>
+
+<style is:global>
+  .tech {display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px 0 10px;border-radius:var(--radius-pill);background:var(--color-raised);box-shadow:0 0 0 1px var(--color-line);font:500 13px/1 var(--font-sans);color:var(--color-ink);white-space:nowrap;transition:box-shadow .15s}
+  .tech svg {flex:none;color:var(--color-ink-muted);transition:color .15s}
+  @media (hover:hover) and (pointer:fine) {
+    .tech:hover {box-shadow:0 0 0 1px var(--color-ink-faint)}
+    .tech:hover svg {color:var(--color-ink)}
+  }
+</style>

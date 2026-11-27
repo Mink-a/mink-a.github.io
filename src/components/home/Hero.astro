@@ -8,7 +8,7 @@ import Sticker from "../Sticker.astro";
   <div class="hero__id">
     <div class="hero__owl"><OwlMark size="lg" interactive /></div>
     <div>
-      <h1 class="hero-name"><span class="name-en">Min Khant Kyaw</span><span class="name-my" lang="my" aria-hidden="true">မင်းခန့်ကျော်</span></h1>
+      <h1 class="hero-name">Min Khant Kyaw</h1>
       <p class="hero__role">Full-stack software engineer · TypeScript</p>
     </div>
   </div>
@@ -30,9 +30,7 @@ import Sticker from "../Sticker.astro";
   .hero__stk {position:absolute;top:48px;right:-196px;animation:hero-fade .4s var(--ease-out) .24s both}
   .hero__id {display:flex;align-items:center;gap:14px;margin-bottom:var(--spacing-8);animation:hero-in .6s var(--ease-out) both;--rise:12px}
   .hero__owl {width:52px;height:52px;display:grid;place-items:center}
-  .hero-name {position:relative;font-size:var(--text-lg);font-weight:600;line-height:1.3;letter-spacing:-.01em;cursor:default;margin:0}
-  .hero-name .name-en {display:inline-block;transition:opacity .25s ease,transform .25s var(--ease-out)}
-  .hero-name .name-my {position:absolute;left:0;top:0;opacity:0;transform:translateY(6px);transition:opacity .25s ease,transform .25s var(--ease-out);white-space:nowrap}
+  .hero-name {font-size:var(--text-lg);font-weight:600;line-height:1.3;letter-spacing:-.01em;margin:0}
   .hero__role {font-size:var(--text-sm);color:var(--color-ink-muted);line-height:1.4;margin:0}
   .hero__lead {font-size:var(--text-xl);line-height:1.5;letter-spacing:-.01em;color:var(--color-ink);margin:0 0 var(--spacing-6);animation:hero-in .5s var(--ease-out) .1s both;--rise:8px}
   .hero__body {animation:hero-in .5s var(--ease-out) .18s both;--rise:6px}
@@ -47,8 +45,6 @@ import Sticker from "../Sticker.astro";
   .greet:focus .greet__tip, .greet:focus-visible .greet__tip {opacity:1;transform:translate(-50%,0)}
   .greet:focus-visible {outline:2px solid var(--color-accent);outline-offset:4px;border-radius:4px}
   @media (hover:hover) and (pointer:fine) {
-    .hero-name:hover .name-en {opacity:0;transform:translateY(-6px)}
-    .hero-name:hover .name-my {opacity:1;transform:none}
     .wavy:hover {text-decoration-color:var(--color-ink)}
     .greet:hover .greet__tip {opacity:1;transform:translate(-50%,0)}
   }

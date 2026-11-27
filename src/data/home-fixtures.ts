@@ -5,7 +5,7 @@
  */
 export type WorkCardVM = { id: string; title: string; href: string; year: string; blurb: string; tech: string; badge?: string };
 export type ExperienceRowVM = { id: string; company: string; role: string; years: string; current: boolean; logo?: string };
-export type PostRowVM = { title: string; href: string; date: string; lang: string };
+export type PostRowVM = { title: string; href: string; date: string };
 export type HomeData = { work: WorkCardVM[]; total: number; rows: ExperienceRowVM[]; span: number; posts: PostRowVM[] };
 export type FixtureName = "worst" | "empty" | "one";
 
@@ -46,9 +46,9 @@ const worst: HomeData = {
   ],
   span: 12,
   posts: [
-    { title: "Linux Terminal ကို စတင်လေ့လာသူများအတွက် အခြေခံ Guide — command line အသုံးပြုနည်း၊ file system နှင့် permission များ", href: "/writing/2026-06-09-linux-terminal-guide", date: "Jun 09", lang: "MY" },
-    { title: "How to deploy a .NET 8 Web API on AWS EC2 (Amazon Linux 2023) with Nginx as a reverse proxy, systemd, and Let's Encrypt", href: "/writing/2026-06-05-how-to-deploy-dotnet-api-on-aws-ec2-with-nginx-systemd", date: "Jun 05", lang: "EN" },
-    { title: "Hi", href: "/writing/2026-05-15-hello-world", date: "May 15", lang: "EN" },
+    { title: "Linux Terminal ကို စတင်လေ့လာသူများအတွက် အခြေခံ Guide — command line အသုံးပြုနည်း၊ file system နှင့် permission များ", href: "/writing/2026-06-09-linux-terminal-guide", date: "Jun 09" },
+    { title: "How to deploy a .NET 8 Web API on AWS EC2 (Amazon Linux 2023) with Nginx as a reverse proxy, systemd, and Let's Encrypt", href: "/writing/2026-06-05-how-to-deploy-dotnet-api-on-aws-ec2-with-nginx-systemd", date: "Jun 05" },
+    { title: "Hi", href: "/writing/2026-05-15-hello-world", date: "May 15" },
   ],
 };
 

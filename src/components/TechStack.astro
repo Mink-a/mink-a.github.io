@@ -1,0 +1,32 @@
+---
+/**
+ * The tech stack as category rows (Doop Home "Tech stack"): a mono label, then
+ * the tools as pills. Used on Home and on /stack; the list is src/data/stack.ts.
+ */
+import TechPill from "./TechPill.astro";
+import { stack } from "../data/stack";
+---
+<dl class="techs">
+  {stack.map((group) => (
+    <div class="techs__row">
+      <dt>{group.category}</dt>
+      <dd>
+        <ul>
+          {group.items.map((item) => <TechPill name={item.name} icon={item.icon} />)}
+        </ul>
+      </dd>
+    </div>
+  ))}
+</dl>
+
+<style is:global>
+  .techs {margin:0;border-top:1px solid var(--color-line)}
+  .techs__row {display:grid;grid-template-columns:128px minmax(0,1fr);gap:16px;align-items:start;padding:14px 0;border-bottom:1px solid var(--color-line)}
+  .techs dt {font:500 var(--text-xs)/30px var(--font-mono);color:var(--color-ink-faint)}
+  .techs dd {margin:0}
+  .techs ul {display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+  @media (max-width:639.98px) {
+    .techs__row {grid-template-columns:minmax(0,1fr);gap:8px}
+    .techs dt {line-height:1.4}
+  }
+</style>

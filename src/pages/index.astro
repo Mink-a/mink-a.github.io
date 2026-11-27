@@ -33,7 +33,7 @@ const posts = (await getCollection("writing"))
   .filter((e) => !e.data.draft)
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3)
-  .map((e) => ({ title: e.data.title, href: `/writing/${e.id}`, date: dateFmt.format(e.data.pubDate), lang: e.data.lang.toUpperCase() }));
+  .map((e) => ({ title: e.data.title, href: `/writing/${e.id}`, date: dateFmt.format(e.data.pubDate) }));
 
 const data: HomeData = { work: workItems, total: projects.length, rows, span, posts };
 
