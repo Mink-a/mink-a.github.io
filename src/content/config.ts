@@ -11,6 +11,8 @@ const experience = defineCollection({
     end: z.union([z.string(), z.literal("Present")]),
     description: z.string(),
     order: z.number(),                               // higher = newer
+    /** Optional square company logo, a public path like /assets/logos/x.png. */
+    logo: z.string().optional(),
   }),
 });
 

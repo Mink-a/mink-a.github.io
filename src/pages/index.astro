@@ -1,17 +1,41 @@
 ---
 import Base from "../layouts/Base.astro";
-import ExperienceList from "../components/ExperienceList.astro";
-import OwlMark from "../components/OwlMark.astro";
-import SectionHead from "../components/SectionHead.astro";
-import ProjectList from "../components/ProjectList.astro";
-import WritingList from "../components/WritingList.astro";
+import HomePage from "../components/home/HomePage.astro";
+import DevDataToggle from "../components/home/DevDataToggle.astro";
 import { getCollection } from "astro:content";
+import { work } from "../data/work";
+import type { HomeData } from "../data/home-fixtures";
 
-const experience = await getCollection("experience");
-const hasExperience = experience.length > 0;
+const projects = await getCollection("projects");
+const byId = new Map(projects.map((p) => [p.id, p]));
+const workItems = work.flatMap((w) => {
+  const entry = byId.get(w.id);
+  if (!entry) {
+    console.warn(`[home] work.ts lists "${w.id}", which is not in the projects collection; skipped.`);
+    return [];
+  }
+  return [{ ...w, title: entry.data.title, href: `/projects/${entry.id}` }];
+});
 
-const writing = (await getCollection("writing")).filter((e) => !e.data.draft);
-const hasWriting = writing.length > 0;
+const year = (s: string) => Number(s.match(/\d{4}/)?.[0]);
+const experience = (await getCollection("experience")).sort((a, b) => b.data.order - a.data.order);
+const rows = experience.map(({ id, data }) => {
+  const current = data.end === "Present";
+  const from = year(data.start);
+  const to = current ? "now" : String(year(data.end));
+  return { id, company: data.company, role: data.role, current, logo: data.logo, years: String(from) === to ? to : `${from} — ${to}` };
+});
+const starts = experience.map((e) => year(e.data.start)).filter(Number.isFinite);
+const span = starts.length ? new Date().getFullYear() - Math.min(...starts) : 0;
+
+const dateFmt = new Intl.DateTimeFormat("en-US", { month: "short", day: "2-digit", timeZone: "UTC" });
+const posts = (await getCollection("writing"))
+  .filter((e) => !e.data.draft)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3)
+  .map((e) => ({ title: e.data.title, href: `/writing/${e.id}`, date: dateFmt.format(e.data.pubDate), lang: e.data.lang.toUpperCase() }));
+
+const data: HomeData = { work: workItems, total: projects.length, rows, span, posts };
 
 const description =
   "Min Khant Kyaw — full-stack software engineer in TypeScript, focused on frontend, API design, and system architecture. Selected projects, experience, and writing.";
@@ -37,77 +61,9 @@ const schema = [
 <Base
   title="Min Khant Kyaw — Software Engineer"
   description={description}
-  width="page"
+  width="full"
   schema={schema}
 >
-  <section id="about" class="mb-16 lg:mb-32 fade-in-up">
-    <div class="flex items-center gap-3.5 mb-8">
-      <div class="size-[52px] grid place-items-center"><OwlMark size="lg" interactive /></div>
-      <div>
-        <h1 class="text-lg font-semibold leading-[1.3] tracking-[-0.01em] text-ink">Min Khant Kyaw</h1>
-        <p class="text-sm text-ink-muted leading-[1.4]">Full-stack software engineer · TypeScript</p>
-      </div>
-    </div>
-    <p class="body-lg text-ink-muted">
-      I'm a full-stack software engineer working in TypeScript, focused on frontend, API design,
-      and system architecture. I care about user experience and lean toward simple solutions over
-      clever ones.
-    </p>
-    <p class="body-lg text-ink-muted mt-4">
-      Currently at
-      <a href="https://meeeetup.com" target="_blank" rel="noopener noreferrer" class="text-ink font-medium hover:text-accent transition-colors">meeeetup.com</a>,
-      building an AI-powered face-recognition event platform, a coworking-space management
-      product, and an AI face-identity SaaS — end to end with the team.
-    </p>
-    <p class="body-lg text-ink-muted mt-4">
-      Previously at
-      <a href="https://www.kbzbank.com/mm/company-profile-mm/" target="_blank" rel="noopener noreferrer" class="text-ink font-medium hover:text-accent transition-colors">KBZ Bank</a>
-      (Myanmar's largest private bank, behind KBZPay) and Myanmar Information Technology (MIT),
-      shipping enterprise solutions across Myanmar, Singapore, and Thailand. On the side, I built
-      an expense-splitting PWA that started as a real itch with friends.
-    </p>
-    <p class="body-lg text-ink-muted mt-4">
-      Off the clock: reading, keeping up with tech, and time with family.
-    </p>
-  </section>
-
-  {hasExperience && (
-    <section id="experience" class="mb-16 lg:mb-32 fade-in-up">
-      <SectionHead title="Experience" my="အလုပ်အကိုင်များ" />
-      <ExperienceList />
-      <a
-        href="/resume"
-        class="inline-flex items-center gap-2 mt-10 text-sm font-semibold text-ink hover:text-accent transition-colors group"
-      >
-        View Full Resume
-        <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
-      </a>
-    </section>
-  )}
-
-  <section id="projects" class="mb-16 lg:mb-32 fade-in-up">
-    <SectionHead title="Selected work" my="လက်ရာများ" />
-    <ProjectList featuredOnly limit={5} />
-    <a
-      href="/projects"
-      class="inline-flex items-center gap-2 mt-10 text-sm font-semibold text-ink hover:text-accent transition-colors group"
-    >
-      View All Projects
-      <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
-    </a>
-  </section>
-
-  {hasWriting && (
-    <section id="writing" class="mb-16 lg:mb-32 fade-in-up">
-      <SectionHead title="Writing" my="စာစုများ" />
-      <WritingList limit={3} />
-      <a
-        href="/writing"
-        class="inline-flex items-center gap-2 mt-10 text-sm font-semibold text-ink hover:text-accent transition-colors group"
-      >
-        View All Writings
-        <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
-      </a>
-    </section>
-  )}
+  <HomePage data={data} />
+  <DevDataToggle current="demo" />
 </Base>

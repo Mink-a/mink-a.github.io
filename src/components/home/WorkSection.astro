@@ -1,0 +1,40 @@
+---
+import SectionHead from "../SectionHead.astro";
+import Badge from "../Badge.astro";
+import Slider from "../Slider.astro";
+import WorkCard from "../WorkCard.astro";
+import WorkFlip from "../WorkFlip.astro";
+import { demos } from "../demos";
+import { architecture } from "../../data/architecture";
+
+type Item = { id: string; title: string; href: string; year: string; blurb: string; tech: string; badge?: string };
+type Props = { items: Item[]; total: number };
+
+const { items, total } = Astro.props;
+const meta = `All ${total} ${total === 1 ? "project" : "projects"}`;
+---
+<section id="work" class="home-sec home-wide fade-in-up">
+  <div class="home-col">
+    <SectionHead title="Selected work" my="လက်ရာများ" meta={meta} metaShort={`All ${total}`} href="/projects" />
+  </div>
+  <Slider label="Selected work" itemLabel="project" count={items.length}>
+    {
+      items.map((item) => {
+        const Demo = demos[item.id];
+        return (
+          <WorkCard title={item.title} href={item.href} year={item.year} blurb={item.blurb} tech={item.tech}>
+            <WorkFlip slot="demo" id={item.id}>
+              {item.badge && <span class="corner"><Badge tone="accent">{item.badge}</Badge></span>}
+              {Demo && <Demo />}
+            </WorkFlip>
+            {architecture[item.id] && (
+              <button slot="act" type="button" class="info" data-info aria-label="How it's built" aria-pressed="false">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.4"></circle><path d="M8 7.2v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path><circle cx="8" cy="4.9" r=".95" fill="currentColor"></circle></svg>
+              </button>
+            )}
+          </WorkCard>
+        );
+      })
+    }
+  </Slider>
+</section>

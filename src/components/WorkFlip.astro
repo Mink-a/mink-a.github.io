@@ -1,0 +1,44 @@
+---
+import ArchDiagram from "./ArchDiagram.astro";
+import { architecture } from "../data/architecture";
+
+/**
+ * Wraps a project demo with its "How it's built" diagram. The Product /
+ * How it's built segment shows from 640px; below that the card's ⓘ button
+ * ([data-info], in WorkCard's act slot) flips the view. src/scripts/demos.ts
+ * keeps both in sync. Without a diagram for the id the demo shows alone.
+ */
+type Props = { id: string };
+
+const { id } = Astro.props;
+const hasArch = Boolean(architecture[id]);
+---
+<div class="flip" data-flip data-view="ui">
+  {hasArch && (
+    <div class="flip__seg" role="group" aria-label="View">
+      <button type="button" data-v="ui" aria-pressed="true">Product</button>
+      <button type="button" data-v="arch" aria-pressed="false">How it's built</button>
+    </div>
+  )}
+  <div class="flip__view flip__view--ui"><slot /></div>
+  {hasArch && <div class="flip__view flip__view--arch"><ArchDiagram id={id} /></div>}
+</div>
+
+<style is:global>
+  .flip {position:relative;width:100%;height:100%;display:grid;place-items:center}
+  .flip__seg {position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:3;display:inline-flex;gap:2px;padding:3px;border-radius:var(--radius-pill);background:color-mix(in srgb,var(--color-raised) 80%,transparent);box-shadow:0 0 0 1px var(--color-line);backdrop-filter:blur(8px)}
+  .flip__seg button {height:26px;padding:0 12px;border:0;border-radius:var(--radius-pill);background:transparent;color:var(--color-ink-muted);font:500 12px/1 var(--font-sans);cursor:pointer;white-space:nowrap;transition:background-color .2s,color .2s}
+  .flip__seg button[aria-pressed="true"] {background:var(--color-ink);color:var(--color-ground)}
+  .flip__view {grid-area:1/1;transition:opacity .35s ease,filter .35s ease,transform .45s var(--ease-out),visibility 0s}
+  /* visibility waits for the fade, so the outgoing view dissolves instead of vanishing */
+  .flip[data-view="ui"] .flip__view--arch, .flip[data-view="arch"] .flip__view--ui {opacity:0;filter:blur(6px);transform:scale(.94);pointer-events:none;visibility:hidden;transition:opacity .35s ease,filter .35s ease,transform .45s var(--ease-out),visibility 0s linear .45s}
+  .flip__view--ui {padding-top:22px}
+  .flip .corner {top:auto;bottom:16px;left:16px}
+  @media (prefers-reduced-motion:reduce) {
+    .flip .flip__view, .flip[data-view] .flip__view--ui, .flip[data-view] .flip__view--arch {transition:none}
+  }
+  @media (max-width:639.98px) {
+    .flip__seg {display:none}
+    .flip__view--ui {padding-top:0}
+  }
+</style>

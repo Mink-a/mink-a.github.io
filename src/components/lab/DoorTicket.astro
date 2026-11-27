@@ -1,0 +1,15 @@
+<div class="tkt" data-tkt role="button" tabindex="0" aria-pressed="false" aria-label="Tear ticket stub">
+  <div class="tkt__main"><span class="tkt__k">Admit one</span><p class="tkt__t">Design Night<br />Hall B · 19:00</p><span class="tkt__k">A-0142</span></div>
+  <div class="tkt__stub"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" fill="var(--color-ink)"><rect x="0" y="0" width="12" height="12"></rect><rect x="28" y="0" width="12" height="12"></rect><rect x="0" y="28" width="12" height="12"></rect><rect x="3" y="3" width="6" height="6" fill="var(--color-raised)"></rect><rect x="31" y="3" width="6" height="6" fill="var(--color-raised)"></rect><rect x="3" y="31" width="6" height="6" fill="var(--color-raised)"></rect><rect x="16" y="4" width="4" height="4"></rect><rect x="20" y="12" width="4" height="4"></rect><rect x="16" y="20" width="8" height="4"></rect><rect x="28" y="16" width="4" height="8"></rect><rect x="32" y="28" width="8" height="4"></rect><rect x="24" y="32" width="4" height="8"></rect><rect x="16" y="28" width="4" height="4"></rect><rect x="4" y="16" width="8" height="4"></rect></svg></div>
+</div>
+
+<style is:global>
+  .tkt{display:flex;filter:drop-shadow(0 14px 22px rgba(0,0,0,.16));cursor:pointer;border-radius:12px}
+  .tkt:focus-visible{outline:2px solid var(--color-accent);outline-offset:4px}
+  .tkt__main,.tkt__stub{background:var(--color-raised);padding:14px}
+  .tkt__main{width:150px;border-radius:12px 0 0 12px;border-right:2px dashed var(--color-line)}
+  .tkt__stub{width:64px;border-radius:0 12px 12px 0;display:grid;place-items:center;transition:transform .5s var(--ease-out),opacity .5s}
+  .tkt[data-torn] .tkt__stub{transform:translate(26px,34px) rotate(16deg);opacity:.9}
+  .tkt__k{font:500 10px/1 var(--font-mono);color:var(--color-ink-faint);text-transform:uppercase;letter-spacing:.06em}
+  .tkt__t{font-size:13px;font-weight:600;margin:6px 0 10px;line-height:1.3}
+</style>

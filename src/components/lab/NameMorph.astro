@@ -1,0 +1,13 @@
+<button class="morph" type="button" data-morph aria-pressed="false" aria-label="Switch name script">
+  <span class="en">Min Khant Kyaw</span>
+  <span class="my" lang="my">မင်းခန့်ကျော်</span>
+</button>
+
+<style is:global>
+  .morph{position:relative;height:40px;display:grid;place-items:center;cursor:pointer;border:0;background:none;font:600 22px/1 var(--font-sans);color:var(--color-ink);letter-spacing:-.01em}
+  .morph span{grid-area:1/1;transition:opacity .3s ease,filter .3s ease,transform .35s var(--ease-out)}
+  .morph .my{font-family:var(--font-myanmar-display);font-size:28px;color:var(--color-accent);opacity:0;filter:blur(6px);transform:translateY(8px)}
+  .morph[data-on] .en{opacity:0;filter:blur(6px);transform:translateY(-8px)}
+  .morph[data-on] .my{opacity:1;filter:none;transform:none}
+  .morph:focus-visible{outline:2px solid var(--color-accent);outline-offset:6px;border-radius:var(--radius-sm)}
+</style>

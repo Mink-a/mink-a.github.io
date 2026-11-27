@@ -236,7 +236,19 @@ function initChatWidget(): void {
   for (const m of messages) renderMessage(m.role, m.content);
 
   document.addEventListener("click", (e) => {
-    const trigger = (e.target as Element | null)?.closest<HTMLElement>("[data-ask-open]");
+    const target = e.target as Element | null;
+    // [data-ask]: hero button, chips, composer. Always opens, never closes.
+    const ask = target?.closest<HTMLElement>("[data-ask]");
+    if (ask) {
+      opener = ask;
+      if (panel.classList.contains("hidden")) setOpen(true);
+      const q = (ask.getAttribute("data-ask") ?? "").trim();
+      if (q) void send(q);
+      else input.focus();
+      return;
+    }
+    // [data-ask-open]: the nav toggle.
+    const trigger = target?.closest<HTMLElement>("[data-ask-open]");
     if (!trigger) return;
     const open = panel.classList.contains("hidden");
     if (open) opener = trigger;

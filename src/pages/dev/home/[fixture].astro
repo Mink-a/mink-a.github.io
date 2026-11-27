@@ -1,0 +1,20 @@
+---
+/**
+ * Dev-only Home render with the /break-ui fixtures (data/home-fixtures.ts):
+ * /dev/home/worst, /dev/home/empty, /dev/home/one. Production builds no paths.
+ */
+import type { GetStaticPaths } from "astro";
+import Base from "../../../layouts/Base.astro";
+import HomePage from "../../../components/home/HomePage.astro";
+import DevDataToggle from "../../../components/home/DevDataToggle.astro";
+import { homeFixtures, type FixtureName } from "../../../data/home-fixtures";
+
+export const getStaticPaths = (() =>
+  import.meta.env.DEV ? (Object.keys(homeFixtures) as FixtureName[]).map((fixture) => ({ params: { fixture } })) : []) satisfies GetStaticPaths;
+
+const fixture = Astro.params.fixture as FixtureName;
+---
+<Base title={`Home — ${fixture} data`} width="full">
+  <HomePage data={homeFixtures[fixture]} />
+  <DevDataToggle current={fixture} />
+</Base>

@@ -1,0 +1,33 @@
+---
+/**
+ * The Home page body, from view-models, so the real page (pages/index.astro)
+ * and the dev-only worst-case route (pages/dev/home/[fixture].astro) render
+ * the same thing.
+ */
+import Hero from "./Hero.astro";
+import WorkSection from "./WorkSection.astro";
+import ExperienceSection from "./ExperienceSection.astro";
+import AskSection from "./AskSection.astro";
+import LabSection from "./LabSection.astro";
+import WritingSection from "./WritingSection.astro";
+import type { HomeData } from "../../data/home-fixtures";
+
+interface Props {
+  data: HomeData;
+}
+
+const { data } = Astro.props;
+---
+<Hero />
+{data.work.length > 0 && <WorkSection items={data.work} total={data.total} />}
+{data.rows.length > 0 && <ExperienceSection rows={data.rows} span={data.span} />}
+<AskSection />
+<LabSection />
+{data.posts.length > 0 && <WritingSection posts={data.posts} />}
+
+<script>
+  import "../../scripts/slider";
+  import "../../scripts/demos";
+  import "../../scripts/lab-toys";
+  import "../../scripts/inview";
+</script>

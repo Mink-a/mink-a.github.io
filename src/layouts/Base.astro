@@ -15,8 +15,8 @@ interface Props {
   publishedTime?: string;
   tags?: string[];
   schema?: Record<string, unknown> | Record<string, unknown>[];
-  /** Content column: 640px (`page`, Home) or 880px (`wide`, inner pages). */
-  width?: "page" | "wide";
+  /** Content column: 640px (`page`), 880px (`wide`, inner pages), or `full` (Home: each section sets its own width). */
+  width?: "page" | "wide" | "full";
 }
 
 const { width = "wide", ...head } = Astro.props;
@@ -31,7 +31,7 @@ const { width = "wide", ...head } = Astro.props;
       Skip to content
     </a>
     <Nav />
-    <main id="main" class:list={["shell-main", width === "page" ? "shell-main--page" : "shell-main--wide"]}>
+    <main id="main" class:list={["shell-main", `shell-main--${width}`]}>
       <slot />
     </main>
     <Footer />

@@ -182,3 +182,9 @@ content:
         type: number
         required: true
         description: Higher numbers sort first.
+      - name: logo
+        label: Logo
+        type: image
+        description: Optional square company logo. Without one the row shows a neutral icon.
+        options:
+          path: public/assets/logos

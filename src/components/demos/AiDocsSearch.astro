@@ -1,0 +1,32 @@
+---
+/** AI Docs: a question types itself, the grounded answer rises with its sources. 4.8s loop. */
+---
+<div class="ai">
+  <div class="ai__q">
+    <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.5"></circle><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>
+    <span class="ai__typed">How many leave days do contractors get?</span>
+  </div>
+  <div class="ai__a">
+    <p class="ai__p">Contractors get <b>10 paid leave days</b> a year, accrued monthly. Unused days don't carry over.</p>
+    <div class="ai__src"><span>HR-Policy-2025.pdf · p.4</span><span>Contracts/Template.docx</span></div>
+  </div>
+</div>
+
+<style is:global>
+  .ai {width:330px;font-family:var(--font-sans)}
+  .ai__q {display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;border-radius:var(--radius-pill);background:var(--color-raised);box-shadow:0 0 0 1px var(--color-line);font-size:13px;color:var(--color-ink)}
+  .ai__q svg {color:var(--color-ink-faint);flex:none}
+  .ai__typed {overflow:hidden;white-space:nowrap;border-right:1.5px solid var(--color-accent);animation:ai-type 4.8s steps(38) -3.6s infinite,ai-caret .7s step-end infinite;width:38ch;max-width:100%}
+  @keyframes ai-type {0% {width:0}40%,100% {width:38ch}}
+  @keyframes ai-caret {50% {border-color:transparent}}
+  .ai__a {margin-top:10px;padding:14px;border-radius:var(--radius-md);background:var(--color-raised);box-shadow:0 0 0 1px var(--color-line),0 18px 40px -24px rgba(0,0,0,.35);animation:ai-rise 4.8s ease -3.6s infinite}
+  @keyframes ai-rise {0%,42% {opacity:0;transform:translateY(6px)}52%,100% {opacity:1;transform:none}}
+  .ai__p {margin:0;font-size:12.5px;line-height:1.55;color:var(--color-ink-muted)}
+  .ai__p b {color:var(--color-ink);font-weight:600}
+  .ai__src {display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .ai__src span {font:500 11px/1 var(--font-mono);padding:5px 8px;border-radius:6px;background:var(--color-surface);color:var(--color-ink-muted)}
+  @media (max-width:639.98px) {
+    .ai {width:300px}
+    .ai__q {font-size:11.5px;gap:8px}
+  }
+</style>

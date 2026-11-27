@@ -1,0 +1,14 @@
+<div class="dots" aria-hidden="true">
+  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  <span class="ball"></span>
+</div>
+
+<style is:global>
+  .dots{display:grid;grid-template-columns:repeat(9,10px);gap:10px;position:relative}
+  .dots i{width:6px;height:6px;border-radius:50%;background:var(--color-ink-faint);opacity:.35;margin:2px}
+  .ball{position:absolute;left:0;top:0;width:10px;height:10px;animation:lab-bx 2.6s linear infinite alternate}
+  .ball::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--color-accent);box-shadow:0 0 16px var(--color-accent);animation:lab-by .65s cubic-bezier(.33,0,.67,1) infinite alternate}
+  @keyframes lab-bx{to{transform:translateX(160px)}}
+  @keyframes lab-by{from{transform:translateY(-36px)}to{transform:translateY(0)}}
+  @media (prefers-reduced-motion:reduce){.ball,.ball::after{animation:none}}
+</style>

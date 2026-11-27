@@ -1,0 +1,39 @@
+---
+/** Coworking room booking: pick slots, the face gate opens at the first one. */
+const slots: { t: string; state?: "taken" | "on" }[] = [
+  { t: "09:00", state: "taken" },
+  { t: "10:00" },
+  { t: "11:00", state: "on" },
+  { t: "12:00", state: "on" },
+  { t: "13:00" },
+  { t: "14:00", state: "taken" },
+];
+---
+<div class="cw">
+  <div class="cw__h"><span class="cw__t">Room B · 6 seats</span><span class="cw__s">Fri 28</span></div>
+  <div class="cw__grid" data-slots>
+    {slots.map((s) => (
+      <button type="button" class="slot" data-state={s.state} disabled={s.state === "taken"} aria-pressed={s.state === "taken" ? undefined : s.state === "on"}>{s.t}</button>
+    ))}
+  </div>
+  <div class="cw__gate"><i class="cw__dot"></i><span>Face gate opens at <b data-gate>11:00</b></span></div>
+</div>
+
+<style is:global>
+  .cw {width:300px;padding:16px;border-radius:var(--radius-md);background:var(--color-raised);box-shadow:0 0 0 1px var(--color-line),0 18px 40px -24px rgba(0,0,0,.35)}
+  .cw__h {display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+  .cw__t {font-size:13px;font-weight:600}
+  .cw__s {font:500 11px/1 var(--font-mono);color:var(--color-ink-faint)}
+  .cw__grid {display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .slot {height:34px;border:0;border-radius:8px;background:var(--color-surface);font:500 12px/1 var(--font-mono);color:var(--color-ink-muted);cursor:pointer;transition:background-color .15s,color .15s,transform .12s var(--ease-out)}
+  .slot:active {transform:scale(.95)}
+  .slot:focus-visible {outline:2px solid var(--color-accent);outline-offset:2px}
+  @media (hover:hover) and (pointer:fine) {
+    .slot:hover:not(:disabled):not([data-state="on"]) {background:var(--color-surface-2);color:var(--color-ink)}
+  }
+  .slot[data-state="on"] {background:var(--color-accent);color:var(--color-on-accent)}
+  .slot[data-state="taken"] {background:repeating-linear-gradient(-45deg,var(--color-surface),var(--color-surface) 4px,var(--color-surface-2) 4px,var(--color-surface-2) 8px);color:var(--color-ink-faint);cursor:not-allowed;text-decoration:line-through}
+  .cw__gate {display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--color-line);font-size:12px;color:var(--color-ink-muted)}
+  .cw__gate b {color:var(--color-ink);font-weight:600}
+  .cw__dot {width:7px;height:7px;border-radius:50%;background:var(--color-thermos)}
+</style>

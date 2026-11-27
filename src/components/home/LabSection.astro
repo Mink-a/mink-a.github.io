@@ -1,0 +1,26 @@
+---
+import SectionHead from "../SectionHead.astro";
+import Slider from "../Slider.astro";
+import LabTile from "../LabTile.astro";
+import { labToys } from "../lab";
+---
+
+<section id="lab" class="home-sec home-wide fade-in-up">
+  <div class="home-col">
+    <SectionHead title="Lab" my="စမ်းသပ်ခန်း" />
+    <p class="lab-intro">Small things I made for this site. Press, drag and break them.</p>
+  </div>
+  <Slider label="Lab experiments" itemLabel="experiment" count={labToys.length} variant="lab">
+    {
+      labToys.map(({ title, hint, Component }) => (
+        <LabTile title={title} hint={hint}>
+          <Component slot="toy" />
+        </LabTile>
+      ))
+    }
+  </Slider>
+</section>
+
+<style is:global>
+  .lab-intro{margin:-8px 0 var(--spacing-6);font-size:var(--text-sm);color:var(--color-ink-muted)}
+</style>

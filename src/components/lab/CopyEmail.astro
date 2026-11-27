@@ -1,0 +1,15 @@
+<button class="copy" type="button" data-copy="hello@minkhantkyaw.com">
+  <span class="c-idle">hello@minkhantkyaw.com</span>
+  <span class="c-done" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7.5l2.5 2.5L11 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>Copied</span>
+  <span class="sr-only" role="status" aria-live="polite" data-copy-status></span>
+</button>
+
+<style is:global>
+  .copy{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:0;border-radius:var(--radius-pill);background:var(--color-raised);box-shadow:0 0 0 1px var(--color-line),0 10px 24px -16px rgba(0,0,0,.35);font:500 13px/1 var(--font-mono);color:var(--color-ink);cursor:pointer;transition:transform .12s var(--ease-out),background-color .2s,color .2s;overflow:hidden;position:relative}
+  .copy:active{transform:scale(.96)}
+  .copy:focus-visible{outline:2px solid var(--color-accent);outline-offset:3px}
+  .copy .c-done{display:none;color:var(--color-thermos)}
+  .copy[data-copied] .c-idle{display:none}
+  .copy[data-copied] .c-done{display:inline-flex;align-items:center;gap:6px;animation:lab-pop .28s var(--ease-pop)}
+  @keyframes lab-pop{from{transform:translateY(8px);opacity:0}}
+</style>

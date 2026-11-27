@@ -1,0 +1,43 @@
+---
+/** CoBudget: a 48,000 Ks dinner split between 1–6 people. */
+const people = ["accent", "enamel", "thermos", "milktea"];
+---
+<div class="cb" data-split>
+  <span class="cb__k">Tonight</span>
+  <p class="cb__t">Dinner at 999 Shan Noodle</p>
+  <p class="cb__tot">Total 48,000 Ks</p>
+  <div class="cb__each"><span class="cb__n" data-each aria-live="polite">12,000</span><span class="cb__u">Ks each</span></div>
+  <div class="cb__row">
+    <div class="cb__av" data-av aria-hidden="true">{people.map((c) => <i style={`background:var(--color-${c})`}></i>)}</div>
+    <div class="cb__step">
+      <button type="button" data-d="-1" aria-label="Fewer people">−</button>
+      <span data-n>4</span>
+      <button type="button" data-d="1" aria-label="More people">+</button>
+    </div>
+  </div>
+</div>
+
+<style is:global>
+  .cb {width:280px;padding:18px;border-radius:var(--radius-md);background:var(--color-raised);box-shadow:0 0 0 1px var(--color-line),0 18px 40px -24px rgba(0,0,0,.35)}
+  .cb__k {font:500 11px/1 var(--font-mono);color:var(--color-ink-faint);text-transform:uppercase;letter-spacing:.06em}
+  .cb__t {font-size:14px;font-weight:600;margin:6px 0 2px}
+  .cb__tot {font:500 12px/1.4 var(--font-mono);color:var(--color-ink-muted)}
+  .cb__each {display:flex;align-items:baseline;gap:6px;margin:16px 0 14px}
+  .cb__n {font:600 34px/1 var(--font-sans);letter-spacing:-.03em;font-variant-numeric:tabular-nums;display:inline-block;transition:transform .18s var(--ease-out),opacity .18s}
+  .cb__n.bump {transform:translateY(-6px);opacity:.2}
+  .cb__u {font:500 12px/1 var(--font-mono);color:var(--color-ink-faint)}
+  .cb__row {display:flex;justify-content:space-between;align-items:center}
+  .cb__av {display:flex}
+  .cb__av i {width:24px;height:24px;border-radius:50%;margin-left:-6px;box-shadow:0 0 0 2px var(--color-raised)}
+  .cb__av i:first-child {margin-left:0}
+  .cb__step {display:flex;align-items:center;gap:2px;padding:2px;border-radius:var(--radius-pill);background:var(--color-surface)}
+  .cb__step button {position:relative;width:28px;height:28px;border:0;border-radius:50%;background:transparent;color:var(--color-ink);font:500 16px/1 var(--font-sans);cursor:pointer;transition:background-color .15s,transform .12s var(--ease-out),opacity .15s}
+  .cb__step button::before {content:"";position:absolute;inset:-4px}
+  .cb__step button:active {transform:scale(.9)}
+  .cb__step button:disabled {opacity:.35;cursor:default}
+  .cb__step button:focus-visible {outline:2px solid var(--color-accent);outline-offset:1px}
+  @media (hover:hover) and (pointer:fine) {
+    .cb__step button:hover:not(:disabled) {background:var(--color-raised)}
+  }
+  .cb__step span {min-width:22px;text-align:center;font:500 13px/1 var(--font-mono)}
+</style>

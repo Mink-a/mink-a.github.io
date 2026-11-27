@@ -1,0 +1,90 @@
+---
+/**
+ * Meeeetup door check-in: face first, QR fallback. Next guest (and a 5.2s
+ * auto-advance while in view, src/scripts/demos.ts) runs scan → welcome.
+ */
+const confetti = [
+  ["0deg", "accent", "0s"],
+  ["45deg", "enamel", "0.04s"],
+  ["90deg", "thermos", "0.08s"],
+  ["135deg", "milktea", "0s"],
+  ["180deg", "accent", "0.04s"],
+  ["225deg", "enamel", "0.08s"],
+  ["270deg", "thermos", "0s"],
+  ["315deg", "milktea", "0.04s"],
+];
+const qrRects: [number, number, number, number][] = [[16, 4, 4, 4], [20, 12, 4, 4], [16, 20, 8, 4], [28, 16, 4, 8], [32, 28, 8, 4], [24, 32, 4, 8], [16, 28, 4, 4], [4, 16, 8, 4], [34, 20, 4, 4], [20, 36, 4, 4]];
+const meshDots: [number, number][] = [[40, 18], [22, 28], [58, 28], [40, 42], [26, 56], [54, 56], [40, 64]];
+---
+<div class="mu2" data-mu data-state="done" data-mode="face">
+  <div class="mu2__top"><span class="mu2__ev">Design Night · Hall B</span><span class="mu2__live"><i></i>Door open</span></div>
+  <div class="mu2__cam">
+    <span class="mu2__mode" data-modelabel>Face check-in</span>
+    <div class="mu2__qrw">
+      <span class="mu2__br" aria-hidden="true"></span>
+      <svg class="mu2__face2" viewBox="0 0 80 80" aria-hidden="true">
+        <circle cx="40" cy="40" r="30" fill="var(--color-raised)" stroke="var(--color-line)"></circle>
+        <circle cx="30" cy="36" r="3" fill="var(--color-ink)"></circle>
+        <circle cx="50" cy="36" r="3" fill="var(--color-ink)"></circle>
+        <path d="M29 49q11 10 22 0" stroke="var(--color-ink)" stroke-width="3" stroke-linecap="round" fill="none"></path>
+        <circle cx="24" cy="46" r="4" fill="var(--color-accent)" fill-opacity=".25"></circle>
+        <circle cx="56" cy="46" r="4" fill="var(--color-accent)" fill-opacity=".25"></circle>
+        <g class="mu2__mesh" fill="var(--color-enamel)">{meshDots.map(([cx, cy]) => <circle cx={cx} cy={cy} r="1.6"></circle>)}</g>
+      </svg>
+      <svg class="mu2__qr" viewBox="0 0 40 40" aria-hidden="true" fill="var(--color-ink)">
+        <rect x="0" y="0" width="12" height="12"></rect><rect x="28" y="0" width="12" height="12"></rect><rect x="0" y="28" width="12" height="12"></rect>
+        <rect x="3" y="3" width="6" height="6" fill="var(--color-raised)"></rect><rect x="31" y="3" width="6" height="6" fill="var(--color-raised)"></rect><rect x="3" y="31" width="6" height="6" fill="var(--color-raised)"></rect>
+        {qrRects.map(([x, y, w, h]) => <rect x={x} y={y} width={w} height={h}></rect>)}
+      </svg>
+      <i class="mu2__line" aria-hidden="true"></i>
+      <span class="mu2__ok" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 14 14" fill="none"><path d="M3 7.5l2.5 2.5L11 4.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+    </div>
+    {confetti.map(([a, c, d]) => <span class="mu2__c" style={`--a:${a};background:var(--color-${c});animation-delay:${d}`}></span>)}
+  </div>
+  <p class="mu2__wel" data-wel>Welcome in, <b>Thandar</b></p>
+  <div class="mu2__foot"><span class="mu2__n"><b data-count>129</b> / 140 in</span><button class="mu2__btn" type="button" data-mu-next>Next guest</button></div>
+</div>
+
+<style is:global>
+  .mu2 {width:280px;padding:16px;border-radius:var(--radius-md);background:var(--color-raised);box-shadow:0 0 0 1px var(--color-line),0 18px 40px -24px rgba(0,0,0,.3);font-family:var(--font-sans)}
+  .mu2__top {display:flex;justify-content:space-between;align-items:center}
+  .mu2__ev {font-size:12px;font-weight:600}
+  .mu2__live {display:inline-flex;align-items:center;gap:6px;font:500 11px/1 var(--font-mono);color:var(--color-thermos)}
+  .mu2__live i {width:6px;height:6px;border-radius:50%;background:currentColor;animation:mu2-breathe 2.4s ease-in-out infinite}
+  @keyframes mu2-breathe {50% {opacity:.35;transform:scale(.8)}}
+  .mu2__cam {position:relative;height:168px;margin:12px 0 10px;border-radius:12px;background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--color-milktea) 26%,transparent),transparent 62%),var(--color-surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;overflow:hidden}
+  .mu2__mode {position:relative;display:inline-flex;align-items:center;gap:5px;height:20px;padding:0 8px;border-radius:var(--radius-pill);background:var(--color-raised);font:500 10px/1 var(--font-mono);color:var(--color-ink-muted);box-shadow:0 0 0 1px var(--color-line);z-index:1}
+  .mu2__mode::before {content:"";width:6px;height:6px;border-radius:50%;background:var(--color-thermos)}
+  .mu2[data-mode="qr"] .mu2__mode::before {background:var(--color-milktea)}
+  .mu2__qrw {position:relative;width:104px;height:104px;display:grid;place-items:center}
+  .mu2__br {position:absolute;inset:0;--c:var(--color-ink);background:linear-gradient(var(--c),var(--c)) top left/22px 3px no-repeat,linear-gradient(var(--c),var(--c)) top left/3px 22px no-repeat,linear-gradient(var(--c),var(--c)) top right/22px 3px no-repeat,linear-gradient(var(--c),var(--c)) top right/3px 22px no-repeat,linear-gradient(var(--c),var(--c)) bottom left/22px 3px no-repeat,linear-gradient(var(--c),var(--c)) bottom left/3px 22px no-repeat,linear-gradient(var(--c),var(--c)) bottom right/22px 3px no-repeat,linear-gradient(var(--c),var(--c)) bottom right/3px 22px no-repeat}
+  .mu2[data-state="done"] .mu2__br {--c:var(--color-thermos)}
+  .mu2__face2 {width:80px;height:80px;transition:opacity .3s,transform .3s var(--ease-out)}
+  .mu2__qr {width:76px;height:76px;transition:opacity .3s,transform .3s var(--ease-out)}
+  .mu2[data-mode="face"] .mu2__qr, .mu2[data-mode="qr"] .mu2__face2 {display:none}
+  .mu2[data-state="done"] .mu2__face2, .mu2[data-state="done"] .mu2__qr {opacity:.18;transform:scale(.92)}
+  .mu2__mesh {opacity:0}
+  .mu2[data-state="scan"] .mu2__mesh {opacity:1;animation:mu2-mesh .5s steps(2) infinite}
+  @keyframes mu2-mesh {50% {opacity:.25}}
+  .mu2__line {position:absolute;left:12px;right:12px;top:14px;height:2px;border-radius:2px;background:var(--color-accent);box-shadow:0 0 10px var(--color-accent);opacity:0}
+  .mu2[data-state="scan"] .mu2__line {opacity:1;animation:mu2-scan .7s ease-in-out infinite alternate}
+  @keyframes mu2-scan {to {top:96px}}
+  /* The tick grows from .5 (never from nothing) while it fades in. */
+  .mu2__ok {position:absolute;width:46px;height:46px;border-radius:50%;background:var(--color-thermos);display:grid;place-items:center;transform:scale(.5);opacity:0;transition:transform .35s var(--ease-pop),opacity .2s}
+  .mu2[data-state="done"] .mu2__ok {transform:scale(1);opacity:1}
+  .mu2__c {position:absolute;left:50%;top:50%;width:6px;height:11px;margin:-5px -3px;border-radius:2px;opacity:0}
+  .mu2[data-state="done"] .mu2__c {animation:mu2-burst .9s var(--ease-out) forwards}
+  @keyframes mu2-burst {0% {opacity:1;transform:rotate(var(--a)) translateY(0)}100% {opacity:0;transform:rotate(var(--a)) translateY(-74px) rotate(160deg)}}
+  .mu2__wel {margin:0 0 12px;text-align:center;font-size:14px;color:var(--color-ink-muted);min-height:21px}
+  .mu2__wel b {color:var(--color-ink);font-weight:600}
+  .mu2__foot {display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--color-line)}
+  .mu2__n {font:500 12px/1 var(--font-mono);color:var(--color-ink-faint)}
+  .mu2__n b {color:var(--color-ink);font-weight:600;font-variant-numeric:tabular-nums;display:inline-block;transition:transform .2s var(--ease-out),opacity .2s}
+  .mu2__n b.roll {transform:translateY(-8px);opacity:0}
+  .mu2__btn {height:28px;padding:0 12px;border:0;border-radius:var(--radius-pill);background:var(--color-ink);color:var(--color-ground);font:500 12px/1 var(--font-sans);cursor:pointer;transition:transform .12s var(--ease-out)}
+  .mu2__btn:active {transform:scale(.95)}
+  .mu2__btn:focus-visible {outline:2px solid var(--color-accent);outline-offset:2px}
+  @media (prefers-reduced-motion:reduce) {
+    .mu2__mesh, .mu2__line {animation:none}
+  }
+</style>

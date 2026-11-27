@@ -3,22 +3,24 @@ import type { HTMLAttributes } from "astro/types";
 
 /**
  * Section title (upright Geist) with an optional Burmese echo in Myittar, an
- * optional mono link on the right, and an `aside` slot.
+ * optional mono link on the right (`metaShort` replaces its text under 640px),
+ * and an `aside` slot that follows the link.
  */
 type Props = HTMLAttributes<"div"> & {
   title: string;
   my?: string;
   meta?: string;
+  metaShort?: string;
   href?: string;
   as?: "h1" | "h2";
 };
 
-const { title, my, meta, href, as: Heading = "h2", class: className, ...rest } = Astro.props;
+const { title, my, meta, metaShort, href, as: Heading = "h2", class: className, ...rest } = Astro.props;
 ---
 <div class:list={["sh", className]} {...rest}>
   <Heading class="sh__t"><span>{title}</span>{my && <span class="sh__my" lang="my">{my}</span>}</Heading>
   {meta && href && (
-    <a class="sh__m" href={href}><span>{meta}</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6h7M6.5 3l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+    <a class="sh__m" href={href} aria-label={metaShort ? meta : undefined}>{metaShort ? <><span class="sh__m-long">{meta}</span><span class="sh__m-short" aria-hidden="true">{metaShort}</span></> : <span>{meta}</span>}<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6h7M6.5 3l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
   )}
   {Astro.slots.has("aside") && <div class="sh__aside"><slot name="aside" /></div>}
 </div>
@@ -26,12 +28,19 @@ const { title, my, meta, href, as: Heading = "h2", class: className, ...rest } =
 <style is:global>
   .sh {display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:var(--spacing-6)}
   .sh__t {display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;min-width:0;font:600 var(--text-2xl)/var(--leading-tight) var(--font-display);letter-spacing:-.02em;color:var(--color-ink);margin:0}
-  .sh__m {display:inline-flex;flex:none;align-items:center;gap:6px;font:500 var(--text-xs)/1 var(--font-mono);color:var(--color-ink-faint);text-decoration:none;white-space:nowrap;transition:color .15s}
+  .sh__m {display:inline-flex;flex:none;align-items:center;gap:6px;margin-left:auto;font:500 var(--text-xs)/1 var(--font-mono);color:var(--color-ink-faint);text-decoration:none;white-space:nowrap;transition:color .15s}
   .sh__m svg {transition:transform .2s var(--ease-out)}
-  .sh__m:hover {color:var(--color-ink)}
+  .sh__m-short {display:none}
   @media (hover:hover) and (pointer:fine) {
+    .sh__m:hover {color:var(--color-ink)}
     .sh__m:hover svg {transform:translateX(3px)}
   }
   .sh__my {font:400 var(--text-xl)/1.4 var(--font-myanmar-display);font-style:normal;font-synthesis:none;color:var(--color-accent);letter-spacing:0;transform:translateY(2px)}
   .sh__aside {display:flex;align-items:center;gap:8px;margin-left:auto}
+  .sh__m + .sh__aside {margin-left:0}
+  @media (max-width:639.98px) {
+    .sh__t {font-size:26px}
+    .sh__m-long {display:none}
+    .sh__m-short {display:inline}
+  }
 </style>

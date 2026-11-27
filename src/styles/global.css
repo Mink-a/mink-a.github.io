@@ -153,6 +153,18 @@ html {
   scroll-behavior: smooth;
   /* Pad anchor jumps so the target clears the sticky nav. */
   scroll-padding-top: 96px;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Taps fire immediately (no double-tap-zoom wait); control labels aren't selectable.
+ * :where() keeps these weaker than component rules (the owl needs touch-action: none). */
+:where(button, a, [role="button"]) {
+  touch-action: manipulation;
+}
+:where(button, [role="button"]) {
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 body {
@@ -330,7 +342,7 @@ img, svg {
 html.js .fade-in-up {
   opacity: 0;
   transform: translateY(12px);
-  transition: opacity 400ms ease-out, transform 400ms ease-out;
+  transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out);
 }
 html.js .fade-in-up.is-visible {
   opacity: 1;
@@ -518,4 +530,31 @@ html.js img.blur-up[data-loaded="true"] {
 }
 .shell-main--wide {
   width: min(var(--container-wide), 100% - 48px);
+}
+.shell-main--full {
+  width: 100%;
+  padding-top: 0;
+  overflow-x: clip;
+}
+
+/* Home sections (src/pages/index.astro) set their own width, as the Doop frame does. */
+.home-col {
+  width: min(var(--container-page), 100% - 48px);
+  margin-inline: auto;
+}
+.home-wide {
+  width: min(1120px, 100% - 48px);
+  margin-inline: auto;
+}
+/* A 640 column inside a wide section: the wide section already holds the 24px gutter. */
+.home-wide .home-col {
+  width: min(var(--container-page), 100%);
+}
+.home-sec {
+  padding-bottom: var(--spacing-24);
+}
+@media (max-width: 639.98px) {
+  .home-sec {
+    padding-bottom: var(--spacing-16);
+  }
 }

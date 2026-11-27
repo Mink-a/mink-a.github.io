@@ -1,0 +1,79 @@
+---
+import { architecture } from "../data/architecture";
+
+/**
+ * "How it's built" diagram for a project: two nodes on top, the core, three
+ * below, joined by five edges, with a pulse that travels top-left → core →
+ * bottom. Hover, focus or tap a node to light its edges and read its caption
+ * (src/scripts/demos.ts). Fixed 388×228 geometry; the parent scales it with CSS zoom.
+ */
+type Props = { id: string };
+
+const { id } = Astro.props;
+const arch = architecture[id];
+
+const EDGE_PATHS = {
+  a: "M88 46C88 66 150 62 150 82",
+  b: "M300 46C300 66 238 62 238 82",
+  "1": "M110 138C110 160 60 154 60 176",
+  "2": "M194 138V176",
+  "3": "M278 138C278 160 328 154 328 176",
+} as const;
+const PULSE = {
+  left: "M88 46C88 66 150 62 150 82L150 110L110 138C110 160 60 154 60 176",
+  center: "M88 46C88 66 150 62 150 82L194 110L194 138V176",
+} as const;
+// [left, top, width, height] and the edges each node lights, per node position.
+const BOXES: readonly (readonly [number, number, number, number])[] = [[0, 0, 176, 46], [212, 0, 176, 46], [34, 82, 320, 56], [0, 176, 120, 52], [134, 176, 120, 52], [268, 176, 120, 52]];
+const NODE_EDGES: readonly (readonly string[])[] = [["a"], ["b"], ["a", "b", "1", "2", "3"], ["1"], ["2"], ["3"]];
+---
+{arch && (
+  <div class="arch" data-arch>
+    <div class="arch__map">
+      <svg class="arch__edges" viewBox="0 0 388 228" aria-hidden="true">
+        {(Object.keys(EDGE_PATHS) as (keyof typeof EDGE_PATHS)[]).map((k) => (
+          <path class={`ae e-${k}`} d={EDGE_PATHS[k]} stroke-dasharray={arch.dashed?.includes(k) ? "4 4" : undefined} />
+        ))}
+        <circle class="arch__pulse" r="3.5"><animateMotion dur="2.8s" repeatCount="indefinite" path={PULSE[arch.pulse]} /></circle>
+      </svg>
+      {arch.nodes.map((node, n) => {
+        const [left, top, width, height] = BOXES[n];
+        return (
+          <button
+            type="button"
+            class:list={["an", node.kind && `an--${node.kind}`]}
+            data-node={node.id}
+            data-edges={NODE_EDGES[n].map((e) => `e-${e}`).join(" ")}
+            data-cap={node.cap}
+            style={`left:${left}px;top:${top}px;width:${width}px;height:${height}px`}
+          ><b>{node.title}</b><span>{node.sub}</span></button>
+        );
+      })}
+    </div>
+    <p class="arch__cap" data-cap aria-live="polite">{arch.idle}</p>
+  </div>
+)}
+
+<style is:global>
+  .arch {width:388px;padding-top:40px}
+  .arch__map {position:relative;width:388px;height:228px}
+  .arch__edges {position:absolute;inset:0;width:388px;height:228px;overflow:visible}
+  .ae {fill:none;stroke:var(--color-ink-faint);stroke-opacity:.45;stroke-width:1.5;transition:stroke .2s,stroke-opacity .2s,stroke-width .2s}
+  .ae.is-on {stroke:var(--color-accent);stroke-opacity:1;stroke-width:2}
+  .arch__pulse {fill:var(--color-accent)}
+  .an {position:absolute;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;padding:0 12px;border:0;border-radius:12px;background:var(--color-raised);box-shadow:0 0 0 1px var(--color-line),0 8px 20px -16px rgba(0,0,0,.35);text-align:left;cursor:default;transition:transform .2s var(--ease-pop),box-shadow .2s}
+  .an b {font:600 13px/1.1 var(--font-sans);color:var(--color-ink)}
+  .an span {max-width:100%;overflow:hidden;text-overflow:ellipsis;font:500 10.5px/1.2 var(--font-mono);color:var(--color-ink-faint);white-space:nowrap}
+  .an:focus-visible, .an.is-on {transform:translateY(-2px);box-shadow:0 0 0 1.5px var(--color-accent),0 10px 22px -14px rgba(0,0,0,.4);outline:none}
+  @media (hover:hover) and (pointer:fine) {
+    .an:hover {transform:translateY(-2px);box-shadow:0 0 0 1.5px var(--color-accent),0 10px 22px -14px rgba(0,0,0,.4)}
+  }
+  .an--core {background:var(--color-ink)}
+  .an--core b {color:var(--color-ground)}
+  .an--core span {color:color-mix(in srgb,var(--color-ground) 70%,transparent)}
+  .an--ghost {background:transparent;box-shadow:0 0 0 1px var(--color-line);border:1px dashed var(--color-ink-faint)}
+  .arch__cap {margin:14px 2px 0;min-height:40px;font-size:12.5px;line-height:1.5;color:var(--color-ink-muted)}
+  @media (prefers-reduced-motion:reduce) {
+    .arch__pulse {display:none}
+  }
+</style>

@@ -1,0 +1,15 @@
+<div class="kite-zone" data-kite>
+  <svg class="kite-line" width="100%" height="100%" aria-hidden="true"><path data-line d="" stroke="var(--color-ink-faint)" stroke-width="1" fill="none" stroke-dasharray="3 4"></path></svg>
+  <svg class="kite" viewBox="0 0 64 80" fill="none" aria-hidden="true">
+    <path d="M32 2 60 34 32 58 4 34Z" fill="var(--color-accent)"></path>
+    <path d="M32 2v56M4 34h56" stroke="var(--color-on-accent)" stroke-opacity=".55" stroke-width="1.2"></path>
+    <path d="M32 58c-4 6 4 9 0 14s4 7 0 8" stroke="var(--color-milktea)" stroke-width="2" stroke-linecap="round"></path>
+    <path d="M28 64l-5 2 5 1zM36 71l5 1-5 2z" fill="var(--color-milktea)"></path>
+  </svg>
+</div>
+
+<style is:global>
+  .kite-zone{position:absolute;inset:0;cursor:crosshair}
+  .kite{position:absolute;left:50%;top:42%;width:64px;height:80px;margin:-40px 0 0 -32px}
+  .kite-line{position:absolute;inset:0;pointer-events:none}
+</style>
