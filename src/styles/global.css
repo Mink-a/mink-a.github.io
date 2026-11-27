@@ -231,111 +231,9 @@ img, svg {
   }
 }
 
-/* Not .h-2/.h-3: those are Tailwind height utilities (8px/12px) and would clip wrapped titles. */
-.title-2 {
-  font-size: clamp(24px, 3.5vw, 32px);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  font-weight: 600;
-}
-
-.title-3 {
-  font-size: 1.2rem;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-  font-weight: 600;
-}
-
-.eyebrow {
-  font-size: 0.8rem;
-  line-height: 1;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  font-weight: 600;
-  color: var(--color-ink-faint);
-}
-
-.body-lg {
-  font-size: 1.13rem;
-  line-height: 1.7;
-}
-
-/* Resume article styling — applied wherever .resume wraps rendered markdown. */
-.resume {
-  color: var(--color-ink-muted);
-  line-height: 1.7;
-}
-.resume > h1 {
-  font-size: clamp(32px, 5vw, 44px);
-  font-weight: 700;
-  color: var(--color-ink);
-  letter-spacing: -0.03em;
-  margin: 0 0 12px;
-}
-.resume > h1 + p {
-  color: var(--color-ink);
-  font-weight: 600;
-  margin: 0 0 12px;
-}
-.resume > h1 + p + p {
-  color: var(--color-ink-muted);
-  font-size: 15px;
-  margin: 0 0 24px;
-}
-.resume hr {
-  border: none;
-  border-top: 1px solid var(--color-line);
-  margin: 40px 0;
-}
-.resume h2 {
-  font-size: 20px;
-  font-weight: 600;
-  color: var(--color-ink);
-  letter-spacing: -0.02em;
-  margin: 0 0 16px;
-}
-.resume h3 {
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--color-ink);
-  margin: 24px 0 4px;
-}
-.resume p {
-  margin: 10px 0 0;
-}
-.resume strong {
-  color: var(--color-ink);
-  font-weight: 600;
-}
-.resume em {
-  font-style: normal;
-  color: var(--color-ink-faint);
-  font-size: 14px;
-}
-.resume a {
-  color: var(--color-accent);
-}
-.resume a:hover {
-  text-decoration: underline;
-}
-.resume ul {
-  list-style: disc;
-  padding-left: 24px;
-  margin-top: 8px;
-}
-.resume ul li {
-  margin-top: 4px;
-}
+/* Printing (the résumé page): plain white paper. The sheet styles its own print layout. */
 @media print {
   body { background: white; color: black; }
-  .resume,
-  .resume > h1,
-  .resume > h1 + p,
-  .resume strong,
-  .resume h2,
-  .resume h3 { color: black !important; }
-  .resume a { color: black !important; }
-  .resume hr { border-color: #ccc !important; }
 }
 
 /* Entry animation — set by IntersectionObserver in Task 14 */
@@ -418,10 +316,16 @@ html.js img.blur-up[data-loaded="true"] {
   transition: opacity 150ms ease, color 150ms ease, background 150ms ease,
     border-color 150ms ease;
 }
-.code-copy-btn:hover {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.16);
-  border-color: rgba(255, 255, 255, 0.28);
+@media (hover: hover) and (pointer: fine) {
+  .code-copy-btn:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.28);
+  }
+}
+.code-copy-btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
 .code-copy-btn.is-copied {
   color: #4ade80;
@@ -437,52 +341,51 @@ html.js img.blur-up[data-loaded="true"] {
   }
 }
 
-/* Toolbar chips flash accent on a successful copy. */
-[data-post-toolbar] .is-copied {
-  color: var(--color-accent);
-  border-color: var(--color-accent);
+/* Post toolbar: 30px pills, a mono label, thermos on a successful copy. */
+.post-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: var(--spacing-6);
 }
-
-/* Post toolbar chips, divider, label, and the source-language badge. */
 .post-chip {
   display: inline-flex;
   align-items: center;
-  gap: 0.375rem;
-  border-radius: 0.375rem;
-  border: 1px solid var(--color-line);
-  padding: 0.375rem 0.625rem;
-  font-size: 0.75rem;
-  font-weight: 500;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  font: 500 13px/1 var(--font-sans);
   color: var(--color-ink-muted);
+  text-decoration: none;
   cursor: pointer;
-  transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease;
+  transition: color 0.15s, background-color 0.2s;
 }
-.post-chip:hover {
-  color: var(--color-ink);
-  border-color: var(--color-line);
+@media (hover: hover) and (pointer: fine) {
+  .post-chip:hover {
+    color: var(--color-ink);
+    background: var(--color-surface-2);
+  }
+}
+.post-chip:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+[data-post-toolbar] .is-copied {
+  color: var(--color-thermos);
 }
 .post-toolbar-divider {
   width: 1px;
-  height: 1rem;
-  margin: 0 0.25rem;
+  height: 16px;
+  margin: 0 4px;
   background: var(--color-line);
 }
 .post-toolbar-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  font-size: 0.75rem;
+  font: 500 var(--text-xs)/1 var(--font-mono);
   color: var(--color-ink-faint);
-}
-.post-lang-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  border-radius: 9999px;
-  border: 1px solid var(--color-line);
-  padding: 0.125rem 0.625rem;
-  font-size: 0.75rem;
-  color: var(--color-ink-muted);
 }
 
 /* Chat "assistant is typing" indicator — three dots bouncing/fading in stagger
@@ -522,8 +425,18 @@ html.js img.blur-up[data-loaded="true"] {
 /* Layout shell (src/layouts/Base.astro) */
 .shell-main {
   margin-inline: auto;
-  padding-top: 48px;
+  /* Header 64 + 64 puts page headers at the Doop frames' 128; 56 + 16 = 72 on phones. */
+  padding-top: 64px;
   min-width: 0;
+}
+@media (max-width: 639.98px) {
+  .shell-main {
+    padding-top: 16px;
+  }
+}
+.shell-main--page,
+.shell-main--wide {
+  padding-bottom: var(--spacing-24);
 }
 .shell-main--page {
   width: min(var(--container-page), 100% - 48px);
@@ -531,10 +444,142 @@ html.js img.blur-up[data-loaded="true"] {
 .shell-main--wide {
   width: min(var(--container-wide), 100% - 48px);
 }
+@media (max-width: 639.98px) {
+  .shell-main--page,
+  .shell-main--wide {
+    padding-bottom: var(--spacing-16);
+  }
+}
 .shell-main--full {
   width: 100%;
   padding-top: 0;
   overflow-x: clip;
+}
+
+/* The 640 reading column inside a `wide` (880) page. */
+.page-col {
+  width: min(var(--container-page), 100%);
+  margin-inline: auto;
+}
+
+/*
+ * Reading type for posts, project write-ups, privacy and policy. Shiki keeps
+ * its own dark theme for code blocks; scripts/post-tools.ts wraps them.
+ */
+.prose {
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  color: var(--color-ink-muted);
+  overflow-wrap: break-word;
+}
+.prose[lang="my"], .prose [lang="my"] {
+  line-height: var(--leading-myanmar);
+}
+.prose > * + * {
+  margin-top: 1.1em;
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+/* Some posts use `#` for their sections; they read as h2 here (the page h1 is the title). */
+.prose :is(h1, h2) {
+  font: 600 var(--text-xl)/1.3 var(--font-display);
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+  margin-top: 2.2em;
+  scroll-margin-top: 96px;
+}
+.prose h3 {
+  font: 600 var(--text-lg)/1.35 var(--font-display);
+  color: var(--color-ink);
+  margin-top: 1.6em;
+  scroll-margin-top: 96px;
+}
+.prose[lang="my"] :is(h1, h2, h3), .prose :is(h1, h2, h3)[lang="my"] {
+  font-family: var(--font-myanmar);
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+.prose a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 0.15s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .prose a:hover {
+    color: var(--color-accent);
+  }
+}
+.prose strong {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+.prose :is(ul, ol) {
+  padding-left: 1.4em;
+}
+.prose ul {
+  list-style: disc;
+}
+.prose ol {
+  list-style: decimal;
+}
+.prose li + li {
+  margin-top: 0.4em;
+}
+.prose li::marker {
+  color: var(--color-ink-faint);
+}
+.prose :not(pre) > code {
+  font: 500 0.9em var(--font-mono);
+  background: var(--color-surface-2);
+  color: var(--color-ink);
+  border-radius: 6px;
+  padding: 0.1em 0.35em;
+}
+.prose pre {
+  border-radius: var(--radius-md);
+  padding: 16px;
+  overflow-x: auto;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.prose pre code {
+  font-family: var(--font-mono);
+}
+.prose blockquote {
+  border-left: 3px solid var(--color-milktea);
+  padding-left: 1em;
+  color: var(--color-ink);
+}
+.prose img {
+  border-radius: var(--radius-md);
+  box-shadow: 0 0 0 1px var(--color-line);
+}
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--color-line);
+  margin: 2.5em 0;
+}
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+.prose :is(th, td) {
+  border-bottom: 1px solid var(--color-line);
+  padding: 8px 10px 8px 0;
+  text-align: left;
+  vertical-align: top;
+}
+.prose th {
+  font: 500 var(--text-xs)/1.4 var(--font-mono);
+  color: var(--color-ink-faint);
+}
+.prose .code-block {
+  margin-top: 1.1em;
 }
 
 /* Home sections (src/pages/index.astro) set their own width, as the Doop frame does. */

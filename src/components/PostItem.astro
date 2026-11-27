@@ -1,0 +1,59 @@
+---
+/**
+ * A post row on the Writing page (Doop PostItem): mono date, title, one-line
+ * description, mono tags, language tag and an arrow that nudges on hover.
+ * `script="my"` sets lang="my" so Burmese text uses Pyidaungsu with taller lines.
+ * `data-script` is the hook scripts/writing-filter.ts filters on.
+ */
+interface Props {
+  href: string;
+  date: string;
+  script: string;
+  title: string;
+  desc: string;
+  tags?: string;
+  langLabel: string;
+}
+
+const { href, date, script, title, desc, tags, langLabel } = Astro.props;
+---
+<a class="pi" href={href} data-script={script}>
+  <span class="pi__date">{date}</span>
+  <span class="pi__main" lang={script === "my" ? "my" : "en"}>
+    <span class="pi__title">{title}</span>
+    <span class="pi__desc">{desc}</span>
+    {tags && <span class="pi__tags">{tags}</span>}
+  </span>
+  <span class="pi__end">
+    <span class="pi__lang">{langLabel}</span>
+    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6h7M6.5 3l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+  </span>
+</a>
+
+<style is:global>
+  .pi {display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px;align-items:start;padding:18px 14px;margin:0 -14px;border-radius:var(--radius-md);text-decoration:none;color:var(--color-ink);font-family:var(--font-sans);transition:background-color .2s}
+  .pi__date {font:500 var(--text-xs)/1.9 var(--font-mono);color:var(--color-ink-faint)}
+  .pi__main {display:flex;flex-direction:column;gap:4px;min-width:0}
+  .pi__title {font-weight:600;font-size:var(--text-base);line-height:1.4;letter-spacing:-.01em;overflow-wrap:anywhere}
+  .pi__desc {font-size:var(--text-sm);line-height:var(--leading-body);color:var(--color-ink-muted);overflow-wrap:anywhere}
+  .pi__main:lang(my) .pi__title, .pi__main:lang(my) .pi__desc {font-family:var(--font-myanmar);letter-spacing:0;line-height:var(--leading-myanmar)}
+  .pi__tags {font:500 11px/1.5 var(--font-mono);color:var(--color-ink-faint);margin-top:2px}
+  .pi__end {display:inline-flex;align-items:center;gap:10px;padding-top:3px;color:var(--color-ink-faint)}
+  .pi__lang {font:500 11px/1 var(--font-mono);padding:4px 7px;border-radius:6px;background:var(--color-surface);color:var(--color-ink-muted);transition:background-color .2s}
+  .pi svg {transition:transform .2s var(--ease-out),color .15s}
+  @media (hover:hover) and (pointer:fine) {
+    .pi:hover {background:var(--color-surface)}
+    .pi:hover .pi__lang {background:var(--color-raised)}
+    .pi:hover svg {transform:translateX(3px);color:var(--color-accent)}
+  }
+  .pi:focus-visible {outline:2px solid var(--color-accent);outline-offset:2px}
+  .pi:focus-visible svg {transform:translateX(3px);color:var(--color-accent)}
+  .posts [data-hidden] {display:none}
+
+  /* Mobile: date stacks above the text, the language tag stays with the arrow. */
+  @media (max-width:639.98px) {
+    .pi {grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:16px 12px;margin:0 -12px}
+    .pi__date {grid-column:1 / -1;line-height:1.4}
+    .pi__end {padding-top:0;align-self:start}
+  }
+</style>

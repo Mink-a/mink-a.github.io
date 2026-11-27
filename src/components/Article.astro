@@ -1,0 +1,30 @@
+---
+/**
+ * Body layout for posts and project write-ups: the 640 reading column (the
+ * caller passes `<div class="prose" lang>`), and from 1100px a 200px
+ * "On this page" rail beside it, 880 in all. Below 1100px the rail is dropped.
+ */
+import Toc from "./Toc.astro";
+
+interface Props {
+  toc: { depth: number; slug: string; text: string }[];
+}
+
+const { toc } = Astro.props;
+---
+<div class:list={["art", toc.length > 0 && "art--toc"]}>
+  <div class="art__body"><slot /></div>
+  {toc.length > 0 && <Toc headings={toc} />}
+</div>
+
+<style is:global>
+  .art__body {width:min(var(--container-page), 100%);margin-inline:auto;min-width:0}
+  .art .toc {display:none}
+  @media (min-width:1100px) {
+    .art--toc {display:grid;grid-template-columns:minmax(0, 640px) 200px;gap:40px;justify-content:center}
+    .art--toc .art__body {width:auto;margin:0}
+    /* The body sits at the left of the 880 grid; line the page's 640 columns (trail, header, section heads) up with it. */
+    main:has(.art--toc) .page-col {margin-left:0}
+    .art--toc .toc {display:block}
+  }
+</style>

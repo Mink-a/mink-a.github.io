@@ -1,47 +1,36 @@
 ---
 import Base from "../layouts/Base.astro";
+import Button from "../components/Button.astro";
+import Kite from "../components/lab/Kite.astro";
 ---
-<Base title="404 — Min Khant Kyaw" description="This page took a different flight path.">
-  <div class="flex flex-col items-start gap-8 pt-12">
-    <pre class="text-ink-faint leading-tight text-xs sm:text-sm font-mono whitespace-pre" aria-hidden="true">
-{`        ___
-       /   \\
-      /     \\
-     /       \\
-    /  ___    \\
-   /  /   \\    \\
-  /  /     \\____\\
- /__/__________\\
-    \\_____/
-`}
-    </pre>
-    <div>
-      <p class="eyebrow mb-3 text-accent">404</p>
-      <h1 class="title-2 mb-4">This page took a different flight path.</h1>
-      <p class="body-lg text-ink-muted max-w-xl">
-        The page you were looking for doesn't exist — or possibly never did. Try the home page,
-        or use the menu at the top.
-      </p>
+<Base title="404 — Min Khant Kyaw" description="This page took a different flight path." width="page">
+  <div class="lost-page">
+    <div class="kite-stage" data-kite-knock><Kite /></div>
+    <h1 class="lost-h1"><span class="lost" lang="my">လမ်းပျောက်<br />သွားပြီ</span><span class="sr-only"> Page not found.</span></h1>
+    <p class="lost-en">Lost the way. This page isn't here, or it moved.</p>
+    <div class="lost-actions">
+      <Button href="/">Back home</Button>
+      <Button tone="ghost" data-ask="" aria-controls="chat-panel">Ask Min</Button>
     </div>
-    <a
-      href="/"
-      class="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-accent text-on-accent font-semibold hover:bg-accent/90 transition-colors"
-    >
-      <span aria-hidden="true">←</span>
-      Take me home
-    </a>
   </div>
 </Base>
 
-<style>
-  pre {
-    animation: glide 6s ease-in-out infinite;
-  }
-  @keyframes glide {
-    0%, 100% { transform: translate(0, 0) rotate(0deg); }
-    50% { transform: translate(20px, -10px) rotate(2deg); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    pre { animation: none; }
+<script>
+  import "../scripts/lab-toys";
+  import "../scripts/kite-knock";
+</script>
+
+<style is:global>
+  .lost-page{display:flex;flex-direction:column;align-items:flex-start;gap:var(--spacing-4)}
+  .kite-stage{position:relative;width:100%;height:280px;margin-bottom:var(--spacing-6);border-radius:var(--radius-lg);background:var(--color-surface);overflow:hidden}
+  .kite-stage .kite{cursor:pointer;border-radius:8px}
+  .kite-stage .kite:focus-visible{outline:2px solid var(--color-accent);outline-offset:4px}
+  .lost-h1{margin:0}
+  .lost{display:block;font-family:var(--font-myanmar-display);font-weight:400;font-size:64px;line-height:1.35;letter-spacing:0;color:var(--color-turmeric);-webkit-text-stroke:3px var(--color-ink);paint-order:stroke fill;text-shadow:3px 3px 0 var(--color-accent)}
+  .lost-en{margin:0;font-size:var(--text-lg);color:var(--color-ink-muted)}
+  .lost-actions{display:flex;flex-wrap:wrap;gap:var(--spacing-3);margin-top:var(--spacing-4)}
+  @media (max-width:639.98px){
+    .kite-stage{height:220px}
+    .lost{font-size:44px}
   }
 </style>

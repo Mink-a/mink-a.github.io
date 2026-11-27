@@ -1,0 +1,42 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import PageHeader from "../components/PageHeader.astro";
+import LabTile from "../components/LabTile.astro";
+import { labToys } from "../components/lab";
+
+const count = String(labToys.length).padStart(2, "0");
+---
+<Base
+  title="Lab — Min Khant Kyaw"
+  description="Small interactive experiments from minkhantkyaw.com."
+  width="wide"
+>
+  <Breadcrumb visible={false} items={[{ label: "Home", href: "/" }, { label: "Lab" }]} />
+  <PageHeader
+    meta={`${count} experiments`}
+    title="Lab"
+    my="စမ်းသပ်ခန်း"
+    lead="Small things I made for this site, most of them pulled out of real products. Press, drag and break them."
+  />
+  <div class="lab-grid">
+    {
+      labToys.map(({ title, hint, Component }) => (
+        <LabTile title={title} hint={hint}>
+          <Component slot="toy" />
+        </LabTile>
+      ))
+    }
+  </div>
+</Base>
+
+<script>
+  import "../scripts/lab-toys";
+  import "../scripts/inview";
+</script>
+
+<style is:global>
+  .lab-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 24px}
+  @media (max-width:879.98px){.lab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:639.98px){.lab-grid{grid-template-columns:minmax(0,1fr)}}
+</style>

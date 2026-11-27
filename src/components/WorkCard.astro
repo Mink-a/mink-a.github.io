@@ -1,34 +1,40 @@
 ---
 /**
  * A project as a stage: the demo slot holds a small live replica of the
- * product's key moment (never a screenshot), then title, year, one line and a
- * mono tech line. The act slot sits after the year (the mobile ⓘ button).
+ * product's key moment, then title, year, one line and a mono tech line. The
+ * act slot sits after the year (the mobile ⓘ button). `stage="media"` holds a
+ * 16:10 image edge to edge instead (projects index, Writing's Latest cover);
+ * `clamp` limits the blurb to three lines.
  */
 type Props = {
   title: string;
   href: string;
-  year: string;
+  year?: string;
   blurb: string;
-  tech: string;
+  tech?: string;
+  titleLang?: string;
+  blurbLang?: string;
+  stage?: "demo" | "media";
+  clamp?: boolean;
 };
 
-const { title, href, year, blurb, tech } = Astro.props;
+const { title, href, year, blurb, tech, titleLang, blurbLang, stage = "demo", clamp = false } = Astro.props;
 ---
 <article class="work">
-  <div class="work__stage"><slot name="demo" /></div>
+  <div class:list={["work__stage", stage === "media" && "work__stage--media"]}><slot name="demo" /></div>
   <div class="work__meta">
     <div class="work__row">
-      <h3 class="work__title"><a href={href}><span>{title}</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></h3>
-      <span class="work__end"><span class="work__year">{year}</span>{Astro.slots.has("act") && <span class="work__act"><slot name="act" /></span>}</span>
+      <h3 class="work__title"><a href={href}><span lang={titleLang}>{title}</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></h3>
+      <span class="work__end">{year && <span class="work__year">{year}</span>}{Astro.slots.has("act") && <span class="work__act"><slot name="act" /></span>}</span>
     </div>
-    <p class="work__blurb">{blurb}</p>
-    <p class="work__tech">{tech}</p>
+    <p class:list={["work__blurb", clamp && "work__blurb--clamp"]} lang={blurbLang}>{blurb}</p>
+    {tech && <p class="work__tech">{tech}</p>}
   </div>
 </article>
 
 <style is:global>
   .work {display:flex;flex-direction:column;gap:var(--spacing-4);font-family:var(--font-sans)}
-  .work__stage {position:relative;height:380px;border-radius:var(--radius-lg);background:var(--color-surface);display:grid;place-items:center;overflow:hidden;transition:background-color .25s ease}
+  .work__stage {position:relative;height:380px;border-radius:var(--radius-lg);background:var(--color-surface);display:grid;grid-template-columns:minmax(0,1fr);place-items:center;overflow:hidden;transition:background-color .25s ease}
   .work__meta {padding:0 4px}
   .work__row {display:flex;align-items:baseline;justify-content:space-between;gap:12px}
   .work__title {margin:0;font:600 var(--text-base)/1.3 var(--font-sans);color:var(--color-ink)}
@@ -39,6 +45,11 @@ const { title, href, year, blurb, tech } = Astro.props;
   .work__tech {margin:8px 0 0;font:400 var(--text-xs)/1.5 var(--font-mono);color:var(--color-ink-faint)}
   .work__end {display:inline-flex;align-items:center;gap:8px;flex:none}
   .work__act {display:inline-flex}
+  .work__stage--media {height:auto;aspect-ratio:16 / 10;display:block}
+  .work__stage--media img {width:100%;height:100%;object-fit:cover;display:block}
+  .work__blurb--clamp {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+  .work__title [lang="my"] {font-family:var(--font-myanmar);line-height:1.6}
+  .work__blurb[lang="my"] {line-height:var(--leading-myanmar)}
   @media (hover:hover) and (pointer:fine) {
     .work:hover .work__stage {background:var(--color-surface-2)}
     .work:hover .work__title svg {transform:translate(2px,-2px);color:var(--color-accent)}

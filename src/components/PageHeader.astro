@@ -1,0 +1,47 @@
+---
+/**
+ * The inner pages' header, from the Doop Writing and Lab frames: a mono meta
+ * line (prop or `meta` slot, for links), the h1 with an optional Burmese
+ * subtitle in Myittar, and a lead. The default slot follows the lead (a
+ * project's tech line and links); the `aside` slot sits to the right of the
+ * title block (e.g. the résumé's Download button).
+ */
+interface Props {
+  title: string;
+  my?: string;
+  meta?: string;
+  lead?: string;
+  titleLang?: string;
+}
+
+const { title, my, meta, lead, titleLang } = Astro.props;
+const hasMeta = Boolean(meta) || Astro.slots.has("meta");
+---
+<header class="ph page-col">
+  <div class="ph__main">
+    {hasMeta && <p class="ph__meta">{meta ?? <slot name="meta" />}</p>}
+    <h1 class="ph__t"><span lang={titleLang}>{title}</span>{my && <span class="ph__my" lang="my">{my}</span>}</h1>
+    {lead && <p class="ph__lead">{lead}</p>}
+    <slot />
+  </div>
+  {Astro.slots.has("aside") && <div class="ph__aside"><slot name="aside" /></div>}
+</header>
+
+<style is:global>
+  .ph {display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:var(--spacing-12)}
+  .ph__main {min-width:0}
+  .ph__meta {margin:0 0 var(--spacing-4);font:500 var(--text-xs)/1.4 var(--font-mono);color:var(--color-ink-faint)}
+  .ph__meta a {color:inherit;text-decoration:underline;text-decoration-color:var(--color-line);text-underline-offset:3px;transition:color .15s}
+  .ph__t {display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:0 0 var(--spacing-4);font:600 var(--text-3xl)/1.1 var(--font-display);letter-spacing:-.02em;color:var(--color-ink)}
+  .ph__t > [lang="my"]:first-child {font-family:var(--font-myanmar);line-height:1.4;letter-spacing:0}
+  .ph__my {font:400 var(--text-2xl)/1.3 var(--font-myanmar-display);color:var(--color-accent);letter-spacing:0}
+  .ph__lead {margin:0;max-width:520px;font-size:var(--text-lg);line-height:var(--leading-body);color:var(--color-ink-muted)}
+  .ph__aside {display:flex;gap:8px;flex:none}
+  @media (hover:hover) and (pointer:fine) {
+    .ph__meta a:hover {color:var(--color-ink)}
+  }
+  @media (max-width:639.98px) {
+    .ph__t {font-size:36px}
+    .ph__my {font-size:var(--text-xl)}
+  }
+</style>

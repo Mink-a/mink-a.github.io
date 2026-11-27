@@ -39,6 +39,7 @@ function bindKite(z: HTMLElement) {
     l.setAttribute("d", `M24 ${h - 16} Q ${cx - 30} ${cy + 60} ${cx} ${cy}`);
   };
   const frame = () => {
+    if (z.hasAttribute("data-knock")) { raf = 0; return; }
     x += (tx - x) * 0.08;
     y += (ty - y) * 0.08;
     r += ((tx - x) * 0.6 - r) * 0.1;
@@ -53,6 +54,7 @@ function bindKite(z: HTMLElement) {
     raf = requestAnimationFrame(frame);
   };
   const kick = () => {
+    if (z.hasAttribute("data-knock")) return;
     if (reduced()) {
       x = tx; y = ty; r = 0;
       render();
@@ -80,6 +82,7 @@ function bindKite(z: HTMLElement) {
     tx = 0; ty = 0;
     kick();
   });
+  z.addEventListener("kite:resume", kick);
   render();
   cleanups.add(() => {
     cancelAnimationFrame(raf);

@@ -1,39 +1,38 @@
 ---
 import Base from "../layouts/Base.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Button from "../components/Button.astro";
 import { resumeCSS, renderResumeBody } from "../data/resume";
 ---
 <Base
   title="Resume — Min Khant Kyaw"
   description="Resume of Min Khant Kyaw — full-stack software engineer."
 >
-  <Breadcrumb items={[
+  <Breadcrumb visible={false} items={[
     { label: "Home", href: "/" },
     { label: "Resume" },
   ]} />
 
-  <!-- One A4-wide column for the label row and the sheet, so the Download
-       button's right edge lines up with the sheet and the label and sheet
-       line up with the breadcrumb on the left. -->
-  <div class="max-w-[210mm]">
-    <div class="flex items-center justify-between gap-4 mb-8 lg:mb-10">
-      <h1 class="text-xs uppercase tracking-[0.16em] font-semibold text-accent">
-        Resume
-      </h1>
-      <a
-        href="/Min-Khant-Kyaw-Resume.pdf"
-        download
-        class="inline-flex items-center gap-2 text-sm font-semibold text-ink hover:text-accent transition-colors"
-      >
-        <span aria-hidden="true">⬇</span>
-        Download PDF
-      </a>
-    </div>
+  <div class="resume-page">
+    <PageHeader meta="A4 · one page" title="Résumé">
+      <Button slot="aside" tone="ghost" href="/Min-Khant-Kyaw-Resume.pdf" download="">
+        <span aria-hidden="true">⬇</span> Download PDF
+      </Button>
+    </PageHeader>
 
-    <style is:inline id="resume-css" set:html={resumeCSS}></style>
-    <div class="resume-doc" data-resume-doc set:html={renderResumeBody()}></div>
+    <div class="max-w-[210mm]">
+      <style is:inline id="resume-css" set:html={resumeCSS}></style>
+      <div class="resume-doc" data-resume-doc set:html={renderResumeBody()}></div>
+    </div>
   </div>
 </Base>
+
+<style is:global>
+  /* Header and sheet share the sheet's 210mm column. */
+  .resume-page {max-width:210mm;margin-inline:auto}
+  .resume-page .ph {width:100%}
+</style>
 
 <script>
   import { fitResumeDocument } from "../lib/resumeFit";

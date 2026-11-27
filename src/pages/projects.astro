@@ -1,17 +1,68 @@
 ---
 import Base from "../layouts/Base.astro";
-import ProjectList from "../components/ProjectList.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
+import PageHeader from "../components/PageHeader.astro";
+import WorkCard from "../components/WorkCard.astro";
+import BlurImage from "../components/BlurImage.astro";
+import { getCollection } from "astro:content";
+import { work } from "../data/work";
+
+const entries = (await getCollection("projects")).sort((a, b) => b.data.order - a.data.order);
+const years = new Map(work.map((w) => [w.id, w.year]));
+const count = String(entries.length).padStart(2, "0");
 ---
 <Base
   title="Projects — Min Khant Kyaw"
   description="Selected work and side projects by Min Khant Kyaw."
+  width="wide"
 >
-  <Breadcrumb items={[
+  <Breadcrumb visible={false} items={[
     { label: "Home", href: "/" },
     { label: "Projects" },
   ]} />
 
-  <h1 class="title-2 mb-12 lg:mb-16 fade-in-up">Things I've built.</h1>
-  <ProjectList />
+  <PageHeader
+    meta={`${count} projects`}
+    title="Work"
+    my="လက်ရာများ"
+    lead="Things I've built at work and on the side, newest first."
+  />
+
+  <ol class="pj-grid">
+    {entries.map((entry) => (
+      <li>
+        <WorkCard
+          stage="media"
+          clamp
+          title={entry.data.title}
+          href={`/projects/${entry.id}`}
+          year={years.get(entry.id)}
+          blurb={entry.data.description}
+          tech={entry.data.tech.slice(0, 4).join(" · ")}
+        >
+          <Fragment slot="demo">
+            {entry.data.image ? (
+              <BlurImage
+                src={entry.data.image}
+                alt={`${entry.data.title} cover`}
+                ratio="16 / 10"
+                class="size-full"
+              />
+            ) : (
+              <span class="pj-type">{entry.data.type}</span>
+            )}
+          </Fragment>
+        </WorkCard>
+      </li>
+    ))}
+  </ol>
 </Base>
+
+<style is:global>
+  .pj-grid {list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:40px 24px}
+  .pj-grid > li {min-width:0}
+  .pj-type {position:absolute;inset:0;display:grid;place-items:center;padding:16px;text-align:center;font:500 var(--text-xs)/1.4 var(--font-mono);color:var(--color-ink-faint)}
+  @media (min-width:640px) {
+    .pj-grid {grid-template-columns:repeat(2, minmax(0, 1fr))}
+  }
+</style>

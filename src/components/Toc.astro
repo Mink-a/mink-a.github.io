@@ -1,0 +1,38 @@
+---
+/**
+ * "On this page" for posts and project write-ups. scripts/toc-spy.ts drives the
+ * active state through [data-toc-link], data-section, data-depth and the
+ * data-active / data-active-parent attributes it writes.
+ */
+import { burmeseLang } from "../lib/script";
+
+interface Props {
+  headings: { depth: number; slug: string; text: string }[];
+}
+
+const { headings } = Astro.props;
+---
+<aside class="toc" aria-label="On this page">
+  <p class="toc__label">On this page</p>
+  <ul>
+    {headings.map((h) => (
+      <li>
+        <a href={`#${h.slug}`} lang={burmeseLang(h.text)} data-toc-link data-section={h.slug} data-depth={h.depth}>{h.text}</a>
+      </li>
+    ))}
+  </ul>
+</aside>
+
+<style is:global>
+  .toc {position:sticky;top:96px;align-self:start}
+  .toc__label {margin:0 0 12px;font:500 var(--text-xs)/1 var(--font-mono);color:var(--color-ink-faint)}
+  .toc ul {margin:0;padding:0;list-style:none;border-left:1px solid var(--color-line)}
+  .toc a {display:block;margin-left:-1px;padding:5px 0 5px 14px;border-left:1px solid transparent;font-size:var(--text-sm);line-height:1.4;color:var(--color-ink-muted);text-decoration:none;transition:color .15s,border-color .15s}
+  .toc a[data-depth="3"] {padding-left:26px}
+  .toc a[lang="my"] {font-family:var(--font-myanmar);line-height:1.6}
+  .toc a[data-active="true"] {color:var(--color-ink);border-left-color:var(--color-accent)}
+  .toc a[data-active-parent="true"] {color:var(--color-ink)}
+  @media (hover:hover) and (pointer:fine) {
+    .toc a:hover {color:var(--color-ink)}
+  }
+</style>

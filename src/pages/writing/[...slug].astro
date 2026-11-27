@@ -2,7 +2,8 @@
 import Base from "../../layouts/Base.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
 import PostToolbar from "../../components/PostToolbar.astro";
-import { Icon } from "astro-icon/components";
+import Article from "../../components/Article.astro";
+import Badge from "../../components/Badge.astro";
 import { postMarkdownUrl, postEnglishMarkdownUrl, llmPrompt } from "../../lib/postMarkdown";
 import { getCollection, render } from "astro:content";
 import { getEnglishDoc } from "../../lib/buildTranslate";
@@ -68,39 +69,30 @@ const schema = {
   tags={post.data.tags}
   schema={schema}
 >
-  <Breadcrumb items={[
-    { label: "Home", href: "/" },
-    { label: "Writing", href: "/writing" },
-    { label: post.data.title, lang: burmeseLang(post.data.title) },
-  ]} />
+  <div class="page-col">
+    <Breadcrumb items={[
+      { label: "Home", href: "/" },
+      { label: "Writing", href: "/writing" },
+      { label: post.data.title, lang: burmeseLang(post.data.title) },
+    ]} />
+  </div>
 
   <article data-post>
-    <header class="mb-10 lg:mb-14">
-      <p class="text-xs uppercase tracking-[0.16em] font-semibold text-accent mb-3">
-        {formatter.format(post.data.pubDate)}
+    <header class="post-head page-col">
+      <p class="post-head__meta">
+        <time datetime={post.data.pubDate.toISOString()}>{formatter.format(post.data.pubDate)}</time>
+        {langName && (
+          <>
+            <span aria-hidden="true">·</span>
+            <Badge title={langName}>{post.data.lang.toUpperCase()}</Badge>
+          </>
+        )}
       </p>
-      <h1 lang={burmeseLang(post.data.title)} class="text-3xl lg:text-4xl font-bold tracking-tight leading-[1.15] text-ink mb-4">
-        {post.data.title}
-      </h1>
-      <p lang={burmeseLang(post.data.description)} class="text-base lg:text-lg text-ink-muted leading-relaxed mb-6">
-        {post.data.description}
-      </p>
-
+      <h1 lang={burmeseLang(post.data.title)} class="post-head__title">{post.data.title}</h1>
+      <p lang={burmeseLang(post.data.description)} class="post-head__lead">{post.data.description}</p>
       {post.data.tags.length > 0 && (
-        <ul class="flex flex-wrap gap-x-3 gap-y-1 text-xs text-ink-faint">
-          {post.data.tags.map((t) => <li>#{t}</li>)}
-        </ul>
+        <p class="post-head__tags">{post.data.tags.join(" · ")}</p>
       )}
-
-      {langName && (
-        <p class="mt-4">
-          <span class="post-lang-badge">
-            <Icon name="lucide:languages" class="w-3.5 h-3.5" aria-hidden="true" />
-            {langName}
-          </span>
-        </p>
-      )}
-
       <PostToolbar
         mdUrl={postMarkdownUrl(post)}
         enMdUrl={enMdUrl}
@@ -108,39 +100,35 @@ const schema = {
       />
     </header>
 
-    <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_200px] lg:gap-12">
-      <div lang={post.data.lang} class="prose-project text-ink-muted text-base leading-[1.7] space-y-5 [&_a]:text-accent [&_a:hover]:underline [&_h2]:text-xl [&_h2]:lg:text-2xl [&_h2]:font-semibold [&_h2]:tracking-tight [&_h2]:mt-12 [&_h2]:mb-4 [&_h2]:text-ink [&_h2]:scroll-mt-24 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-ink [&_h3]:mt-8 [&_h3]:mb-2 [&_h3]:scroll-mt-24 [&_strong]:text-ink [&_strong]:font-semibold [&_code]:text-accent [&_code]:bg-surface [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded [&_code]:text-[0.9em] [&_pre]:bg-surface [&_pre]:border [&_pre]:border-line [&_pre]:rounded-md [&_pre]:p-4 [&_pre]:overflow-x-auto [&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_pre_code]:text-sm [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-2 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:space-y-2 [&_blockquote]:border-l-2 [&_blockquote]:border-accent [&_blockquote]:pl-5 [&_blockquote]:italic [&_blockquote]:text-ink [&_hr]:border-line [&_hr]:my-10 [&_img:not(.blur-up)]:rounded-md [&_img:not(.blur-up)]:border [&_img:not(.blur-up)]:border-line [&_img:not(.blur-up)]:my-6">
+    <Article toc={toc}>
+      <div class="prose" lang={post.data.lang}>
         <Content />
       </div>
-
-      {toc.length > 0 && (
-        <aside class="hidden lg:block" aria-label="On this page">
-          <div class="sticky top-20">
-            <p class="text-xs uppercase tracking-[0.16em] font-semibold text-ink-faint mb-4">
-              On this page
-            </p>
-            <ul class="space-y-2 border-l border-line">
-              {toc.map((h) => (
-                <li>
-                  <a
-                    href={`#${h.slug}`}
-                    lang={burmeseLang(h.text)}
-                    data-toc-link
-                    data-section={h.slug}
-                    data-depth={h.depth}
-                    class:list={[
-                      "block -ml-px border-l border-transparent py-1 text-sm text-ink-muted hover:text-ink transition-colors data-[active=true]:border-accent data-[active=true]:text-ink data-[active=true]:font-medium data-[active-parent=true]:text-ink",
-                      h.depth === 2 ? "pl-4" : "pl-7",
-                    ]}
-                  >
-                    {h.text}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </aside>
-      )}
-    </div>
+    </Article>
   </article>
+
+  <p class="post-more page-col">
+    <a href="/writing">More writing <span aria-hidden="true">→</span></a>
+  </p>
 </Base>
+
+<style is:global>
+  .post-head {display:block;padding-bottom:var(--spacing-12)}
+  .post-head__meta {display:flex;align-items:center;gap:8px;margin:0 0 var(--spacing-4);font:500 var(--text-xs)/1.4 var(--font-mono);color:var(--color-ink-faint)}
+  .post-head__title {margin:0 0 var(--spacing-4);font:600 var(--text-3xl)/var(--leading-tight) var(--font-display);letter-spacing:var(--tracking-tight);color:var(--color-ink);overflow-wrap:anywhere}
+  .post-head__title[lang="my"] {font-family:var(--font-myanmar);line-height:1.5;letter-spacing:0}
+  .post-head__lead {margin:0;font-size:var(--text-lg);line-height:var(--leading-body);color:var(--color-ink-muted)}
+  .post-head__lead[lang="my"] {line-height:var(--leading-myanmar)}
+  .post-head__tags {margin:var(--spacing-4) 0 0;font:500 var(--text-xs)/1.5 var(--font-mono);color:var(--color-ink-faint)}
+  .post-more {margin-top:var(--spacing-16);padding-bottom:var(--spacing-12);font:500 var(--text-xs)/1 var(--font-mono)}
+  .post-more a {color:var(--color-ink-muted);text-decoration:none;transition:color .15s}
+  .post-more span {display:inline-block;transition:transform .2s var(--ease-out)}
+  .post-more a:focus-visible {color:var(--color-ink)}
+  @media (hover:hover) and (pointer:fine) {
+    .post-more a:hover {color:var(--color-ink)}
+    .post-more a:hover span {transform:translateX(3px)}
+  }
+  @media (max-width:639.98px) {
+    .post-head__title {font-size:30px}
+  }
+</style>

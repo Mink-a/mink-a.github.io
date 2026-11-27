@@ -1,9 +1,14 @@
 ---
 import Base from "../../layouts/Base.astro";
-import Tag from "../../components/Tag.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
-import { getCollection, render } from "astro:content";
+import PageHeader from "../../components/PageHeader.astro";
+import Article from "../../components/Article.astro";
+import Button from "../../components/Button.astro";
+import SectionHead from "../../components/SectionHead.astro";
+import ArchDiagram from "../../components/ArchDiagram.astro";
 import BlurImage from "../../components/BlurImage.astro";
+import { architecture } from "../../data/architecture";
+import { getCollection, render } from "astro:content";
 
 export async function getStaticPaths() {
   const projects = await getCollection("projects");
@@ -16,11 +21,13 @@ export async function getStaticPaths() {
 const { project } = Astro.props;
 const { Content, headings } = await render(project);
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const hasArch = Boolean(architecture[project.id]);
 ---
 <Base
   title={`${project.data.title} — Min Khant Kyaw`}
   description={project.data.description}
   image={project.data.image}
+  width="wide"
 >
   <Breadcrumb items={[
     { label: "Home", href: "/" },
@@ -29,91 +36,71 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
   ]} />
 
   <article>
-    <header class="mb-10 lg:mb-14">
-      <p class="text-xs uppercase tracking-[0.16em] font-semibold text-accent mb-3">
-        {project.data.type}
-      </p>
-      <h1 class="text-3xl lg:text-4xl font-bold tracking-tight leading-[1.15] text-ink mb-4">
-        {project.data.title}
-      </h1>
-      <p class="text-base lg:text-lg text-ink-muted leading-relaxed mb-6">
-        {project.data.description}
-      </p>
-
-      <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
-        <ul class="flex flex-wrap gap-2">
-          {project.data.tech.map((t) => <li><Tag label={t} /></li>)}
-        </ul>
-        {(project.data.demoUrl || project.data.repoUrl) && (
-          <div class="flex flex-wrap items-center gap-4 ml-auto text-sm font-semibold">
-            {project.data.demoUrl && (
-              <a
-                href={project.data.demoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 text-ink hover:text-accent transition-colors"
-              >
-                Demo <span aria-hidden="true">↗</span>
-              </a>
-            )}
-            {project.data.repoUrl && (
-              <a
-                href={project.data.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 text-ink hover:text-accent transition-colors"
-              >
-                Repo <span aria-hidden="true">↗</span>
-              </a>
-            )}
-          </div>
-        )}
-      </div>
-    </header>
+    <PageHeader meta={project.data.type} title={project.data.title} lead={project.data.description}>
+      {project.data.tech.length > 0 && <p class="pd-tech">{project.data.tech.join(" · ")}</p>}
+      {(project.data.demoUrl || project.data.repoUrl) && (
+        <div class="pd-links">
+          {project.data.demoUrl && (
+            <Button tone="ghost" href={project.data.demoUrl} target="_blank" rel="noopener noreferrer">
+              Demo <span aria-hidden="true">↗</span>
+            </Button>
+          )}
+          {project.data.repoUrl && (
+            <Button tone="ghost" href={project.data.repoUrl} target="_blank" rel="noopener noreferrer">
+              Repo <span aria-hidden="true">↗</span>
+            </Button>
+          )}
+        </div>
+      )}
+    </PageHeader>
 
     {project.data.image && (
-      <figure class="mb-14 lg:mb-20">
+      <figure class="pd-cover">
         <BlurImage
           src={project.data.image}
           alt={`${project.data.title} screenshot`}
           priority
-          class="rounded-md border border-line"
+          class="rounded-lg border border-line"
         />
       </figure>
     )}
 
-    <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_200px] lg:gap-12">
-      <div class="prose-project text-ink-muted text-base leading-[1.7] space-y-5 [&_a]:text-accent [&_a:hover]:underline [&_h2]:text-xl [&_h2]:lg:text-2xl [&_h2]:font-semibold [&_h2]:tracking-tight [&_h2]:mt-12 [&_h2]:mb-4 [&_h2]:text-ink [&_h2]:scroll-mt-24 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-ink [&_h3]:mt-8 [&_h3]:mb-2 [&_h3]:scroll-mt-24 [&_strong]:text-ink [&_strong]:font-semibold [&_code]:text-accent [&_code]:bg-surface [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded [&_code]:text-[0.9em] [&_pre]:bg-surface [&_pre]:border [&_pre]:border-line [&_pre]:rounded-md [&_pre]:p-4 [&_pre]:overflow-x-auto [&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_pre_code]:text-sm [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-2 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:space-y-2 [&_blockquote]:border-l-2 [&_blockquote]:border-accent [&_blockquote]:pl-5 [&_blockquote]:italic [&_blockquote]:text-ink [&_hr]:border-line [&_hr]:my-10 [&_img:not(.blur-up)]:rounded-md [&_img:not(.blur-up)]:border [&_img:not(.blur-up)]:border-line [&_img:not(.blur-up)]:my-6">
+    {hasArch && (
+      <section class="pd-arch">
+        <div class="page-col">
+          <SectionHead title="How it's built" />
+        </div>
+        <div class="pd-arch__stage">
+          <ArchDiagram id={project.id} />
+        </div>
+      </section>
+    )}
+
+    <Article toc={toc}>
+      <div class="prose">
         <Content />
       </div>
-
-      {toc.length > 0 && (
-        <aside class="hidden lg:block" aria-label="On this page">
-          <div class="sticky top-20">
-            <p class="text-xs uppercase tracking-[0.16em] font-semibold text-ink-faint mb-4">
-              On this page
-            </p>
-            <ul class="space-y-2 border-l border-line">
-              {toc.map((h) => (
-                <li>
-                  <a
-                    href={`#${h.slug}`}
-                    data-toc-link
-                    data-section={h.slug}
-                    data-depth={h.depth}
-                    class:list={[
-                      "block -ml-px border-l border-transparent py-1 text-sm text-ink-muted hover:text-ink transition-colors data-[active=true]:border-accent data-[active=true]:text-ink data-[active=true]:font-medium data-[active-parent=true]:text-ink",
-                      h.depth === 2 ? "pl-4" : "pl-7",
-                    ]}
-                  >
-                    {h.text}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </aside>
-      )}
-    </div>
+    </Article>
   </article>
 </Base>
+
+<script>
+  import "../../scripts/demos";
+  import "../../scripts/inview";
+</script>
+
+<style is:global>
+  .ph:has(.pd-links, .pd-tech) {padding-bottom:var(--spacing-8)}
+  .pd-tech {margin:var(--spacing-4) 0 0;font:400 var(--text-xs)/1.5 var(--font-mono);color:var(--color-ink-faint)}
+  .pd-links {display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--spacing-6)}
+  .pd-cover {margin:0 0 var(--spacing-16)}
+  .pd-arch {margin-bottom:var(--spacing-16)}
+  .pd-arch__stage {display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:var(--spacing-8) 16px;border-radius:var(--radius-lg);background:var(--color-surface);overflow:hidden}
+  .pd-arch__stage .arch {zoom:.82}
+  @media (min-width:640px) {
+    .pd-arch__stage .arch {zoom:1.24}
+  }
+  @media (max-width:379.98px) {
+    .pd-arch__stage .arch {zoom:.68}
+  }
+</style>

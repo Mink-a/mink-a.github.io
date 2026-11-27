@@ -6,8 +6,10 @@ interface Crumb {
 }
 interface Props {
   items: Crumb[];
+  /** false: emit only the BreadcrumbList JSON-LD (index pages show a page header instead). */
+  visible?: boolean;
 }
-const { items } = Astro.props;
+const { items, visible = true } = Astro.props;
 
 const site = Astro.site ?? new URL("https://minkhantkyaw.com");
 const breadcrumbSchema = {
@@ -21,31 +23,36 @@ const breadcrumbSchema = {
   })),
 };
 ---
-<nav aria-label="Breadcrumb" class="mb-10 lg:mb-12 flex items-center min-h-9 lg:min-h-10">
-  <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
-    {items.map((item, i) => {
-      const isLast = i === items.length - 1;
-      return (
-        <li class="flex items-center gap-2">
-          {item.href && !isLast ? (
-            <a
-              href={item.href}
-              lang={item.lang}
-              class="text-ink-muted hover:text-accent transition-colors font-medium"
-            >
-              {item.label}
-            </a>
-          ) : (
-            <span lang={item.lang} class="text-ink font-medium" aria-current={isLast ? "page" : undefined}>
-              {item.label}
-            </span>
-          )}
-          {!isLast && (
-            <span aria-hidden="true" class="text-ink-faint">/</span>
-          )}
-        </li>
-      );
-    })}
-  </ol>
-</nav>
+{visible && (
+  <nav aria-label="Breadcrumb" class="crumbs page-col">
+    <ol>
+      {items.map((item, i) => {
+        const isLast = i === items.length - 1;
+        return (
+          <li>
+            {item.href && !isLast ? (
+              <a href={item.href} lang={item.lang}>{item.label}</a>
+            ) : (
+              <span lang={item.lang} aria-current={isLast ? "page" : undefined}>{item.label}</span>
+            )}
+            {!isLast && <span aria-hidden="true" class="crumbs__sep">/</span>}
+          </li>
+        );
+      })}
+    </ol>
+  </nav>
+)}
 <script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbSchema)} />
+
+<style is:global>
+  .crumbs {margin-bottom:var(--spacing-6)}
+  .crumbs ol {display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0;padding:0;list-style:none;font:500 var(--text-xs)/1.5 var(--font-mono)}
+  .crumbs li {display:flex;align-items:center;gap:8px;min-width:0}
+  .crumbs a {color:var(--color-ink-faint);text-decoration:none;transition:color .15s}
+  .crumbs [aria-current="page"] {color:var(--color-ink-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:36ch}
+  .crumbs [lang="my"] {font-family:var(--font-myanmar)}
+  .crumbs__sep {color:var(--color-ink-faint);opacity:.6}
+  @media (hover:hover) and (pointer:fine) {
+    .crumbs a:hover {color:var(--color-ink)}
+  }
+</style>
