@@ -44,11 +44,12 @@ const { name, icon, color, motion = "tilt" } = Astro.props;
 
   @media (hover:hover) and (pointer:fine) {
     .tech:hover {box-shadow:0 0 0 1px var(--color-ink-faint)}
-    .tech:hover svg {color:var(--brand, var(--color-ink));animation:tech-tilt 420ms var(--ease-out)}
+    .tech:hover svg {color:var(--brand, var(--color-ink))}
+  }
+  /* The motions exist only when reduced motion is off; the colour change stays. */
+  @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+    .tech:hover svg {animation:tech-tilt 420ms var(--ease-out)}
     .tech[data-motion="spin"]:hover svg {animation:tech-spin 600ms var(--ease-out)}
     .tech[data-motion="hop"]:hover svg {animation:tech-hop 420ms var(--ease-out)}
-  }
-  @media (prefers-reduced-motion:reduce) {
-    .tech:hover svg {animation:none}
   }
 </style>
