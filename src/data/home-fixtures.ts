@@ -1,6 +1,6 @@
 /**
- * Worst-case, empty and single-item data for the Home page, read only in dev
- * through `?data=worst|empty|one` (src/pages/index.astro). It is the regression
+ * Worst-case, empty and single-item data for the Home page, rendered only in
+ * dev at /dev/home/worst|empty|one (src/pages/dev/home/[fixture].astro). It is the regression
  * fixture for /break-ui: realistic values, never filler.
  */
 export type WorkCardVM = { id: string; title: string; href: string; year: string; blurb: string; tech: string; badge?: string };

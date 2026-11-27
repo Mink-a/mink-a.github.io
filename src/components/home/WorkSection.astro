@@ -22,7 +22,7 @@ const meta = `All ${total} ${total === 1 ? "project" : "projects"}`;
       items.map((item) => {
         const Demo = demos[item.id];
         return (
-          <WorkCard title={item.title} href={item.href} year={item.year} blurb={item.blurb} tech={item.tech}>
+          <WorkCard tag="div" title={item.title} href={item.href} year={item.year} blurb={item.blurb} tech={item.tech}>
             <WorkFlip slot="demo" id={item.id}>
               {item.badge && <span class="corner"><Badge tone="accent">{item.badge}</Badge></span>}
               {Demo && <Demo />}

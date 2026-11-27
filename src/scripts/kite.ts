@@ -14,7 +14,6 @@ function bindKite(z: HTMLElement) {
   let tx = 0, ty = 0, x = 0, y = 0, r = 0;
   let w = z.clientWidth, h = z.clientHeight;
   let raf = 0;
-  let inZone = false;
 
   const render = () => {
     k.style.transform = `translate(${x}px,${y}px) rotate(${r}deg)`;
@@ -35,7 +34,7 @@ function bindKite(z: HTMLElement) {
     r += ((tx - x) * 0.6 - r) * 0.1;
     render();
     const settled = Math.abs(tx - x) < 0.1 && Math.abs(ty - y) < 0.1 && Math.abs(r) < 0.1;
-    if (settled && !inZone) {
+    if (settled) {
       x = tx; y = ty; r = 0;
       render();
       raf = 0;
@@ -53,9 +52,6 @@ function bindKite(z: HTMLElement) {
     if (!raf) raf = requestAnimationFrame(frame);
   };
 
-  z.addEventListener("pointerenter", (e) => {
-    if (e.pointerType === "mouse") inZone = true;
-  });
   z.addEventListener("pointermove", (e) => {
     if (e.pointerType !== "mouse") return;
     const b = z.getBoundingClientRect();
@@ -65,7 +61,6 @@ function bindKite(z: HTMLElement) {
   });
   z.addEventListener("pointerleave", (e) => {
     if (e.pointerType !== "mouse") return;
-    inZone = false;
     tx = 0; ty = 0;
     kick();
   });

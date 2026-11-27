@@ -20,5 +20,6 @@ const { tone = "neutral", class: className, ...rest } = Astro.props;
   @media (prefers-reduced-motion:reduce) {
     .badge__dot {animation:none!important}
   }
-  .badge[data-tone="warm"] {height:28px;padding:0 12px;font:600 var(--text-sm)/1 var(--font-sans);letter-spacing:0;background:color-mix(in srgb,var(--color-turmeric) 22%,transparent);color:color-mix(in srgb,var(--color-turmeric) 45%,var(--color-brick))}
+  .badge[data-tone="warm"] {height:28px;padding:0 12px;font:600 var(--text-sm)/1 var(--font-sans);letter-spacing:0;background:color-mix(in srgb,var(--color-turmeric) 22%,transparent);color:var(--color-brick)}
+  :root[data-theme="dark"] .badge[data-tone="warm"] {color:color-mix(in srgb,var(--color-turmeric) 70%,var(--color-brick))}
 </style>

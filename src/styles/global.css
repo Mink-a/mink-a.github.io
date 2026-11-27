@@ -116,7 +116,7 @@
 :root[data-theme="dark"] {
   --color-ground: #121211; --color-surface: #1C1C1A; --color-surface-2: #262624; --color-raised: #2A2A27;
   --color-line: rgba(242, 242, 240, 0.10); --color-ink: #F2F2F0; --color-ink-muted: #A9A9A3;
-  --color-ink-faint: #84847E; --color-accent: #FF5A43; --color-on-accent: #140606;
+  --color-ink-faint: #93938D; --color-accent: #FF5A43; --color-on-accent: #140606;
   --color-thermos: #3DBA87; --color-enamel: #6C8CFF; --color-milktea: #D9AA7D;
   --color-brick: #C0623F; --color-turmeric: #F5CB45;
 }
@@ -298,7 +298,7 @@ html.js img.blur-up[data-loaded="true"] {
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--color-ink-muted);
   user-select: none;
 }
 .code-copy-btn {
@@ -309,18 +309,18 @@ html.js img.blur-up[data-loaded="true"] {
   width: 2rem;
   height: 2rem;
   border-radius: 0.375rem;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.08);
-  color: rgba(255, 255, 255, 0.7);
+  border: 1px solid var(--color-line);
+  background: color-mix(in oklab, var(--color-ink) 6%, transparent);
+  color: var(--color-ink-muted);
   cursor: pointer;
   transition: opacity 150ms ease, color 150ms ease, background 150ms ease,
     border-color 150ms ease;
 }
 @media (hover: hover) and (pointer: fine) {
   .code-copy-btn:hover {
-    color: #fff;
-    background: rgba(255, 255, 255, 0.16);
-    border-color: rgba(255, 255, 255, 0.28);
+    color: var(--color-ink);
+    background: color-mix(in oklab, var(--color-ink) 12%, transparent);
+    border-color: var(--color-ink-faint);
   }
 }
 .code-copy-btn:focus-visible {
@@ -328,8 +328,8 @@ html.js img.blur-up[data-loaded="true"] {
   outline-offset: 2px;
 }
 .code-copy-btn.is-copied {
-  color: #4ade80;
-  border-color: rgba(74, 222, 128, 0.5);
+  color: var(--color-thermos);
+  border-color: color-mix(in oklab, var(--color-thermos) 50%, transparent);
 }
 @media (hover: hover) {
   .code-copy-btn {
@@ -511,6 +511,18 @@ html.js img.blur-up[data-loaded="true"] {
   overflow-x: auto;
   font-size: 13.5px;
   line-height: 1.6;
+  box-shadow: 0 0 0 1px var(--color-line);
+}
+/* Shiki dual themes (astro.config.mjs): pick the palette that matches the site theme. */
+.astro-code,
+.astro-code span {
+  color: var(--shiki-light);
+  background-color: var(--shiki-light-bg);
+}
+:root[data-theme="dark"] .astro-code,
+:root[data-theme="dark"] .astro-code span {
+  color: var(--shiki-dark);
+  background-color: var(--shiki-dark-bg);
 }
 .prose pre code {
   font-family: var(--font-mono);

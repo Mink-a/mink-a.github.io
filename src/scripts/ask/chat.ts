@@ -11,7 +11,7 @@ export interface ChatMessage {
 const STORAGE_VISITOR = "mkk-chat-visitor";
 const STORAGE_HISTORY = "mkk-chat-history";
 const MAX_SEND = 8;
-const MAX_CONTENT = 8000; // keep in sync with the server's per-message cap
+export const MAX_CONTENT = 8000; // keep in sync with the server's per-message cap and the textarea's maxlength
 const MAX_STORED = 30;
 
 export const GREETING = "Hi! I'm Min's assistant. Ask me about his experience, projects, skills, or writing.";
@@ -22,24 +22,18 @@ const EMPTY = "(no response)";
 // Trivial messages answered locally — no network call, no tokens. Matched
 // against the WHOLE normalized message, so "hi, what projects?" still goes to
 // the model.
-const GREETINGS: Record<string, true> = {
-  hi: true, hello: true, hey: true, heya: true, hiya: true, yo: true, sup: true,
-  howdy: true, hola: true, gm: true, "good morning": true, "good afternoon": true,
-  "good evening": true, "good day": true,
-};
-const THANKS: Record<string, true> = {
-  thanks: true, "thank you": true, "thank u": true, ty: true, thx: true, cheers: true,
-};
-const FAREWELLS: Record<string, true> = {
-  bye: true, goodbye: true, "good night": true, goodnight: true, "see you": true,
-  "see ya": true, cya: true, "take care": true,
-};
+const GREETINGS = new Set([
+  "hi", "hello", "hey", "heya", "hiya", "yo", "sup", "howdy", "hola", "gm",
+  "good morning", "good afternoon", "good evening", "good day",
+]);
+const THANKS = new Set(["thanks", "thank you", "thank u", "ty", "thx", "cheers"]);
+const FAREWELLS = new Set(["bye", "goodbye", "good night", "goodnight", "see you", "see ya", "cya", "take care"]);
 
 export function cannedReply(raw: string): string | null {
   const t = raw.trim().toLowerCase().replace(/[!.?,…\s]+$/u, "");
-  if (GREETINGS[t]) return "Hi! I'm Min's assistant — ask me anything about his projects, experience, skills, or background.";
-  if (THANKS[t]) return "You're welcome! Anything else you'd like to know about Min?";
-  if (FAREWELLS[t]) return "Thanks for stopping by — come back anytime!";
+  if (GREETINGS.has(t)) return "Hi! I'm Min's assistant — ask me anything about his projects, experience, skills, or background.";
+  if (THANKS.has(t)) return "You're welcome! Anything else you'd like to know about Min?";
+  if (FAREWELLS.has(t)) return "Thanks for stopping by — come back anytime!";
   return null;
 }
 
@@ -52,10 +46,14 @@ function getVisitorId(): string {
   return v;
 }
 
+/** Tab-scoped history; anything that isn't a list of {role, content} messages is dropped. */
 export function loadHistory(): ChatMessage[] {
   try {
-    const raw = sessionStorage.getItem(STORAGE_HISTORY);
-    return raw ? (JSON.parse(raw) as ChatMessage[]) : [];
+    const parsed: unknown = JSON.parse(sessionStorage.getItem(STORAGE_HISTORY) ?? "[]");
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter((m: Partial<ChatMessage> | null): m is ChatMessage =>
+      !!m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string" && m.content !== "",
+    );
   } catch {
     return [];
   }

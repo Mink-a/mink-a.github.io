@@ -122,7 +122,7 @@ async function fitResumeInBrowser(
     sheet.className = "resume-doc";
     sheet.innerHTML = bodyHtml;
     doc.body.appendChild(sheet);
-    const main = sheet.querySelector<HTMLElement>(":scope > .layout > main");
+    const main = sheet.querySelector<HTMLElement>(":scope > .layout > .main");
     const aside = sheet.querySelector<HTMLElement>(":scope > .layout > aside");
     // Start from a clean slate if the live document was fitted before.
     main?.style.removeProperty("--density");
@@ -193,7 +193,7 @@ export async function fitResumeDocument(
   const result = await fitResumeInBrowser(docEl.innerHTML, css, fontUrl);
   docEl.style.setProperty("--density", String(result.density));
   for (const column of ["main", "aside"] as const) {
-    const el = docEl.querySelector<HTMLElement>(`:scope > .layout > ${column}`);
+    const el = docEl.querySelector<HTMLElement>(`:scope > .layout > ${column === "main" ? ".main" : "aside"}`);
     if (result.balanced?.column === column) {
       el?.style.setProperty("--density", String(result.balanced.density));
     } else {

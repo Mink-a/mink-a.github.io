@@ -196,7 +196,7 @@ export const resumeCSS = `
   --accent: #2d52e0;
   --ink: #1a1a1a;
   --body: #3a3a3a;
-  --muted: #8a8a8a;
+  --muted: #6b6b6b;
   --density: 1;
   display: flex;
   flex-direction: column;
@@ -209,6 +209,15 @@ export const resumeCSS = `
   print-color-adjust: exact;
 }
 .resume-doc a { color: inherit; text-decoration: none; }
+/* On screen, links inside text need more than colour to stand out (WCAG 1.4.1); the PDF stays clean. */
+@media screen {
+  .resume-doc a.company, .resume-doc a.accent, .resume-doc .ai-note a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+    text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+}
 
 /* On-screen: a white A4 sheet; its padding is the printed page margin, so the
    content box is the same 182mm x 271mm the PDF prints into. */
@@ -273,7 +282,7 @@ export const resumeCSS = `
   align-items: start;
   flex: 1 0 auto;
 }
-.resume-doc main,
+.resume-doc .main,
 .resume-doc aside { line-height: calc(1.46 * var(--density)); }
 .resume-doc h2 {
   color: var(--accent);
@@ -433,9 +442,9 @@ export function renderResumeBody(data: ResumeData = resume): string {
       <div class="contact">${contact}</div>
     </header>
     <div class="layout">
-      <main>
+      <div class="main">
         <section><h2>Experience</h2>${experience}</section>
-      </main>
+      </div>
       <aside>
         <section><h2>Skills</h2>${skills}</section>
         <section><h2>Selected Projects</h2>${projects}<p class="more"><a class="accent" href="${esc(data.projectsLink.href)}">${esc(data.projectsLink.label)}</a></p></section>

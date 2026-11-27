@@ -4,7 +4,9 @@
  * product's key moment, then title, year, one line and a mono tech line. The
  * act slot sits after the year (the mobile ⓘ button). `stage="media"` holds a
  * 16:10 image edge to edge instead (projects index, Writing's Latest cover);
- * `clamp` limits the blurb to three lines.
+ * `clamp` limits the blurb to three lines. `level` is the title's heading
+ * level (2 where the card sits right under the page h1); `tag="div"` when a
+ * parent gives the card its own role (the Home slider's slides).
  */
 type Props = {
   title: string;
@@ -16,21 +18,24 @@ type Props = {
   blurbLang?: string;
   stage?: "demo" | "media";
   clamp?: boolean;
+  level?: 2 | 3;
+  tag?: "article" | "div";
 };
 
-const { title, href, year, blurb, tech, titleLang, blurbLang, stage = "demo", clamp = false } = Astro.props;
+const { title, href, year, blurb, tech, titleLang, blurbLang, stage = "demo", clamp = false, level = 3, tag: Root = "article" } = Astro.props;
+const H = `h${level}` as "h2" | "h3";
 ---
-<article class="work">
+<Root class="work">
   <div class:list={["work__stage", stage === "media" && "work__stage--media"]}><slot name="demo" /></div>
   <div class="work__meta">
     <div class="work__row">
-      <h3 class="work__title"><a href={href}><span lang={titleLang}>{title}</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></h3>
+      <H class="work__title"><a href={href}><span lang={titleLang}>{title}</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></H>
       <span class="work__end">{year && <span class="work__year">{year}</span>}{Astro.slots.has("act") && <span class="work__act"><slot name="act" /></span>}</span>
     </div>
     <p class:list={["work__blurb", clamp && "work__blurb--clamp"]} lang={blurbLang}>{blurb}</p>
     {tech && <p class="work__tech">{tech}</p>}
   </div>
-</article>
+</Root>
 
 <style is:global>
   .work {display:flex;flex-direction:column;gap:var(--spacing-4);font-family:var(--font-sans)}

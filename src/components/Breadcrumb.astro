@@ -42,7 +42,7 @@ const breadcrumbSchema = {
     </ol>
   </nav>
 )}
-<script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbSchema)} />
+<script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c")} />
 
 <style is:global>
   .crumbs {margin-bottom:var(--spacing-6)}

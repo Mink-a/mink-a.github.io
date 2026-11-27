@@ -4,6 +4,7 @@ import HomePage from "../components/home/HomePage.astro";
 import DevDataToggle from "../components/home/DevDataToggle.astro";
 import { getCollection } from "astro:content";
 import { work } from "../data/work";
+import { stack } from "../data/stack";
 import type { HomeData } from "../data/home-fixtures";
 
 const projects = await getCollection("projects");
@@ -45,10 +46,12 @@ const schema = [
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Min Khant Kyaw",
-    jobTitle: "Software Engineer",
+    jobTitle: "Full-stack Software Engineer",
     url: "https://minkhantkyaw.com",
     email: "mailto:hello@minkhantkyaw.com",
-    sameAs: ["https://github.com/mink-a"],
+    worksFor: { "@type": "Organization", name: "Meeeetup", url: "https://meeeetup.com" },
+    knowsAbout: stack.flatMap((g) => g.items.map((i) => i.name)),
+    sameAs: ["https://github.com/mink-a", "https://www.linkedin.com/in/min-khant-kyaw-56b05724b/"],
   },
   {
     "@context": "https://schema.org",
@@ -59,7 +62,7 @@ const schema = [
 ];
 ---
 <Base
-  title="Min Khant Kyaw — Software Engineer"
+  title="Min Khant Kyaw — Full-stack Software Engineer"
   description={description}
   width="full"
   schema={schema}

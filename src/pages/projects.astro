@@ -32,6 +32,7 @@ const count = String(entries.length).padStart(2, "0");
     {entries.map((entry) => (
       <li>
         <WorkCard
+          level={2}
           stage="media"
           clamp
           title={entry.data.title}

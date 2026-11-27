@@ -49,13 +49,13 @@ for (const w of await getCollection("writing", (e) => !e.data.draft)) routes[`/w
         <PromptChip label="Is he open to work?" />
       </div>
       <div class="cmp ask__cmp">
-        <textarea id="chat-input" rows="1" placeholder="Ask anything about Min…" enterkeyhint="send" autocomplete="off" aria-label="Ask a question"></textarea>
+        <textarea id="chat-input" rows="1" maxlength="8000" placeholder="Ask anything about Min…" enterkeyhint="send" autocomplete="off" aria-label="Ask a question"></textarea>
         <span class="cmp__note" aria-hidden="true">Esc to close</span>
         <button class="cmp__send" id="chat-send" type="button" aria-label="Send"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 11.5v-9M3 6.5l4-4 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
       </div>
     </footer>
   </aside>
-  <script type="application/json" id="ask-routes" set:html={JSON.stringify(routes)} />
+  <script type="application/json" id="ask-routes" set:html={JSON.stringify(routes).replace(/</g, "\\u003c")} />
 </div>
 
 <script>

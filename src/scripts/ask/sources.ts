@@ -7,7 +7,7 @@
 export type Source = { href: string; label: string; external: boolean };
 export type Routes = Record<string, string>;
 
-const SITE_HOSTS: Record<string, true> = { "minkhantkyaw.com": true, "www.minkhantkyaw.com": true };
+const SITE_HOSTS = new Set(["minkhantkyaw.com", "www.minkhantkyaw.com"]);
 const URL_RE = /https?:\/\/[^\s<>"')\]]+/g;
 
 function toSource(raw: string, routes: Routes): Source | null {
@@ -18,7 +18,8 @@ function toSource(raw: string, routes: Routes): Source | null {
     return null;
   }
   if (url.protocol !== "http:" && url.protocol !== "https:") return null;
-  if (SITE_HOSTS[url.hostname] || url.host === location.host) {
+  // "//host/…" or "/\host/…" paths would resolve off-site from an href, so they stay external.
+  if ((SITE_HOSTS.has(url.hostname) || url.host === location.host) && !/^\/[/\\]/.test(url.pathname)) {
     const path = url.pathname.replace(/\/+$/, "") || "/";
     const href = path + url.hash;
     return { href, label: routes[path] ?? path, external: false };
@@ -28,10 +29,10 @@ function toSource(raw: string, routes: Routes): Source | null {
 
 // Words that only point at a link ("See … and …", "More at …"). A sentence left
 // with nothing else once its URLs are gone is dropped.
-const GLUE: Record<string, true> = {
-  see: true, visit: true, check: true, out: true, at: true, here: true, on: true, and: true, or: true,
-  more: true, read: true, the: true, page: true, his: true, via: true, also: true, link: true, links: true,
-};
+const GLUE = new Set([
+  "see", "visit", "check", "out", "at", "here", "on", "and", "or",
+  "more", "read", "the", "page", "his", "via", "also", "link", "links",
+]);
 const URL_MARK = "\u0000";
 
 function tidy(sentence: string): string {
@@ -64,7 +65,7 @@ export function extractSources(text: string, routes: Routes): { text: string; so
       if (!sentence.includes(URL_MARK)) return sentence;
       const stripped = tidy(sentence.replaceAll(URL_MARK, ""));
       const words = stripped.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
-      return words.every((w) => GLUE[w]) ? "" : stripped;
+      return words.every((w) => GLUE.has(w)) ? "" : stripped;
     })
     .filter((s) => s !== "")
     .join(" ")

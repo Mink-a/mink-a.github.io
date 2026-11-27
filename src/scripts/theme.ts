@@ -48,11 +48,12 @@ bind();
 document.addEventListener("astro:page-load", bind);
 
 // View Transitions: Astro's ClientRouter swaps documentElement attributes
-// when navigating, which wipes our data-theme. Re-apply on the incoming
-// document before swap so the new page renders in the right mode.
+// when navigating, which wipes our data-theme and the pre-paint `js` class.
+// Re-apply both on the incoming document before swap.
 document.addEventListener("astro:before-swap", (e: Event) => {
   const ev = e as Event & { newDocument: Document };
   ev.newDocument.documentElement.dataset.theme = storedOrSystemDark() ? "dark" : "light";
+  ev.newDocument.documentElement.classList.add("js");
 });
 
 // The swap replaces the head's icon link with the SSR day owl; re-point it.

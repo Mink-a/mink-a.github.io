@@ -34,9 +34,11 @@ const { width = "wide", ...head } = Astro.props;
     <main id="main" class:list={["shell-main", `shell-main--${width}`]}>
       <slot />
     </main>
-    <Footer />
-    <BaganHorizon />
-    <BalloonTop />
+    <footer class="site-foot">
+      <Footer />
+      <BaganHorizon />
+    </footer>
+    <div><BalloonTop /></div>
     <AskSheet />
   </body>
 </html>

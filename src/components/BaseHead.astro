@@ -16,7 +16,7 @@ interface Props {
 
 const {
   title,
-  description = "Software Engineer building modern digital products.",
+  description = "Min Khant Kyaw — full-stack software engineer in TypeScript, focused on frontend, API design, and system architecture. Selected projects, experience, and writing.",
   image = "/og.png",
   ogType = "website",
   publishedTime,
@@ -27,6 +27,9 @@ const {
 const site = Astro.site ?? new URL("https://minkhantkyaw.com");
 const canonical = new URL(Astro.url.pathname, site).href;
 const ogImage = new URL(image, site).href;
+// The site card's size is known; a post cover's isn't, so it gets only an alt.
+const siteCard = image === "/og.png";
+const ogAlt = siteCard ? "Min Khant Kyaw — Full-stack Software Engineer" : title;
 const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
 ---
 <meta charset="utf-8" />
@@ -48,6 +51,9 @@ const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={ogImage} />
+{siteCard && <meta property="og:image:width" content="1200" />}
+{siteCard && <meta property="og:image:height" content="630" />}
+<meta property="og:image:alt" content={ogAlt} />
 <meta property="og:site_name" content="Min Khant Kyaw" />
 <meta property="og:locale" content="en_US" />
 {ogType === "article" && publishedTime && (
@@ -59,6 +65,7 @@ const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImage} />
+<meta name="twitter:image:alt" content={ogAlt} />
 
 <link
   rel="alternate"
@@ -88,7 +95,7 @@ const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
 </script>
 
 {schemas.map((s) => (
-  <script type="application/ld+json" is:inline set:html={JSON.stringify(s)} />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(s).replace(/</g, "\\u003c")} />
 ))}
 
 <ClientRouter />

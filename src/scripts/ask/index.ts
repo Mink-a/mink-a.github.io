@@ -3,7 +3,7 @@
  * into the thread, source pills, and the triggers that open the sheet.
  * Runs once; the sheet persists across ClientRouter navigations.
  */
-import { GREETING, cannedReply, loadHistory, saveHistory, streamReply, type ChatMessage } from "./chat";
+import { GREETING, MAX_CONTENT, cannedReply, loadHistory, saveHistory, streamReply, type ChatMessage } from "./chat";
 import { initSheet } from "./sheet";
 import { extractSources, type Routes } from "./sources";
 import { appendNodes, insertAfter, renderBubble, renderSources, renderTyping, setBubbleText, setStreaming } from "./thread";
@@ -66,8 +66,9 @@ function init() {
     if (owl) owl.dataset.mode = on ? "night" : "auto";
   };
 
-  const send = async (text: string, fromComposer: boolean) => {
+  const send = async (raw: string, fromComposer: boolean) => {
     if (streaming) return;
+    const text = raw.slice(0, MAX_CONTENT);
     input.value = "";
     autoResize();
     messages.push({ role: "user", content: text });
@@ -124,10 +125,10 @@ function init() {
     const target = e.target as Element | null;
     const ask = target?.closest<HTMLElement>("[data-ask]");
     if (ask) {
+      // Opening focuses the composer on desktop and the panel on phones (no keyboard jump).
       if (!sheet.isOpen()) sheet.open("pointer", ask);
       const q = (ask.getAttribute("data-ask") ?? "").trim();
       if (q) void send(q, false);
-      else input.focus({ preventScroll: true });
       return;
     }
     const toggle = target?.closest<HTMLElement>("[data-ask-open]");

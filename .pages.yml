@@ -129,7 +129,7 @@ content:
         label: Featured
         type: boolean
         default: false
-        description: Featured projects are surfaced on the home page.
+        description: Kept for compatibility; Home's selected work is set in src/data/work.ts.
       - name: order
         label: Order
         type: number

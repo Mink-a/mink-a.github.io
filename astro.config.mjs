@@ -62,6 +62,10 @@ export default defineConfig({
     platformProxy: { enabled: true },
   }),
   trailingSlash: 'ignore',
+  // Code blocks carry both palettes as CSS variables; global.css picks one by data-theme.
+  markdown: {
+    shikiConfig: { themes: { light: 'github-light-default', dark: 'github-dark-default' }, defaultColor: false },
+  },
   integrations: [
     reactDomServerEdgeForWorker,
     mdx(),

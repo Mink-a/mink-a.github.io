@@ -40,6 +40,7 @@ const LatestStage = latest ? latestStages[latest.id] : undefined;
     <section class="latest" aria-label="Latest post">
       <p class="latest__label page-col">Latest</p>
       <WorkCard
+        level={2}
         title={latest.data.title}
         titleLang={burmeseLang(latest.data.title)}
         href={`/writing/${latest.id}`}

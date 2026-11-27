@@ -76,7 +76,7 @@ export async function buildKnowledgeBase(baseOrigin: string): Promise<string> {
 
 > Personal portfolio and writing site of Min Khant Kyaw, a full-stack software engineer working in TypeScript with a focus on frontend, API design, and system architecture. Use this file to answer questions about his background, projects, experience, and skills.
 
-Min Khant Kyaw currently builds AI-powered products at meeeetup.com: a face-recognition event platform, a coworking-space management product, and an AI face-identity SaaS. Previously he shipped enterprise software at KBZ Bank (Myanmar's largest private bank, behind KBZPay) and Myanmar Information Technology (MIT) across Myanmar, Singapore, and Thailand, and built cobudget, an offline-first expense-splitting PWA. He works remotely and favors simple solutions over clever ones.
+Min Khant Kyaw is a full-stack engineer who builds products end to end: the interface, the API and the architecture underneath. He is happiest where visual design meets system design. At meeeetup.com he ships an event platform with face check-in (and a QR fallback) and its coworking sibling, both for the Japanese market, alongside an AI face-identity SaaS. Before that he did frontend at KBZ Bank (Myanmar's largest private bank, behind KBZPay) and enterprise work at Myanmar Information Technology (MIT) across Myanmar, Singapore, and Thailand, and built cobudget, an offline-first expense-splitting PWA. He works remotely and favors simple solutions over clever ones.
 
 The site is a statically generated Astro site, so the linked pages are HTML. Primary contact is hello@minkhantkyaw.com.
 
