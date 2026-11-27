@@ -21,19 +21,6 @@
 }
 
 /*
- * Self-hosted Inter (variable, latin subset). Used only by the résumé sheet
- * (src/data/resume.ts, src/lib/resumeFit.ts, scripts/resume-pdf.ts), which
- * keeps its own type so the PDF and the page match.
- */
-@font-face {
-  font-family: "Inter";
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url("/fonts/inter-variable.woff2") format("woff2");
-}
-
-/*
  * Self-hosted Pyidaungsu 2.5.3 (Myanmar subset, woff2), Regular + Bold. Scoped
  * via unicode-range: downloaded only on pages with Burmese, used only for Myanmar
  * glyphs (latin stays Geist). `local()` reuses an installed Pyidaungsu. The real

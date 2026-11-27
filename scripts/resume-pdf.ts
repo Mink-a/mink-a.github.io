@@ -11,10 +11,10 @@ import { readFile, writeFile, unlink } from "node:fs/promises";
 import puppeteer from "puppeteer";
 import ts from "typescript";
 import { resumeCSS, renderResumeBody } from "../src/data/resume.ts";
-import { FILL_HEIGHT_MM, type FitResult } from "../src/lib/resumeFit.ts";
+import { FILL_HEIGHT_MM, resumeFontFaces, type FitResult } from "../src/lib/resumeFit.ts";
 
 const root = process.cwd();
-const fontUrl = pathToFileURL(path.join(root, "public", "fonts", "inter-variable.woff2")).href;
+const fontBase = `${pathToFileURL(path.join(root, "public", "fonts")).href}/`;
 
 // resumeFit.ts has no imports, so transpiling it alone yields a self-contained
 // browser module. Inlined into the page, its top-level `fitResumeDocument` is
@@ -30,7 +30,7 @@ const htmlFor = (body: string): string => `<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <style>@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:block;src:url("${fontUrl}") format("woff2")}</style>
+    <style>${resumeFontFaces(fontBase)}</style>
     <style>html,body{margin:0;padding:0}</style>
     <style id="resume-css">${resumeCSS}</style>
   </head>
@@ -40,7 +40,7 @@ const htmlFor = (body: string): string => `<!doctype html>
 ${fitModule}
 const html = document.documentElement;
 try {
-  html.dataset.fit = JSON.stringify(await fitResumeDocument(${JSON.stringify(fontUrl)}) ?? null);
+  html.dataset.fit = JSON.stringify(await fitResumeDocument(${JSON.stringify(fontBase)}) ?? null);
 } catch (err) {
   html.dataset.fitError = String(err);
 }

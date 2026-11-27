@@ -5,6 +5,8 @@ import PageHeader from "../components/PageHeader.astro";
 import Button from "../components/Button.astro";
 import { Icon } from "astro-icon/components";
 import { resumeCSS, renderResumeBody } from "../data/resume";
+
+const pdf = "/Min-Khant-Kyaw-Resume.pdf";
 ---
 <Base
   title="Resume — Min Khant Kyaw"
@@ -16,31 +18,95 @@ import { resumeCSS, renderResumeBody } from "../data/resume";
   ]} />
 
   <div class="resume-page">
-    <PageHeader meta="A4 · one page" title="Résumé">
-      <Button slot="aside" tone="ghost" href="/Min-Khant-Kyaw-Resume.pdf" download="">
-        <Icon name="lucide:download" width="14" height="14" aria-hidden="true" />Download PDF
-      </Button>
+    <PageHeader
+      meta="One A4 page · the PDF is this page"
+      title="Résumé"
+      my="ကိုယ်ရေးအကျဉ်း"
+      lead="Where I've worked, what I built there, and the tools I reach for."
+    >
+      <div slot="aside" class="resume-acts">
+        <Button tone="accent" href={pdf} download="">
+          <Icon name="lucide:download" width="15" height="15" aria-hidden="true" />Download PDF
+        </Button>
+        <Button tone="ghost" href="/llms.txt">
+          <Icon name="lucide:file-text" width="15" height="15" aria-hidden="true" />Plain text
+        </Button>
+        <Button tone="ghost" data-ask="">
+          <Icon name="lucide:message-circle" width="15" height="15" aria-hidden="true" />Ask Min
+        </Button>
+      </div>
     </PageHeader>
 
-    <div class="max-w-[210mm]">
-      <style is:inline id="resume-css" set:html={resumeCSS}></style>
-      <div class="resume-doc" data-resume-doc set:html={renderResumeBody()}></div>
+    <div class="resume-stage">
+      <div class="resume-frame" data-resume-frame>
+        <style is:inline id="resume-css" set:html={resumeCSS}></style>
+        <div class="resume-doc" data-resume-doc set:html={renderResumeBody()}></div>
+        <!-- Shown only while the page is scaled down to fit a phone: the PDF is the readable copy. -->
+        <a class="resume-open" href={pdf} aria-label="Open the résumé PDF at full size"><span><Icon name="lucide:maximize-2" width="13" height="13" aria-hidden="true" />Tap to open the PDF</span></a>
+      </div>
     </div>
   </div>
 </Base>
 
 <style is:global>
-  /* Header and sheet share the sheet's 210mm column. */
-  .resume-page {max-width:210mm;margin-inline:auto}
+  .resume-page {max-width:880px;margin-inline:auto}
   .resume-page .ph {width:100%}
+  .resume-acts {display:flex;flex-wrap:wrap;gap:8px}
+
+  /* The page is exactly one A4 sheet; narrow screens get the same sheet scaled
+     to fit (zoom, so it also takes the scaled space), never a reflowed copy. */
+  .resume-stage {display:flex;justify-content:center;padding:44px 43px;border-radius:var(--radius-lg);background:var(--color-surface);margin-bottom:var(--spacing-24)}
+  .resume-frame {position:relative;width:fit-content;max-width:100%}
+  .resume-frame .resume-doc {zoom:var(--resume-scale, 1)}
+  .resume-open {display:none}
+  .resume-frame[data-scaled] .resume-open {position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;text-decoration:none}
+  .resume-open span {display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:var(--radius-pill);background:var(--color-ink);color:var(--color-ground);font:500 var(--text-xs)/1 var(--font-sans);box-shadow:0 6px 16px -6px rgba(0,0,0,.4)}
+  .resume-open:focus-visible {outline:2px solid var(--color-accent);outline-offset:2px}
+
+  @media (max-width:639.98px) {
+    .resume-page .ph__aside {flex:1 1 100%}
+    .resume-stage {padding:0;background:none;border-radius:0}
+    .resume-acts {width:100%}
+    .resume-acts > .btn {flex:1 1 0;justify-content:center}
+    .resume-acts > .btn[data-tone="accent"] {flex-basis:100%}
+  }
+  @media print {
+    .resume-frame .resume-doc {zoom:1}
+    .resume-open {display:none !important}
+  }
 </style>
 
 <script>
   import { fitResumeDocument } from "../lib/resumeFit";
 
-  // Fill the sheet exactly as the PDF is filled (see resumeFit.ts) — the same
-  // function scripts/resume-pdf.ts runs before printing.
+  const A4_WIDTH_PX = (210 * 96) / 25.4;
+  let observer: ResizeObserver | undefined;
+
+  /** Scale the A4 sheet down to the column it sits in (inside the stage's padding); never up. */
+  const scaleToFit = (frame: HTMLElement) => {
+    const stage = frame.parentElement;
+    const pad = stage ? getComputedStyle(stage) : null;
+    const available = stage && pad
+      ? stage.clientWidth - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight)
+      : A4_WIDTH_PX;
+    const scale = Math.min(1, available / A4_WIDTH_PX);
+    frame.style.setProperty("--resume-scale", scale.toFixed(4));
+    frame.toggleAttribute("data-scaled", scale < 1);
+  };
+
   document.addEventListener("astro:page-load", () => {
-    void fitResumeDocument(new URL("/fonts/inter-variable.woff2", location.href).href);
+    const frame = document.querySelector<HTMLElement>("[data-resume-frame]");
+    if (!frame || frame.dataset.bound) return;
+    frame.dataset.bound = "true";
+    scaleToFit(frame);
+    observer = new ResizeObserver(() => scaleToFit(frame));
+    if (frame.parentElement) observer.observe(frame.parentElement);
+    // Fill the sheet exactly as the PDF is filled (see resumeFit.ts) — the same
+    // function scripts/resume-pdf.ts runs before printing.
+    void fitResumeDocument(new URL("/fonts/", location.href).href);
+  });
+  document.addEventListener("astro:before-swap", () => {
+    observer?.disconnect();
+    observer = undefined;
   });
 </script>

@@ -8,7 +8,7 @@
 // re-emphasise — headline, bullet order, skills order, projects — is written
 // out in full so it can be reworded per variant.
 
-import { resume, type ResumeData } from "./resume";
+import { resume, resumeProject as project, type ResumeData } from "./resume";
 
 export type ResumeVariantSlug = "fullstack" | "frontend" | "backend";
 
@@ -36,11 +36,6 @@ const shared = {
 // from the base résumé, so a variant can only reorder and reword bullets and
 // reorder skills — never change an employer, a date, or a skill list.
 const [meeeetup, kbz, mit, freelance] = resume.experience;
-const project = (name: string) => {
-  const p = resume.projects.find((x) => x.name.startsWith(name));
-  if (!p) throw new Error(`Unknown project: ${name}`);
-  return p;
-};
 /** Every base skill group, in the given order. */
 const skills = (order: string[]) => {
   if (order.length !== resume.skills.length || new Set(order).size !== order.length) {

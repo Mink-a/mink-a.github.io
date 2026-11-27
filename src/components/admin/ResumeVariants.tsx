@@ -24,7 +24,7 @@ export default function ResumeVariants() {
     sheet.innerHTML = renderResumeBody(variant.data);
     let live = true;
     setFill("");
-    void fitResumeDocument(new URL("/fonts/inter-variable.woff2", location.href).href, sheet).then(
+    void fitResumeDocument(new URL("/fonts/", location.href).href, sheet).then(
       (fit) => {
         if (!live || !fit) return;
         setFill(fit.fits ? "Fits one page" : "Overflows one page at the tightest spacing");

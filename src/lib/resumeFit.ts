@@ -80,26 +80,31 @@ export async function maxDensityWithin(
     if ((await measure(mid)) <= limitPx) lo = mid;
     else hi = mid;
   }
-  return Number(lo.toFixed(4));
+  // Round DOWN: rounding to nearest can land a hair above the limit.
+  return Math.floor(lo * 1e4) / 1e4;
 }
+
+/** `@font-face` rules for the résumé's fonts, served from `fontBase` (a URL ending in `/`). */
+export const resumeFontFaces = (fontBase: string): string =>
+  `@font-face{font-family:"Geist";font-style:normal;font-weight:100 900;font-display:block;src:url("${fontBase}geist-variable.woff2") format("woff2")}` +
+  `@font-face{font-family:"Geist Mono";font-style:normal;font-weight:100 900;font-display:block;src:url("${fontBase}geist-mono-variable.woff2") format("woff2")}`;
 
 /**
  * Measures the résumé as it would print, independent of the on-screen
  * viewport, and returns the fitted densities.
  *
- * The live `.resume-doc` can't be measured in place: on screen it's governed
- * by `resumeCSS`'s `@media screen` rules, including a `max-width: 640px`
- * breakpoint that switches to a single-column layout — and `@media` tests the
- * viewport, not the element. Instead the résumé is rebuilt inside an
- * off-screen same-origin iframe wide enough (900px) that the mobile
- * breakpoint never matches, with `.resume-doc` pinned to the 182mm print
- * content width, unpinned in height so its NATURAL height is what's read, and
- * Inter loaded so the metrics match the printed font.
+ * The live `.resume-doc` can't be measured in place: on screen it's a full
+ * A4 sheet (`min-height: 297mm`, possibly scaled down by the page), so its
+ * height says nothing about its content. Instead the résumé is rebuilt inside
+ * an off-screen same-origin iframe, with `.resume-doc` pinned to the 182mm
+ * print content width, unpinned in height so its NATURAL height is what's
+ * read, and
+ * Geist + Geist Mono loaded so the metrics match the printed fonts.
  */
 async function fitResumeInBrowser(
   bodyHtml: string,
   css: string,
-  fontUrl: string,
+  fontBase: string,
 ): Promise<FitResult> {
   const iframe = document.createElement("iframe");
   iframe.setAttribute("aria-hidden", "true");
@@ -113,9 +118,7 @@ async function fitResumeInBrowser(
       return { density: 1, balanced: null, heightPx: 0, heightMm: 0, fits: true };
     }
     const style = doc.createElement("style");
-    style.textContent =
-      `@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:block;` +
-      `src:url("${fontUrl}") format("woff2")}html,body{margin:0;padding:0}${css}`;
+    style.textContent = `${resumeFontFaces(fontBase)}html,body{margin:0;padding:0}${css}`;
     doc.head.appendChild(style);
 
     const sheet = doc.createElement("div");
@@ -128,7 +131,11 @@ async function fitResumeInBrowser(
     main?.style.removeProperty("--density");
     aside?.style.removeProperty("--density");
 
-    await Promise.all([doc.fonts.load('400 11px "Inter"'), doc.fonts.load('700 11px "Inter"')]);
+    await Promise.all([
+      doc.fonts.load('400 11px "Geist"'),
+      doc.fonts.load('600 11px "Geist"'),
+      doc.fonts.load('500 10px "Geist Mono"'),
+    ]);
     await doc.fonts.ready;
 
     const sheetHeight = (density: number): number => {
@@ -185,12 +192,12 @@ async function fitResumeInBrowser(
  * a stale result lands on the element it was measured for.
  */
 export async function fitResumeDocument(
-  fontUrl: string,
+  fontBase: string,
   docEl: HTMLElement | null = document.querySelector<HTMLElement>("[data-resume-doc]"),
 ): Promise<FitResult | undefined> {
   const css = document.getElementById("resume-css")?.textContent;
   if (!docEl || !css) return undefined;
-  const result = await fitResumeInBrowser(docEl.innerHTML, css, fontUrl);
+  const result = await fitResumeInBrowser(docEl.innerHTML, css, fontBase);
   docEl.style.setProperty("--density", String(result.density));
   for (const column of ["main", "aside"] as const) {
     const el = docEl.querySelector<HTMLElement>(`:scope > .layout > ${column === "main" ? ".main" : "aside"}`);

@@ -45,11 +45,43 @@ export interface ResumeData {
   inlineLinks: { text: string; href: string }[];
 }
 
+/**
+ * Every project the résumé can show. The public résumé picks two that don't
+ * repeat its Experience; the admin variants pick their own by name.
+ */
+export const resumeProjects: readonly Project[] = [
+  {
+    name: "AI Document Management — RAG",
+    desc: "Hackathon-winning, Google-Drive-style document manager with a LangChain + Chroma RAG pipeline over a local LLM and per-department/user RBAC. React + NestJS.",
+  },
+  {
+    name: "CoBudget — Expense splitting",
+    desc: "Mobile-first, offline-first PWA for splitting shared expenses: flexible splits, a realtime feed and a close-based ledger that settles up. React, Supabase, TanStack.",
+    link: { href: "https://co-budget-snowy.vercel.app", label: "live demo" },
+  },
+  {
+    name: "BurmaUni — EdTech Admin Portal",
+    desc: "~30-module operations portal around a custom JWT/RBAC system and a reusable URL-state data-table hook.",
+    link: { href: "https://burmauni.com", label: "burmauni.com" },
+  },
+  {
+    name: "Meeeetup — Event & Coworking",
+    desc: "Two production Next.js products on one shared, multi-tenant engine (Turborepo), with touchless facial check-in (MediaPipe + AWS Rekognition).",
+  },
+];
+
+/** The résumé project whose name starts with `name`. */
+export const resumeProject = (name: string): Project => {
+  const p = resumeProjects.find((x) => x.name.startsWith(name));
+  if (!p) throw new Error(`Unknown project: ${name}`);
+  return p;
+};
+
 export const resume: ResumeData = {
   name: "Min Khant Kyaw",
   subtitle:
     "Full-stack software engineer working in TypeScript, focused on frontend, API design, and system architecture — building production web apps end to end.",
-  location: "Remote",
+  location: "Yangon, Myanmar · remote (UTC+6:30)",
   contact: [
     { label: "hello@minkhantkyaw.com", href: "mailto:hello@minkhantkyaw.com" },
     { label: "github.com/Mink-a", href: "https://github.com/Mink-a" },
@@ -78,7 +110,7 @@ export const resume: ResumeData = {
       companyUrl: "https://www.kbzbank.com",
       date: "Nov 2023 — Jan 2025",
       bullets: [
-        "Built customer-facing and internal banking systems for Myanmar's largest private bank under tight reliability and regulatory requirements (React, NestJS, Oracle Database).",
+        "Built customer-facing and internal banking systems for Myanmar's largest private bank (500+ branches, 1,300+ ATMs, KBZPay with 19M+ customers) under tight reliability and regulatory requirements (React, NestJS, Oracle Database).",
         "Developed a full-stack cash-management system tying branch and ATM cash requests to a transport (cash-in-transit) fulfillment workflow.",
         "Engineered the frontend of a host-to-host payroll tool end to end — an Excel-upload, Zod-validated, editable and virtualized review table modeled as a Redux state machine.",
         "Extended an NPS platform and integrated it with the branch queue-management system to print survey QR codes onto queue tickets per branch and topic.",
@@ -126,21 +158,7 @@ export const resume: ResumeData = {
     },
     { label: "Testing", items: "Vitest, Playwright, e2e (TesterArmy), Storybook" },
   ],
-  projects: [
-    {
-      name: "AI Document Management — RAG",
-      desc: "Hackathon-winning, Google-Drive-style document manager with a LangChain + Chroma RAG pipeline over a local LLM and per-department/user RBAC. React + NestJS.",
-    },
-    {
-      name: "BurmaUni — EdTech Admin Portal",
-      desc: "~30-module operations portal around a custom JWT/RBAC system and a reusable URL-state data-table hook.",
-      link: { href: "https://burmauni.com", label: "burmauni.com" },
-    },
-    {
-      name: "Meeeetup — Event & Coworking",
-      desc: "Two production Next.js products on one shared, multi-tenant engine (Turborepo), with touchless facial check-in (MediaPipe + AWS Rekognition).",
-    },
-  ],
+  projects: [resumeProject("AI Document Management"), resumeProject("CoBudget")],
   projectsLink: {
     href: "https://minkhantkyaw.com/projects",
     label: "View all projects",
@@ -181,10 +199,10 @@ export const resume: ResumeData = {
  * shorter column (`main` / `aside` re-derive their own `line-height`) so both
  * columns end on the same line. Horizontal-only gaps are left alone.
  *
- * The sheet is a flex column pinned to the page height (a full A4 sheet on
- * screen, `FILL_HEIGHT_MM` of content in print), so `.layout` absorbs any
- * sub-pixel slack and the footer always sits on the bottom edge — no white
- * tail.
+ * The sheet is exactly one A4 page on every screen (210mm × 297mm; /resume
+ * scales it down on narrow screens instead of reflowing it) and a flex
+ * column, so `.layout` absorbs any sub-pixel slack and the footer always sits
+ * on the bottom edge — no white tail.
  *
  * Page margins are the sheet's own padding, with `@page { margin: 0 }`: the
  * browser print dialog draws its header/footer (date, title, URL, page
@@ -193,17 +211,18 @@ export const resume: ResumeData = {
  */
 export const resumeCSS = `
 .resume-doc {
-  --accent: #2d52e0;
-  --ink: #1a1a1a;
-  --body: #3a3a3a;
-  --muted: #6b6b6b;
+  --accent: #d6311d;
+  --ink: #171717;
+  --body: #4a4a46;
+  --muted: #6c6c68;
+  --rule: rgba(23, 23, 23, 0.1);
   --density: 1;
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   color: var(--body);
-  font-size: 11px;
+  font-size: 10.5px;
   line-height: calc(1.46 * var(--density));
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
@@ -218,20 +237,21 @@ export const resumeCSS = `
     text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
   }
 }
+/* Lucide icons, drawn at the site's 1.4px stroke at any size. */
+.resume-doc .ic { flex: none; }
+.resume-doc .ic * { stroke-width: 1.4px; vector-effect: non-scaling-stroke; }
 
-/* On-screen: a white A4 sheet; its padding is the printed page margin, so the
-   content box is the same 182mm x 271mm the PDF prints into. */
+/* On screen: one white A4 page; its padding is the printed page margin, so
+   the content box is the same 182mm x 271mm the PDF prints into. */
 @media screen {
   .resume-doc {
     background: #fff;
-    width: 100%;
-    max-width: 210mm;
+    width: 210mm;
     min-height: 297mm;
     margin: 0 auto;
     padding: ${PAGE_MARGIN_Y_MM}mm ${PAGE_MARGIN_X_MM}mm;
-    border-radius: 6px;
     /* Edge drawn as a shadow ring, not a border, so it takes no layout width. */
-    box-shadow: 0 0 0 1px #e5e5e5, 0 10px 40px rgba(0, 0, 0, 0.16);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 24px 60px -28px rgba(0, 0, 0, 0.35);
   }
 }
 
@@ -249,48 +269,63 @@ export const resumeCSS = `
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 26px;
-  margin-bottom: calc(26px * var(--density));
+  gap: 28px;
+  padding-bottom: calc(16px * var(--density));
+  margin-bottom: calc(18px * var(--density));
+  border-bottom: 1px solid var(--rule);
 }
 .resume-doc .name {
-  color: var(--accent);
-  font-size: 40px;
-  font-weight: 800;
-  letter-spacing: -1px;
-  line-height: 1.05;
+  color: var(--ink);
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
   margin: 0;
 }
 .resume-doc .subtitle {
-  color: var(--muted);
   font-size: 11px;
-  line-height: calc(1.55 * var(--density));
-  margin: calc(10px * var(--density)) 0 0;
-  max-width: 30em;
+  line-height: calc(1.5 * var(--density));
+  margin: calc(8px * var(--density)) 0 0;
+  max-width: 420px;
 }
 .resume-doc .contact {
-  text-align: right;
-  font-size: 10.5px;
-  line-height: calc(2.15 * var(--density));
-  color: #5a5a5a;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0;
+  margin-top: -5px;
+  font: 500 9.75px/1.3 "Geist Mono", ui-monospace, monospace;
   white-space: nowrap;
   flex-shrink: 0;
 }
+/* Rows on a 24px pitch so each link meets WCAG 2.5.8's target spacing; fixed, not density-scaled. */
+.resume-doc .contact li { display: inline-flex; align-items: center; gap: 6px; min-height: 24px; margin: 0; }
+.resume-doc .contact .ic { color: var(--muted); }
 .resume-doc .layout {
   display: grid;
-  grid-template-columns: 1.45fr 1fr;
-  gap: calc(32px * var(--density));
+  grid-template-columns: minmax(0, 1fr) 232px;
+  gap: 34px;
   align-items: start;
   flex: 1 0 auto;
 }
 .resume-doc .main,
 .resume-doc aside { line-height: calc(1.46 * var(--density)); }
 .resume-doc h2 {
-  color: var(--accent);
-  font-size: 15px;
-  font-weight: 700;
-  margin: 0 0 calc(14px * var(--density));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.005em;
+  margin: 0 0 calc(10px * var(--density));
 }
-.resume-doc section { margin-bottom: calc(22px * var(--density)); }
+.resume-doc h2::before { content: ""; width: 6px; height: 6px; border-radius: 2px; background: var(--accent); }
+.resume-doc section { margin-bottom: calc(16px * var(--density)); }
 .resume-doc section:last-child { margin-bottom: 0; }
 .resume-doc .entry { margin-bottom: calc(13px * var(--density)); break-inside: avoid; }
 .resume-doc .entry:last-child { margin-bottom: 0; }
@@ -298,72 +333,36 @@ export const resumeCSS = `
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 10px;
+  gap: 12px;
 }
-.resume-doc .role { font-weight: 700; font-size: 11.5px; color: var(--ink); }
-.resume-doc .company { color: var(--accent); font-weight: 700; }
-.resume-doc .date { color: var(--muted); font-size: 10px; white-space: nowrap; flex-shrink: 0; }
-.resume-doc ul { margin: calc(6px * var(--density)) 0 0; padding-left: 15px; list-style: disc; }
-.resume-doc li { margin-bottom: calc(4px * var(--density)); }
-.resume-doc .skill-group { margin-bottom: calc(11px * var(--density)); }
-.resume-doc .skill-group:last-child { margin-bottom: 0; }
-.resume-doc .skill-group h3 { font-size: 11px; font-weight: 700; color: var(--ink); margin: 0 0 calc(3px * var(--density)); }
-.resume-doc .skill-group p { margin: 0; font-size: 10.5px; color: #4a4a4a; }
-.resume-doc .proj { margin-bottom: calc(13px * var(--density)); break-inside: avoid; }
-.resume-doc .proj:last-child { margin-bottom: 0; }
-.resume-doc .proj h3 { font-size: 11px; font-weight: 700; color: var(--ink); margin: 0 0 calc(3px * var(--density)); }
-.resume-doc .proj p { margin: 0; font-size: 10.5px; color: #4a4a4a; }
-.resume-doc .accent { color: var(--accent); }
-.resume-doc .more { margin: calc(9px * var(--density)) 0 0; font-size: 10.5px; }
-.resume-doc .more a { color: var(--accent); font-weight: 600; text-decoration: none; }
-.resume-doc .edu { margin-bottom: calc(13px * var(--density)); break-inside: avoid; }
+.resume-doc .role { font-weight: 600; color: var(--ink); }
+.resume-doc .company { color: var(--accent); font-weight: 600; }
+.resume-doc .date { font: 500 9.5px/1.4 "Geist Mono", ui-monospace, monospace; color: var(--muted); white-space: nowrap; flex-shrink: 0; }
+.resume-doc .main ul { margin: calc(5px * var(--density)) 0 0; padding-left: 14px; list-style: disc; }
+.resume-doc .main li { margin-top: calc(3px * var(--density)); }
+.resume-doc .main li::marker { color: var(--muted); }
+.resume-doc .skill-group,
+.resume-doc .proj,
+.resume-doc .edu { margin-bottom: calc(8px * var(--density)); break-inside: avoid; }
+.resume-doc .skill-group:last-child,
+.resume-doc .proj:last-child,
 .resume-doc .edu:last-child { margin-bottom: 0; }
-.resume-doc .edu h3 { font-size: 11px; font-weight: 700; color: var(--ink); margin: 0 0 calc(2px * var(--density)); }
-.resume-doc .edu .date { margin: 0 0 calc(2px * var(--density)); font-size: 10px; color: var(--muted); }
-.resume-doc .edu p { margin: 0; font-size: 10.5px; color: #4a4a4a; }
+.resume-doc h3 { font-size: 10.5px; font-weight: 600; color: var(--ink); margin: 0; }
+.resume-doc .skill-group p,
+.resume-doc .proj p,
+.resume-doc .edu p { margin: calc(1px * var(--density)) 0 0; }
+.resume-doc .accent { color: var(--accent); }
+.resume-doc .more { margin: calc(8px * var(--density)) 0 0; }
+.resume-doc .more a { display: inline-flex; align-items: center; gap: 4px; color: var(--accent); font-weight: 600; }
 .resume-doc .ai-note {
-  margin-top: calc(16px * var(--density));
+  margin-top: calc(10px * var(--density));
   padding-top: calc(9px * var(--density));
-  border-top: 1px solid #e6e6e6;
-  font-size: 9px;
+  border-top: 1px solid var(--rule);
+  font: 500 9px/1.4 "Geist Mono", ui-monospace, monospace;
   color: var(--muted);
   text-align: center;
 }
-.resume-doc .ai-note a { color: var(--accent); font-weight: 600; }
-
-/* On small screens the A4 "sheet" doesn't fit: shrink padding, drop the
-   two-column grid to one column, and stack the header. Placed last so these
-   screen-only rules win over the equal-specificity base rules above; the
-   print/PDF path (print media) is untouched. Fixed px values here (not
-   density-scaled calc()) are intentional: this breakpoint is the
-   small-viewport reading layout, never the print/auto-fit path. */
-@media screen and (max-width: 640px) {
-  .resume-doc {
-    min-height: 0;
-    padding: 26px 22px;
-    font-size: 12px;
-    box-shadow: 0 0 0 1px #e5e5e5, 0 6px 24px rgba(0, 0, 0, 0.12);
-  }
-  .resume-doc header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 14px;
-    margin-bottom: 22px;
-  }
-  .resume-doc .name { font-size: 30px; letter-spacing: -0.5px; }
-  .resume-doc .subtitle { font-size: 12px; max-width: none; }
-  .resume-doc .contact {
-    text-align: left;
-    white-space: normal;
-    line-height: 1.9;
-    font-size: 11.5px;
-  }
-  .resume-doc .layout {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-  .resume-doc h2 { font-size: 16px; }
-}
+.resume-doc .ai-note a { color: var(--accent); }
 `;
 
 /**
@@ -385,12 +384,26 @@ const linkify = (text: string, links: ResumeData["inlineLinks"]): string =>
     esc(text),
   );
 
+/** Lucide icon bodies (24-unit grid), inlined so the PDF script needs no icon loader. */
+const ICONS = {
+  mail: '<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/></g>',
+  github: '<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5c.08-1.25-.27-2.48-1-3.5c.28-1.15.28-2.35 0-3.5c0 0-1 0-3 1.5c-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5c-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></g>',
+  linkedin: '<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2a2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6M2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></g>',
+  globe: '<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20a14.5 14.5 0 0 0 0-20M2 12h20"/></g>',
+  mapPin: '<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></g>',
+  arrowRight: '<path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7l7 7l-7 7"/>',
+} as const;
+const icon = (name: keyof typeof ICONS, size = 11): string =>
+  `<svg class="ic" width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
+/** The icon for a contact link, by where it points. */
+const contactIcon = (href: string): string =>
+  icon(href.startsWith("mailto:") ? "mail" : href.includes("github.com") ? "github" : href.includes("linkedin.com") ? "linkedin" : "globe");
+
 /** Renders the résumé markup (the inner content of `.resume-doc`). */
 export function renderResumeBody(data: ResumeData = resume): string {
   const contact =
-    data.contact
-      .map((c) => `<a href="${esc(c.href)}">${esc(c.label)}</a>`)
-      .join("<br />") + `<br />${esc(data.location)}`;
+    data.contact.map((c) => `<li>${contactIcon(c.href)}<a href="${esc(c.href)}">${esc(c.label)}</a></li>`).join("") +
+    `<li>${icon("mapPin")}<span>${esc(data.location)}</span></li>`;
 
   const experience = data.experience
     .map((e) => {
@@ -439,7 +452,7 @@ export function renderResumeBody(data: ResumeData = resume): string {
         <h1 class="name">${esc(data.name)}</h1>
         <p class="subtitle">${esc(data.subtitle)}</p>
       </div>
-      <div class="contact">${contact}</div>
+      <ul class="contact">${contact}</ul>
     </header>
     <div class="layout">
       <div class="main">
@@ -447,7 +460,7 @@ export function renderResumeBody(data: ResumeData = resume): string {
       </div>
       <aside>
         <section><h2>Skills</h2>${skills}</section>
-        <section><h2>Selected Projects</h2>${projects}<p class="more"><a class="accent" href="${esc(data.projectsLink.href)}">${esc(data.projectsLink.label)}</a></p></section>
+        <section><h2>Selected Projects</h2>${projects}<p class="more"><a class="accent" href="${esc(data.projectsLink.href)}">${esc(data.projectsLink.label)}${icon("arrowRight")}</a></p></section>
         <section><h2>Education</h2>${education}</section>
       </aside>
     </div>
