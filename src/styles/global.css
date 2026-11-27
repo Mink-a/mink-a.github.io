@@ -275,7 +275,7 @@ html.js img.blur-up[data-loaded="true"] {
 /*
  * Writing-post tools (scripts/post-tools.ts).
  * Code blocks get a top-right stack: a tiny language tag above a copy button.
- * Shiki renders a dark surface regardless of theme, so both are light-on-dark.
+ * Shiki follows the site theme (dual themes), so both use theme tokens.
  * The tag is always visible; the copy button is hidden until hover on pointer
  * devices and always shown on touch (no hover).
  */
