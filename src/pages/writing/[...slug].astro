@@ -7,6 +7,7 @@ import { postMarkdownUrl, postEnglishMarkdownUrl, llmPrompt } from "../../lib/po
 import { getCollection, render } from "astro:content";
 import { getEnglishDoc } from "../../lib/buildTranslate";
 import { burmeseLang } from "../../lib/script";
+import { Icon } from "astro-icon/components";
 
 export async function getStaticPaths() {
   const posts = await getCollection("writing", (p) => !p.data.draft);
@@ -89,7 +90,7 @@ const schema = {
   </article>
 
   <p class="post-more page-col">
-    <a href="/writing">More writing <span aria-hidden="true">→</span></a>
+    <a href="/writing">More writing <Icon name="lucide:arrow-right" width="13" height="13" aria-hidden="true" /></a>
   </p>
 </Base>
 
@@ -102,12 +103,12 @@ const schema = {
   .post-head__lead[lang="my"] {line-height:var(--leading-myanmar)}
   .post-head__tags {margin:var(--spacing-4) 0 0;font:500 var(--text-xs)/1.5 var(--font-mono);color:var(--color-ink-faint)}
   .post-more {margin-top:var(--spacing-16);padding-bottom:var(--spacing-12);font:500 var(--text-xs)/1 var(--font-mono)}
-  .post-more a {color:var(--color-ink-muted);text-decoration:none;transition:color .15s}
-  .post-more span {display:inline-block;transition:transform .2s var(--ease-out)}
+  .post-more a {display:inline-flex;align-items:center;gap:6px;color:var(--color-ink-muted);text-decoration:none;transition:color .15s}
+  .post-more svg {transition:transform .2s var(--ease-out)}
   .post-more a:focus-visible {color:var(--color-ink)}
   @media (hover:hover) and (pointer:fine) {
     .post-more a:hover {color:var(--color-ink)}
-    .post-more a:hover span {transform:translateX(3px)}
+    .post-more a:hover svg {transform:translateX(3px)}
   }
   @media (max-width:639.98px) {
     .post-head__title {font-size:30px}

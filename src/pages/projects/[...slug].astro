@@ -4,6 +4,7 @@ import Breadcrumb from "../../components/Breadcrumb.astro";
 import PageHeader from "../../components/PageHeader.astro";
 import Article from "../../components/Article.astro";
 import Button from "../../components/Button.astro";
+import { Icon } from "astro-icon/components";
 import SectionHead from "../../components/SectionHead.astro";
 import ArchDiagram from "../../components/ArchDiagram.astro";
 import BlurImage from "../../components/BlurImage.astro";
@@ -42,12 +43,12 @@ const hasArch = Boolean(architecture[project.id]);
         <div class="pd-links">
           {project.data.demoUrl && (
             <Button tone="ghost" href={project.data.demoUrl} target="_blank" rel="noopener noreferrer">
-              Demo <span aria-hidden="true">↗</span>
+              Demo<Icon name="lucide:arrow-up-right" width="14" height="14" aria-hidden="true" />
             </Button>
           )}
           {project.data.repoUrl && (
             <Button tone="ghost" href={project.data.repoUrl} target="_blank" rel="noopener noreferrer">
-              Repo <span aria-hidden="true">↗</span>
+              Repo<Icon name="lucide:arrow-up-right" width="14" height="14" aria-hidden="true" />
             </Button>
           )}
         </div>
