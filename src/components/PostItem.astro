@@ -2,9 +2,12 @@
 /**
  * A post row on the Writing page (Doop PostItem): mono date, title, one-line
  * description, mono tags, language tag and an arrow that nudges on hover.
- * `script="my"` sets lang="my" so Burmese text uses Pyidaungsu with taller lines.
- * `data-script` is the hook scripts/writing-filter.ts filters on.
+ * Title and description each get lang="my" only when written in Myanmar
+ * script (a Burmese post can have an English title). `data-script` (the post's
+ * language) is the hook scripts/writing-filter.ts filters on.
  */
+import { burmeseLang } from "../lib/script";
+
 interface Props {
   href: string;
   date: string;
@@ -19,9 +22,9 @@ const { href, date, script, title, desc, tags, langLabel } = Astro.props;
 ---
 <a class="pi" href={href} data-script={script}>
   <span class="pi__date">{date}</span>
-  <span class="pi__main" lang={script === "my" ? "my" : "en"}>
-    <span class="pi__title">{title}</span>
-    <span class="pi__desc">{desc}</span>
+  <span class="pi__main">
+    <span class="pi__title" lang={burmeseLang(title)}>{title}</span>
+    <span class="pi__desc" lang={burmeseLang(desc)}>{desc}</span>
     {tags && <span class="pi__tags">{tags}</span>}
   </span>
   <span class="pi__end">
@@ -36,7 +39,7 @@ const { href, date, script, title, desc, tags, langLabel } = Astro.props;
   .pi__main {display:flex;flex-direction:column;gap:4px;min-width:0}
   .pi__title {font-weight:600;font-size:var(--text-base);line-height:1.4;letter-spacing:-.01em;overflow-wrap:anywhere}
   .pi__desc {font-size:var(--text-sm);line-height:var(--leading-body);color:var(--color-ink-muted);overflow-wrap:anywhere}
-  .pi__main:lang(my) .pi__title, .pi__main:lang(my) .pi__desc {font-family:var(--font-myanmar);letter-spacing:0;line-height:var(--leading-myanmar)}
+  .pi__main [lang="my"] {font-family:var(--font-myanmar);letter-spacing:0;line-height:var(--leading-myanmar)}
   .pi__tags {font:500 11px/1.5 var(--font-mono);color:var(--color-ink-faint);margin-top:2px}
   .pi__end {display:inline-flex;align-items:center;gap:10px;padding-top:3px;color:var(--color-ink-faint)}
   .pi__lang {font:500 11px/1 var(--font-mono);padding:4px 7px;border-radius:6px;background:var(--color-surface);color:var(--color-ink-muted);transition:background-color .2s}
