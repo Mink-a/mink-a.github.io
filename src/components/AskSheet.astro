@@ -111,6 +111,8 @@ for (const w of await getCollection("writing", (e) => !e.data.draft)) routes[`/w
   }
   @media (max-width:639.98px) {
     .cmp__note {display:none}
+    /* Replies carry lists; on a phone 78% makes them tall and narrow. */
+    .bub[data-from="assistant"] {max-width:88%}
   }
 
   /* ── The sheet ─────────────────────────────────────────────────────────── */
