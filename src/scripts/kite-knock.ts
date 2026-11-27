@@ -1,7 +1,7 @@
 // 404 kite: press it and it tumbles out of the stage, then floats back.
 // Rare delight, WAAPI on transform/opacity. The gravity fall is the one place an
 // ease-in curve is right (things accelerate). While it is away, `data-knock` pauses
-// the pointer-follow loop in lab-toys.ts; `kite:resume` hands control back.
+// the pointer-follow loop in kite.ts; `kite:resume` hands control back.
 const FALL_MS = 700;
 const HOLD_MS = 200;
 const RETURN_MS = 600;
@@ -52,7 +52,7 @@ function bindKnock(stage: HTMLElement) {
     if (reduced()) return knockReduced();
 
     zone.setAttribute("data-knock", "");
-    // Current follow offset, read back from the inline transform lab-toys wrote.
+    // Current follow offset, read back from the inline transform kite.ts wrote.
     const m = new DOMMatrix(getComputedStyle(kite).transform);
     const x = m.e, y = m.f, r = Math.atan2(m.b, m.a) * (180 / Math.PI);
     const rest = `translate(${x}px,${y}px) rotate(${r}deg)`;

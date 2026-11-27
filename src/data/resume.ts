@@ -115,9 +115,9 @@ export const resume: ResumeData = {
     },
     {
       label: "Backend",
-      items: "Node.js, NestJS, Next.js (RSC & Server Actions), Odoo (Python), WordPress (PHP)",
+      items: "Node.js, Bun, Hono, NestJS, Next.js (RSC & Server Actions), Odoo (Python), WordPress (PHP)",
     },
-    { label: "Database & ORM", items: "PostgreSQL, OracleDB, MySQL, Supabase, Prisma" },
+    { label: "Database & ORM", items: "PostgreSQL, OracleDB, MySQL, Redis, Supabase, Prisma" },
     { label: "Auth & Payments", items: "NextAuth, JWT / RBAC, Stripe & Stripe Connect" },
     {
       label: "Cloud & Tooling",

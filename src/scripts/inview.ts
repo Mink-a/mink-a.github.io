@@ -7,7 +7,7 @@ let observer: IntersectionObserver | null = null;
 
 function init() {
   observer?.disconnect();
-  const stages = document.querySelectorAll<HTMLElement>(".work__stage, .tile__stage");
+  const stages = document.querySelectorAll<HTMLElement>(".work__stage");
   if (!stages.length) return;
 
   observer = new IntersectionObserver((entries) => {

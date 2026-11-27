@@ -9,12 +9,18 @@ export interface StackCategory {
   items: StackItem[];
 }
 
+/**
+ * The Tech stack shown on Home and /stack. Every item is also in the résumé
+ * skills (src/data/resume.ts) and the assistant's context
+ * (src/lib/portfolio-context.ts); keep the three in sync.
+ */
 export const stack: StackCategory[] = [
   {
     category: "Languages",
     items: [
       { name: "TypeScript", icon: "simple-icons:typescript" },
       { name: "JavaScript", icon: "simple-icons:javascript" },
+      { name: "Python", icon: "simple-icons:python" },
     ],
   },
   {
@@ -24,31 +30,35 @@ export const stack: StackCategory[] = [
       { name: "Next.js", icon: "simple-icons:nextdotjs" },
       { name: "Astro", icon: "simple-icons:astro" },
       { name: "Tailwind CSS", icon: "simple-icons:tailwindcss" },
-      { name: "Shadcn UI", icon: "simple-icons:shadcnui" },
+      { name: "TanStack Query", icon: "simple-icons:reactquery" },
     ],
   },
   {
     category: "Backend",
     items: [
+      { name: "Node.js", icon: "simple-icons:nodedotjs" },
+      { name: "NestJS", icon: "simple-icons:nestjs" },
       { name: "Bun", icon: "simple-icons:bun" },
       { name: "Hono", icon: "simple-icons:hono" },
-      { name: "Node.js", icon: "simple-icons:nodedotjs" },
     ],
   },
   {
-    category: "Database & ORM",
+    category: "Data",
     items: [
       { name: "PostgreSQL", icon: "simple-icons:postgresql" },
-      { name: "Redis", icon: "simple-icons:redis" },
       { name: "Prisma", icon: "simple-icons:prisma" },
+      { name: "Supabase", icon: "simple-icons:supabase" },
+      { name: "Redis", icon: "simple-icons:redis" },
     ],
   },
   {
-    category: "Cloud & Tools",
+    category: "Cloud & tools",
     items: [
+      { name: "AWS", icon: "simple-icons:amazonwebservices" },
+      { name: "Cloudflare", icon: "simple-icons:cloudflare" },
+      { name: "Vercel", icon: "simple-icons:vercel" },
       { name: "Docker", icon: "simple-icons:docker" },
       { name: "GitHub Actions", icon: "simple-icons:githubactions" },
-      { name: "Vercel", icon: "simple-icons:vercel" },
     ],
   },
 ];

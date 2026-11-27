@@ -1,20 +1,19 @@
 ---
 /**
- * Drag / arrow slider for cards (Home: Selected work, Lab). The slides are
- * the direct children passed in the default slot; src/scripts/slider.ts adds
- * the carousel ARIA and all behaviour. Shared with the Lab section.
+ * Drag / arrow slider for Home's Selected work. The slides are the direct
+ * children passed in the default slot; src/scripts/slider.ts adds the carousel
+ * ARIA and all behaviour.
  */
 type Props = {
   label: string;
   itemLabel: string;
   count: number;
-  variant?: "work" | "lab";
 };
 
-const { label, itemLabel, count, variant = "work" } = Astro.props;
+const { label, itemLabel, count } = Astro.props;
 const pad = (n: number) => String(n).padStart(2, "0");
 ---
-<div class:list={["car", variant === "lab" && "car--lab"]} data-car data-variant={variant} data-label={label}>
+<div class="car" data-car data-label={label}>
   <div class="car__view"><div class="car__track"><slot /></div></div>
   <div class="car__ctl" hidden={count <= 1}>
     <button type="button" class="car__btn" data-prev aria-label={`Previous ${itemLabel}`} disabled><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
@@ -45,9 +44,8 @@ const pad = (n: number) => String(n).padStart(2, "0");
   .car__count {margin-left:8px;font:500 var(--text-xs)/1 var(--font-mono);color:var(--color-ink-faint);font-variant-numeric:tabular-nums}
   .car__hint {margin-left:auto;font:500 var(--text-xs)/1 var(--font-mono);color:var(--color-ink-faint)}
 
-  /* Stages: Selected work and Lab share the height; demos scale up to fill it. */
+  /* Demos scale up to fill the stage. */
   .car .work__stage {height:470px}
-  .car--lab .tile__stage {aspect-ratio:auto;height:470px}
   @media (min-width:640px) {
     .car .arch {zoom:1.24}
     .car .flip__view--ui {zoom:1.15}
@@ -55,8 +53,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
   }
 
   /* Decorative loops (CSS keyframes, SVG pulses) only run while their stage is on screen (src/scripts/inview.ts). */
-  .js .work__stage:not([data-inview]) *, .js .work__stage:not([data-inview]) *::before, .js .work__stage:not([data-inview]) *::after,
-  .js .tile__stage:not([data-inview]) *, .js .tile__stage:not([data-inview]) *::before, .js .tile__stage:not([data-inview]) *::after {animation-play-state:paused}
+  .js .work__stage:not([data-inview]) *, .js .work__stage:not([data-inview]) *::before, .js .work__stage:not([data-inview]) *::after {animation-play-state:paused}
 
   @media (max-width:639.98px) {
     .car {margin-right:-24px}
@@ -64,7 +61,6 @@ const pad = (n: number) => String(n).padStart(2, "0");
     .car__track {gap:12px}
     .car__track > * {flex-basis:342px}
     .car .work__stage {height:340px}
-    .car--lab .tile__stage {height:400px}
     .car .arch {zoom:.82;padding-top:8px}
     .car .flip__view--ui > :not(.corner) {zoom:.9}
   }

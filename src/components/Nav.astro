@@ -5,7 +5,6 @@ import OwlMark from "./OwlMark.astro";
 const p = Astro.url.pathname.replace(/\/$/, "") || "/";
 const items = [
   { label: "Work", href: "/", active: p === "/" || p.startsWith("/projects") },
-  { label: "Lab", href: "/lab", active: p.startsWith("/lab") },
   { label: "Writing", href: "/writing", active: p.startsWith("/writing") },
 ];
 ---

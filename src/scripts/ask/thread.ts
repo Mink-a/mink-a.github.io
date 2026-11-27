@@ -1,6 +1,6 @@
 /**
  * Thread rendering for the Ask sheet. Text only ever goes in via textContent,
- * so model output can't inject markup. Markup matches components/ChatBubble.astro.
+ * so model output can't inject markup. Styles (`.bub*`) live in components/AskSheet.astro.
  *
  * DOM inserts use appendChild/insertBefore: the Workers types merged into this
  * project redeclare Element.append/after with HTMLRewriter signatures.

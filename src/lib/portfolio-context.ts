@@ -10,8 +10,8 @@ import { getCollection } from "astro:content";
 const techStack: [string, string][] = [
   ["Languages", "TypeScript, JavaScript, Python, PHP"],
   ["Frontend", "React, Next.js, Astro, Vite, Tailwind CSS, shadcn/ui, Redux, TanStack Query / Router / Table, Zustand"],
-  ["Backend", "Node.js, NestJS, Next.js (RSC & Server Actions), Odoo (Python), WordPress (PHP)"],
-  ["Database & ORM", "PostgreSQL, OracleDB, MySQL, Supabase, Prisma"],
+  ["Backend", "Node.js, Bun, Hono, NestJS, Next.js (RSC & Server Actions), Odoo (Python), WordPress (PHP)"],
+  ["Database & ORM", "PostgreSQL, OracleDB, MySQL, Redis, Supabase, Prisma"],
   ["Auth & Payments", "NextAuth, JWT / RBAC, Stripe & Stripe Connect"],
   ["Cloud & Tooling", "AWS (S3, Rekognition, SES/SNS/SQS, Lambda, Amplify), Vercel, DigitalOcean, Cloudflare, Docker, GitHub Actions, Turborepo, esbuild"],
   ["Testing", "Vitest, Playwright, e2e (TesterArmy), Storybook"],
