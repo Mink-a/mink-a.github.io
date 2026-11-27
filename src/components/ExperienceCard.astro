@@ -15,20 +15,20 @@ function formatRange(s: string, e: string) {
 }
 ---
 <article class="group">
-  <p class={`text-xs uppercase tracking-[0.16em] font-semibold mb-3 ${isCurrent ? "text-accent" : "text-text-dim"}`}>
+  <p class={`text-xs uppercase tracking-[0.16em] font-semibold mb-3 ${isCurrent ? "text-accent" : "text-ink-faint"}`}>
     {formatRange(start, end)}
   </p>
   <h3 class="h-3 group-hover:text-accent transition-colors mb-4">
-    <span class="text-text">{role}</span>
-    <span class="text-text-muted"> · </span>
+    <span class="text-ink">{role}</span>
+    <span class="text-ink-muted"> · </span>
     {companyUrl ? (
-      <a href={companyUrl} target="_blank" rel="noopener noreferrer" class="text-text hover:text-accent transition-colors inline-flex items-center gap-1">
+      <a href={companyUrl} target="_blank" rel="noopener noreferrer" class="text-ink hover:text-accent transition-colors inline-flex items-center gap-1">
         {company}
-        <span aria-hidden="true" class="text-text-muted group-hover:text-accent transition-colors">↗</span>
+        <span aria-hidden="true" class="text-ink-muted group-hover:text-accent transition-colors">↗</span>
       </a>
     ) : (
-      <span class="text-text">{company}</span>
+      <span class="text-ink">{company}</span>
     )}
   </h3>
-  <p class="text-text-muted">{description}</p>
+  <p class="text-ink-muted">{description}</p>
 </article>

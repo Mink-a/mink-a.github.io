@@ -8,7 +8,7 @@ const entries = (await getCollection("experience")).sort(
 ---
 {entries.length > 0 && (
   <ol class="relative space-y-10 lg:space-y-16">
-    <div class="absolute left-[5px] top-2 bottom-2 w-px bg-border" aria-hidden="true"></div>
+    <div class="absolute left-[5px] top-2 bottom-2 w-px bg-line" aria-hidden="true"></div>
     {entries.map((entry) => {
       const isCurrent = entry.data.end === "Present";
       return (
@@ -16,8 +16,8 @@ const entries = (await getCollection("experience")).sort(
           <span
             class={`relative z-10 block w-3 h-3 rounded-full shrink-0 mt-2 ${
               isCurrent
-                ? "bg-accent ring-4 ring-accent-glow"
-                : "bg-bg border-2 border-text-dim"
+                ? "bg-accent ring-4 ring-accent/15"
+                : "bg-ground border-2 border-ink-faint"
             }`}
             aria-hidden="true"
           ></span>

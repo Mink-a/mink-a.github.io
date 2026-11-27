@@ -11,7 +11,7 @@ export default function AdminApp() {
   if (!isConfigured) {
     return (
       <Centered>
-        <p className="text-text-muted">
+        <p className="text-ink-muted">
           InstantDB isn't configured. Set <code>PUBLIC_INSTANT_APP_ID</code> and rebuild.
         </p>
       </Centered>
@@ -37,12 +37,12 @@ function Shell() {
   if (user.email !== OWNER_EMAIL) {
     return (
       <Centered>
-        <p className="mb-4 text-text-muted">
+        <p className="mb-4 text-ink-muted">
           Signed in as {user.email}, which isn't the owner account.
         </p>
         <button
           onClick={() => db.auth.signOut()}
-          className="rounded-lg bg-surface-2 px-3 py-2 text-sm text-text hover:bg-border-strong"
+          className="rounded-lg bg-surface-2 px-3 py-2 text-sm text-ink hover:bg-line"
         >
           Sign out
         </button>
@@ -52,7 +52,7 @@ function Shell() {
 
   return (
     <div className="flex h-screen flex-col print:block print:h-auto">
-      <header className="flex items-center justify-between gap-4 border-b border-border px-5 py-3 print:hidden">
+      <header className="flex items-center justify-between gap-4 border-b border-line px-5 py-3 print:hidden">
         <nav className="flex gap-1">
           <TabButton active={tab === "chat"} onClick={() => setTab("chat")}>
             Chat sessions
@@ -63,7 +63,7 @@ function Shell() {
         </nav>
         <button
           onClick={() => db.auth.signOut()}
-          className="rounded-lg px-3 py-1.5 text-sm text-text-muted hover:bg-surface-2 hover:text-text"
+          className="rounded-lg px-3 py-1.5 text-sm text-ink-muted hover:bg-surface-2 hover:text-ink"
         >
           Sign out
         </button>
@@ -87,7 +87,7 @@ function TabButton({
     <button
       onClick={onClick}
       className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
-        active ? "bg-surface-2 text-text" : "text-text-muted hover:text-text"
+        active ? "bg-surface-2 text-ink" : "text-ink-muted hover:text-ink"
       }`}
     >
       {children}
@@ -125,8 +125,8 @@ function Login() {
 
   return (
     <Centered>
-      <h1 className="mb-1 text-xl font-semibold text-text">Admin sign in</h1>
-      <p className="mb-6 text-sm text-text-dim">Magic-code login for the site owner.</p>
+      <h1 className="mb-1 text-xl font-semibold text-ink">Admin sign in</h1>
+      <p className="mb-6 text-sm text-ink-faint">Magic-code login for the site owner.</p>
       {!sentTo ? (
         <form onSubmit={sendCode} className="flex flex-col gap-3">
           <input
@@ -136,16 +136,16 @@ function Login() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
-            className="rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text placeholder:text-text-dim focus:border-accent focus:outline-none"
+            className="rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink placeholder:text-ink-faint focus:border-accent focus:outline-none"
           />
-          <button type="submit" className="rounded-lg bg-accent px-3 py-2 text-sm font-semibold text-bg hover:opacity-90">
+          <button type="submit" className="rounded-lg bg-accent px-3 py-2 text-sm font-semibold text-on-accent hover:opacity-90">
             Send code
           </button>
         </form>
       ) : (
         <form onSubmit={verify} className="flex flex-col gap-3">
-          <p className="text-sm text-text-muted">
-            Code sent to <strong className="text-text">{sentTo}</strong>.
+          <p className="text-sm text-ink-muted">
+            Code sent to <strong className="text-ink">{sentTo}</strong>.
           </p>
           <input
             type="text"
@@ -155,9 +155,9 @@ function Login() {
             value={code}
             onChange={(e) => setCode(e.target.value)}
             placeholder="123456"
-            className="rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text placeholder:text-text-dim focus:border-accent focus:outline-none"
+            className="rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink placeholder:text-ink-faint focus:border-accent focus:outline-none"
           />
-          <button type="submit" className="rounded-lg bg-accent px-3 py-2 text-sm font-semibold text-bg hover:opacity-90">
+          <button type="submit" className="rounded-lg bg-accent px-3 py-2 text-sm font-semibold text-on-accent hover:opacity-90">
             Verify
           </button>
           <button
@@ -167,7 +167,7 @@ function Login() {
               setCode("");
               setError("");
             }}
-            className="text-xs text-text-dim hover:text-text-muted"
+            className="text-xs text-ink-faint hover:text-ink-muted"
           >
             Use a different email
           </button>

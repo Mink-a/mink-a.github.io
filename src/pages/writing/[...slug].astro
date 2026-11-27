@@ -1,11 +1,12 @@
 ---
-import Base from "../../layouts/InnerLayout.astro";
+import Base from "../../layouts/Base.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
 import PostToolbar from "../../components/PostToolbar.astro";
 import { Icon } from "astro-icon/components";
 import { postMarkdownUrl, postEnglishMarkdownUrl, llmPrompt } from "../../lib/postMarkdown";
 import { getCollection, render } from "astro:content";
 import { getEnglishDoc } from "../../lib/buildTranslate";
+import { burmeseLang } from "../../lib/script";
 
 export async function getStaticPaths() {
   const posts = await getCollection("writing", (p) => !p.data.draft);
@@ -70,7 +71,7 @@ const schema = {
   <Breadcrumb items={[
     { label: "Home", href: "/" },
     { label: "Writing", href: "/writing" },
-    { label: post.data.title },
+    { label: post.data.title, lang: burmeseLang(post.data.title) },
   ]} />
 
   <article data-post>
@@ -78,15 +79,15 @@ const schema = {
       <p class="text-xs uppercase tracking-[0.16em] font-semibold text-accent mb-3">
         {formatter.format(post.data.pubDate)}
       </p>
-      <h1 class="text-3xl lg:text-4xl font-bold tracking-tight leading-[1.15] text-text mb-4">
+      <h1 lang={burmeseLang(post.data.title)} class="text-3xl lg:text-4xl font-bold tracking-tight leading-[1.15] text-ink mb-4">
         {post.data.title}
       </h1>
-      <p class="text-base lg:text-lg text-text-muted leading-relaxed mb-6">
+      <p lang={burmeseLang(post.data.description)} class="text-base lg:text-lg text-ink-muted leading-relaxed mb-6">
         {post.data.description}
       </p>
 
       {post.data.tags.length > 0 && (
-        <ul class="flex flex-wrap gap-x-3 gap-y-1 text-xs text-text-dim">
+        <ul class="flex flex-wrap gap-x-3 gap-y-1 text-xs text-ink-faint">
           {post.data.tags.map((t) => <li>#{t}</li>)}
         </ul>
       )}
@@ -108,26 +109,27 @@ const schema = {
     </header>
 
     <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_200px] lg:gap-12">
-      <div lang={post.data.lang} class="prose-project text-text-muted text-base leading-[1.7] space-y-5 [&_a]:text-accent [&_a:hover]:underline [&_h2]:text-xl [&_h2]:lg:text-2xl [&_h2]:font-semibold [&_h2]:tracking-tight [&_h2]:mt-12 [&_h2]:mb-4 [&_h2]:text-text [&_h2]:scroll-mt-24 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-text [&_h3]:mt-8 [&_h3]:mb-2 [&_h3]:scroll-mt-24 [&_strong]:text-text [&_strong]:font-semibold [&_code]:text-accent [&_code]:bg-surface [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded [&_code]:text-[0.9em] [&_pre]:bg-surface [&_pre]:border [&_pre]:border-border [&_pre]:rounded-md [&_pre]:p-4 [&_pre]:overflow-x-auto [&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_pre_code]:text-sm [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-2 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:space-y-2 [&_blockquote]:border-l-2 [&_blockquote]:border-accent [&_blockquote]:pl-5 [&_blockquote]:italic [&_blockquote]:text-text [&_hr]:border-border [&_hr]:my-10 [&_img:not(.blur-up)]:rounded-md [&_img:not(.blur-up)]:border [&_img:not(.blur-up)]:border-border [&_img:not(.blur-up)]:my-6">
+      <div lang={post.data.lang} class="prose-project text-ink-muted text-base leading-[1.7] space-y-5 [&_a]:text-accent [&_a:hover]:underline [&_h2]:text-xl [&_h2]:lg:text-2xl [&_h2]:font-semibold [&_h2]:tracking-tight [&_h2]:mt-12 [&_h2]:mb-4 [&_h2]:text-ink [&_h2]:scroll-mt-24 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-ink [&_h3]:mt-8 [&_h3]:mb-2 [&_h3]:scroll-mt-24 [&_strong]:text-ink [&_strong]:font-semibold [&_code]:text-accent [&_code]:bg-surface [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded [&_code]:text-[0.9em] [&_pre]:bg-surface [&_pre]:border [&_pre]:border-line [&_pre]:rounded-md [&_pre]:p-4 [&_pre]:overflow-x-auto [&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_pre_code]:text-sm [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-2 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:space-y-2 [&_blockquote]:border-l-2 [&_blockquote]:border-accent [&_blockquote]:pl-5 [&_blockquote]:italic [&_blockquote]:text-ink [&_hr]:border-line [&_hr]:my-10 [&_img:not(.blur-up)]:rounded-md [&_img:not(.blur-up)]:border [&_img:not(.blur-up)]:border-line [&_img:not(.blur-up)]:my-6">
         <Content />
       </div>
 
       {toc.length > 0 && (
         <aside class="hidden lg:block" aria-label="On this page">
           <div class="sticky top-20">
-            <p class="text-xs uppercase tracking-[0.16em] font-semibold text-text-dim mb-4">
+            <p class="text-xs uppercase tracking-[0.16em] font-semibold text-ink-faint mb-4">
               On this page
             </p>
-            <ul class="space-y-2 border-l border-border">
+            <ul class="space-y-2 border-l border-line">
               {toc.map((h) => (
                 <li>
                   <a
                     href={`#${h.slug}`}
+                    lang={burmeseLang(h.text)}
                     data-toc-link
                     data-section={h.slug}
                     data-depth={h.depth}
                     class:list={[
-                      "block -ml-px border-l border-transparent py-1 text-sm text-text-muted hover:text-text transition-colors data-[active=true]:border-accent data-[active=true]:text-text data-[active=true]:font-medium data-[active-parent=true]:text-text",
+                      "block -ml-px border-l border-transparent py-1 text-sm text-ink-muted hover:text-ink transition-colors data-[active=true]:border-accent data-[active=true]:text-ink data-[active=true]:font-medium data-[active-parent=true]:text-ink",
                       h.depth === 2 ? "pl-4" : "pl-7",
                     ]}
                   >

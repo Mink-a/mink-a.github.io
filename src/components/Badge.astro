@@ -1,0 +1,24 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+/** Small mono label for counts, status and language. tone live adds a breathing green dot. */
+type Props = HTMLAttributes<"span"> & {
+  tone?: "neutral" | "live" | "accent" | "warm";
+};
+
+const { tone = "neutral", class: className, ...rest } = Astro.props;
+---
+<span class:list={["badge", className]} data-tone={tone} {...rest}><i class="badge__dot" aria-hidden="true"></i><span><slot /></span></span>
+
+<style is:global>
+  @keyframes breathe{50%{opacity:.35;transform:scale(.8)}}
+  .badge {display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:var(--radius-pill);font:500 var(--text-xs)/1 var(--font-mono);letter-spacing:.02em;background:var(--color-surface);color:var(--color-ink-muted);white-space:nowrap}
+  .badge__dot {display:none;width:6px;height:6px;border-radius:50%;background:var(--color-thermos)}
+  .badge[data-tone="live"] {color:var(--color-thermos)}
+  .badge[data-tone="live"] .badge__dot {display:block;animation:breathe 2.4s ease-in-out infinite}
+  .badge[data-tone="accent"] {background:color-mix(in srgb,var(--color-accent) 12%,transparent);color:var(--color-accent)}
+  @media (prefers-reduced-motion:reduce) {
+    .badge__dot {animation:none!important}
+  }
+  .badge[data-tone="warm"] {height:28px;padding:0 12px;font:600 var(--text-sm)/1 var(--font-sans);letter-spacing:0;background:color-mix(in srgb,var(--color-turmeric) 22%,transparent);color:color-mix(in srgb,var(--color-turmeric) 45%,var(--color-brick))}
+</style>

@@ -1,0 +1,94 @@
+---
+/**
+ * Min's mark: the lucky owl (ဇီးကွက်), whose ears make an M. `mode="auto"`
+ * follows the theme (day eyes in light, night eyes in dark) and naps while the
+ * tab is hidden (scripts/owl.ts). `interactive` wraps it in a pressable toy:
+ * press (or hold Space/Enter) folds it into an M; drag leans and stretches it.
+ */
+interface Props {
+  size?: "sm" | "md" | "lg" | "xl";
+  mode?: "auto" | "day" | "night" | "sleep";
+  interactive?: boolean;
+  decorative?: boolean;
+}
+
+const { size = "md", mode = "auto", interactive = false, decorative = false } = Astro.props;
+const hidden = interactive || decorative;
+---
+{interactive ? (
+  <span class="owl-press" tabindex="0" role="button" aria-label="Lucky owl. Press to fold into M" data-owl>
+    <span class="owlm" data-size={size} data-mode={mode} aria-hidden="true">
+      <svg class="owlm__svg" viewBox="0 0 64 64" aria-hidden="true">
+        <path class="owlm__body" d="M13 55C8 40 8 16 16 5C22 12 27 18 32 19C37 18 42 12 48 5C56 16 56 40 51 55C49 58 47 59.5 44 60C42 60.33 40 60.67 38 61C36 61.17 34 61.33 32 61.5C30 61.33 28 61.17 26 61C24 60.67 22 60.33 20 60C17 59.5 15 58 13 55Z" fill="var(--color-accent)"></path>
+        <g class="owlm__face">
+          <ellipse cx="32" cy="48" rx="11" ry="8.5" fill="var(--color-milktea)"></ellipse>
+          <path class="owlm__belly" d="M26 45.5l3 2 3-2 3 2 3-2M27 50.5l2.5 1.6 2.5-1.6 2.5 1.6 2.5-1.6" stroke="var(--color-brick)" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+          <g class="owlm__open"><circle class="owlm__eye" cx="24" cy="29" r="8"></circle><circle class="owlm__eye" cx="40" cy="29" r="8"></circle><g class="owlm__pupils"><circle class="owlm__pupil" cx="24" cy="29" r="3.6"></circle><circle class="owlm__pupil" cx="40" cy="29" r="3.6"></circle><circle class="owlm__glint" cx="25.6" cy="27.4" r="1.2"></circle><circle class="owlm__glint" cx="41.6" cy="27.4" r="1.2"></circle></g></g>
+          <g class="owlm__shut"><path d="M17.5 29.5Q24 34.5 30.5 29.5M33.5 29.5Q40 34.5 46.5 29.5" stroke="var(--color-ink)" stroke-width="2.4" fill="none" stroke-linecap="round"></path></g>
+          <path d="M29.5 35L32 40.5L34.5 35Z" fill="var(--color-milktea)"></path>
+        </g>
+        <g class="owlm__z"><path d="M50 4h6l-6 7h6" stroke="var(--color-ink-faint)" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></g>
+      </svg>
+    </span>
+  </span>
+) : (
+  <span
+    class="owlm"
+    data-size={size}
+    data-mode={mode}
+    role={hidden ? undefined : "img"}
+    aria-label={hidden ? undefined : "Lucky owl"}
+    aria-hidden={hidden ? "true" : undefined}
+  >
+    <svg class="owlm__svg" viewBox="0 0 64 64" aria-hidden="true">
+      <path class="owlm__body" d="M13 55C8 40 8 16 16 5C22 12 27 18 32 19C37 18 42 12 48 5C56 16 56 40 51 55C49 58 47 59.5 44 60C42 60.33 40 60.67 38 61C36 61.17 34 61.33 32 61.5C30 61.33 28 61.17 26 61C24 60.67 22 60.33 20 60C17 59.5 15 58 13 55Z" fill="var(--color-accent)"></path>
+      <g class="owlm__face">
+        <ellipse cx="32" cy="48" rx="11" ry="8.5" fill="var(--color-milktea)"></ellipse>
+        <path class="owlm__belly" d="M26 45.5l3 2 3-2 3 2 3-2M27 50.5l2.5 1.6 2.5-1.6 2.5 1.6 2.5-1.6" stroke="var(--color-brick)" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+        <g class="owlm__open"><circle class="owlm__eye" cx="24" cy="29" r="8"></circle><circle class="owlm__eye" cx="40" cy="29" r="8"></circle><g class="owlm__pupils"><circle class="owlm__pupil" cx="24" cy="29" r="3.6"></circle><circle class="owlm__pupil" cx="40" cy="29" r="3.6"></circle><circle class="owlm__glint" cx="25.6" cy="27.4" r="1.2"></circle><circle class="owlm__glint" cx="41.6" cy="27.4" r="1.2"></circle></g></g>
+        <g class="owlm__shut"><path d="M17.5 29.5Q24 34.5 30.5 29.5M33.5 29.5Q40 34.5 46.5 29.5" stroke="var(--color-ink)" stroke-width="2.4" fill="none" stroke-linecap="round"></path></g>
+        <path d="M29.5 35L32 40.5L34.5 35Z" fill="var(--color-milktea)"></path>
+      </g>
+      <g class="owlm__z"><path d="M50 4h6l-6 7h6" stroke="var(--color-ink-faint)" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></g>
+    </svg>
+  </span>
+)}
+
+<style is:global>
+  @keyframes owlz{50%{transform:translate(2px,-3px)}}
+  @keyframes owlblink{0%,94%,100%{opacity:1}96%{opacity:0}}
+  @keyframes owlblinkshut{0%,94%,100%{opacity:0}96%{opacity:1}}
+  .owlm {display:inline-grid;place-items:center;line-height:0}
+  .owlm__svg {width:28px;height:28px;overflow:visible}
+  .owlm[data-size="sm"] .owlm__svg {width:18px;height:18px}
+  .owlm[data-size="lg"] .owlm__svg {width:56px;height:56px}
+  .owlm[data-size="xl"] .owlm__svg {width:200px;height:200px}
+  .owlm__eye {fill:var(--color-raised);transition:fill .4s}
+  .owlm__pupil {fill:var(--color-ink);transform-box:fill-box;transform-origin:center;transition:transform .45s var(--ease-pop)}
+  .owlm__glint {fill:var(--color-raised);opacity:0;transition:opacity .3s}
+  .owlm__pupils {transition:transform .12s ease-out}
+  .owlm__shut, .owlm__z {opacity:0;transition:opacity .25s}
+  .owlm__open {transition:opacity .2s}
+  .owlm__face {transform-origin:32px 36px;transition:opacity .18s,transform .25s var(--ease-out)}
+  .owlm[data-mode="night"] .owlm__pupil, :root[data-theme="dark"] .owlm[data-mode="auto"] .owlm__pupil {transform:scale(1.5)}
+  .owlm[data-mode="night"] .owlm__eye, :root[data-theme="dark"] .owlm[data-mode="auto"] .owlm__eye {fill:color-mix(in srgb,var(--color-milktea) 55%,#fff)}
+  .owlm[data-mode="night"] .owlm__glint, :root[data-theme="dark"] .owlm[data-mode="auto"] .owlm__glint {opacity:1}
+  .owlm[data-mode="sleep"] .owlm__open {opacity:0}
+  .owlm[data-mode="sleep"] .owlm__shut {opacity:1}
+  .owlm[data-mode="sleep"] .owlm__z {opacity:1;animation:owlz 2.4s ease-in-out infinite}
+  .owlm:not([data-mode="sleep"]) .owlm__open {animation:owlblink 5.5s infinite}
+  .owlm:not([data-mode="sleep"]) .owlm__shut {animation:owlblinkshut 5.5s infinite}
+  @media (prefers-reduced-motion:reduce) {
+    .owlm * {animation:none!important;transition:none!important}
+  }
+  :root[data-theme="dark"] .owlm__pupil {fill:var(--color-ground)}
+  :root[data-theme="dark"] .owlm__glint {fill:var(--color-ink)}
+  :root[data-theme="dark"] .owlm__eye {fill:color-mix(in srgb,var(--color-milktea) 55%,#fff)}
+
+  .owl-press {display:inline-grid;cursor:grab;border-radius:24px;outline:none;touch-action:none}
+  .owl-press:active {cursor:grabbing}
+  .owl-press:focus-visible {box-shadow:0 0 0 2px var(--color-accent)}
+  .owl-press .owlm__svg {transform-origin:50% 92%}
+  /* owl.ts springs the face every frame; a CSS transition on top would lag it behind the body. */
+  .owl-press .owlm__face {transition:none}
+</style>

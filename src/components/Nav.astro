@@ -1,0 +1,67 @@
+---
+import { Icon } from "astro-icon/components";
+import OwlMark from "./OwlMark.astro";
+
+const p = Astro.url.pathname.replace(/\/$/, "") || "/";
+const items = [
+  { label: "Work", href: "/", active: p === "/" || p.startsWith("/projects") },
+  { label: "Writing", href: "/writing", active: p.startsWith("/writing") },
+];
+---
+<header class="site-header" transition:name="site-nav" transition:animate="none">
+  <nav class="nav" aria-label="Primary">
+    <a class="nav__home" href="/" aria-label="Min Khant Kyaw, home"><OwlMark size="sm" decorative /></a>
+    <div class="nav__items">
+      {items.map((item) => (
+        <a class="navi" href={item.href} data-active={String(item.active)} aria-current={item.active ? "page" : undefined}><span>{item.label}</span></a>
+      ))}
+    </div>
+    <span class="nav__sep"></span>
+    <button class="nav__ask" type="button" data-ask-open aria-controls="chat-panel" aria-expanded="false" aria-keyshortcuts="Meta+K Control+K">Ask Min <kbd aria-hidden="true">⌘K</kbd></button>
+    <button class="nav__theme" type="button" data-theme-toggle aria-label="Toggle color theme">
+      <svg class="i-moon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13.5 9.6A5.6 5.6 0 0 1 6.4 2.5a5.6 5.6 0 1 0 7.1 7.1Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path></svg>
+      <Icon name="lucide:sun" class="i-sun" width="16" height="16" aria-hidden="true" />
+    </button>
+  </nav>
+</header>
+
+<script>
+  // The shortcut is Ctrl+K off Apple platforms; relabel the hint to match.
+  document.addEventListener("astro:page-load", () => {
+    if (/Mac|iPhone|iPad|iPod/.test(navigator.platform)) return;
+    for (const kbd of document.querySelectorAll<HTMLElement>(".nav__ask kbd")) kbd.textContent = "Ctrl K";
+  });
+</script>
+
+<style is:global>
+  .site-header {position:sticky;top:0;z-index:30;display:flex;justify-content:center;padding-top:24px;pointer-events:none}
+  .site-header .nav {pointer-events:auto}
+  @media (max-width:639.98px) {
+    .site-header {padding-top:16px}
+  }
+
+  .nav {display:inline-flex;align-items:center;gap:2px;padding:4px;border-radius:var(--radius-pill);background:color-mix(in srgb,var(--color-surface) 82%,transparent);backdrop-filter:blur(12px);box-shadow:0 0 0 1px var(--color-line),0 8px 24px -12px rgba(0,0,0,.18);font-family:var(--font-sans)}
+  .nav__items {display:inline-flex;gap:2px}
+  .nav__home {display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--color-raised);box-shadow:0 0 0 1px var(--color-line);text-decoration:none;margin-right:4px;transition:transform .2s var(--ease-out)}
+  .nav__sep {width:1px;height:18px;background:var(--color-line);margin:0 6px}
+  .nav__ask {white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 6px 0 12px;border:0;border-radius:var(--radius-pill);background:transparent;color:var(--color-ink);font:500 var(--text-sm)/1 var(--font-sans);cursor:pointer}
+  .nav__ask:hover {background:var(--color-surface-2)}
+  .nav__ask kbd {font:500 11px/1 var(--font-mono);padding:4px 6px;border-radius:6px;background:var(--color-raised);color:var(--color-ink-muted);box-shadow:0 0 0 1px var(--color-line)}
+  .nav__theme {display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:var(--color-ink-muted);cursor:pointer;transition:transform .3s var(--ease-out),color .15s}
+  .nav__theme:hover {color:var(--color-ink)}
+  @media (hover:hover) and (pointer:fine) {
+    .nav__home:hover {transform:rotate(-8deg)}
+    .nav__theme:hover {transform:rotate(-20deg)}
+  }
+  .nav__theme .i-sun {display:none}
+  :root[data-theme="dark"] .nav__theme .i-moon {display:none}
+  :root[data-theme="dark"] .nav__theme .i-sun {display:block}
+  @media (max-width:480px) {
+    .nav__ask kbd {display:none}
+    .nav__ask {padding:0 12px}
+  }
+
+  .navi {position:relative;display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:var(--radius-pill);font:500 var(--text-sm)/1 var(--font-sans);color:var(--color-ink-muted);text-decoration:none;transition:color .15s ease,background-color .2s ease}
+  .navi:hover {color:var(--color-ink)}
+  .navi[data-active="true"] {background:var(--color-raised);color:var(--color-ink);box-shadow:0 1px 2px rgba(0,0,0,.06),0 0 0 1px var(--color-line)}
+</style>

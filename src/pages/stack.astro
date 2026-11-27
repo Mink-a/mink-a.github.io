@@ -1,9 +1,9 @@
 ---
-import Base from "../layouts/InnerLayout.astro";
-import SectionHeading from "../components/SectionHeading.astro";
+import Base from "../layouts/Base.astro";
+import SectionHead from "../components/SectionHead.astro";
 import StackGrid from "../components/StackGrid.astro";
 ---
 <Base title="Stack — Min Khant Kyaw" description="The technologies I use day-to-day.">
-  <SectionHeading eyebrow="Stack" heading="Tools I work with." />
+  <SectionHead as="h1" title="Tools I work with." />
   <StackGrid />
 </Base>

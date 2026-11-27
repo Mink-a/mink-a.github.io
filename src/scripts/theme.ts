@@ -1,23 +1,31 @@
+import { syncFavicon } from "./favicon";
+
 type Theme = "light" | "dark";
 
 const STORAGE_KEY = "theme";
 
 function currentTheme(): Theme {
-  const attr = document.documentElement.dataset.theme;
-  return attr === "light" ? "light" : "dark";
+  return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+}
+
+function storedOrSystemDark(): boolean {
+  let stored: string | null = null;
+  try {
+    stored = localStorage.getItem(STORAGE_KEY);
+  } catch {}
+  return stored
+    ? stored === "dark"
+    : window.matchMedia("(prefers-color-scheme: dark)").matches;
 }
 
 function applyTheme(t: Theme) {
   const html = document.documentElement;
   html.classList.add("theme-transitioning");
-  if (t === "light") {
-    html.dataset.theme = "light";
-  } else {
-    delete html.dataset.theme;
-  }
+  html.dataset.theme = t;
   try {
     localStorage.setItem(STORAGE_KEY, t);
   } catch {}
+  syncFavicon();
   window.setTimeout(() => html.classList.remove("theme-transitioning"), 260);
 }
 
@@ -44,18 +52,10 @@ document.addEventListener("astro:page-load", bind);
 // document before swap so the new page renders in the right mode.
 document.addEventListener("astro:before-swap", (e: Event) => {
   const ev = e as Event & { newDocument: Document };
-  let stored: string | null = null;
-  try {
-    stored = localStorage.getItem(STORAGE_KEY);
-  } catch {}
-  const wantLight = stored
-    ? stored === "light"
-    : window.matchMedia("(prefers-color-scheme: light)").matches;
-  if (wantLight) {
-    ev.newDocument.documentElement.dataset.theme = "light";
-  } else {
-    delete ev.newDocument.documentElement.dataset.theme;
-  }
+  ev.newDocument.documentElement.dataset.theme = storedOrSystemDark() ? "dark" : "light";
 });
+
+// The swap replaces the head's icon link with the SSR day owl; re-point it.
+document.addEventListener("astro:after-swap", syncFavicon);
 
 export {};

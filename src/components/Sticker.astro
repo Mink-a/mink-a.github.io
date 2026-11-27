@@ -1,0 +1,55 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+/**
+ * Cassette-cover starburst sticker: the stacked yellow-red-ink title alternates
+ * Burmese and English every 3s with a blur morph. One per screen.
+ */
+type Props = Omit<HTMLAttributes<"a">, "href"> & {
+  size?: "md" | "sm";
+  my?: string;
+  en?: string;
+  en2?: string;
+  href?: string;
+  label?: string;
+};
+
+const {
+  size = "md",
+  my = "အလုပ်သစ်\nရှာနေသည်",
+  en = "Open to",
+  en2 = "work",
+  href = "mailto:hello@minkhantkyaw.com?subject=Hi%20Min",
+  label = "Open to work. Email Min",
+  class: className,
+  ...rest
+} = Astro.props;
+---
+<a class:list={["stk", className]} aria-label={label} href={href} data-size={size} {...rest}><svg class="stk__burst" viewBox="0 0 120 120" aria-hidden="true"><polygon points="60.0,10.0 66.8,21.6 77.1,13.0 79.5,26.2 92.1,21.7 89.9,34.9 103.3,35.0 96.6,46.7 109.2,51.3 99.0,60.0 109.2,68.7 96.6,73.3 103.3,85.0 89.9,85.1 92.1,98.3 79.5,93.8 77.1,107.0 66.8,98.4 60.0,110.0 53.2,98.4 42.9,107.0 40.5,93.8 27.9,98.3 30.1,85.1 16.7,85.0 23.4,73.3 10.8,68.7 21.0,60.0 10.8,51.3 23.4,46.7 16.7,35.0 30.1,34.9 27.9,21.7 40.5,26.2 42.9,13.0 53.2,21.6" fill="var(--color-raised)" stroke="var(--color-ink)" stroke-width="2.5" stroke-linejoin="round"></polygon></svg><span class="stk__f stk__f--my" lang="my"><span class="stk__t stk__t--my">{my}</span></span><span class="stk__f stk__f--en" aria-hidden="true"><span class="stk__t stk__t--en">{en}</span><span class="stk__t stk__t--en">{en2}</span></span></a>
+
+<style is:global>
+  @keyframes stkSwap{0%,40%{opacity:1;visibility:visible;filter:blur(0);transform:scale(1)}50%,90%{opacity:0;visibility:hidden;filter:blur(6px);transform:scale(.7) rotate(-8deg)}100%{opacity:1;visibility:visible;filter:blur(0);transform:scale(1)}}
+  .stk {position:relative;display:inline-block;width:164px;height:164px;text-decoration:none;transform:rotate(8deg);transition:transform .35s var(--ease-pop)}
+  .stk[data-size="sm"] {width:112px;height:112px}
+  .stk__burst {position:absolute;inset:0;width:100%;height:100%;transition:transform .6s var(--ease-out);filter:drop-shadow(0 10px 14px rgba(0,0,0,.12))}
+  @media (hover:hover) and (pointer:fine) {
+    .stk:hover {transform:rotate(-4deg) scale(1.05)}
+    .stk:hover .stk__burst {transform:rotate(40deg)}
+    .stk:hover .stk__f {animation-play-state:paused}
+  }
+  .stk:active {transform:rotate(-4deg) scale(.94);transition-duration:.12s}
+  .stk:focus-visible {outline:2px solid var(--color-accent);outline-offset:4px;border-radius:50%}
+  .stk__f {position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;animation:stkSwap 6s cubic-bezier(.6,0,.2,1) infinite}
+  .stk__f--en {animation-delay:-3s}
+  .stk__t {white-space:nowrap;font:400 23px/1.6 var(--font-myanmar-display);letter-spacing:0;color:var(--color-turmeric);-webkit-text-stroke:2.5px var(--color-ink);paint-order:stroke fill;text-shadow:2px 2px 0 var(--color-accent)}
+  .stk__t--en {font:800 22px/1.15 var(--font-sans);letter-spacing:-.02em;text-transform:uppercase}
+  .stk[data-size="sm"] .stk__t {font-size:16px;-webkit-text-stroke:2px var(--color-ink)}
+  .stk[data-size="sm"] .stk__t--en {font-size:15px}
+  @media (prefers-reduced-motion:reduce) {
+    .stk, .stk__burst {transition:none}
+    .stk__f {animation:none}
+    .stk__f--en {display:none}
+  }
+  .stk__t--my {white-space:pre-line;text-align:center;font-size:21px;line-height:1.45}
+  .stk[data-size="sm"] .stk__t--my {font-size:14.5px}
+</style>

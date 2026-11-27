@@ -60,16 +60,20 @@ function loadHistory(): ChatMessage[] {
 
 function initChatWidget(): void {
   const root = document.getElementById("chat-assistant");
-  const launcher = document.getElementById("chat-launcher");
   const panel = document.getElementById("chat-panel");
   const closeBtn = document.getElementById("chat-close");
   const clearBtn = document.getElementById("chat-clear");
   const messagesEl = document.getElementById("chat-messages");
   const input = document.getElementById("chat-input") as HTMLTextAreaElement | null;
   const sendBtn = document.getElementById("chat-send") as HTMLButtonElement | null;
-  if (!root || !launcher || !panel || !closeBtn || !clearBtn || !messagesEl || !input || !sendBtn) {
+  if (!root || !panel || !closeBtn || !clearBtn || !messagesEl || !input || !sendBtn) {
     return;
   }
+  // The nav's Ask button re-renders on every navigation; mirror the panel state.
+  const syncOpeners = (open: boolean) => {
+    for (const el of document.querySelectorAll("[data-ask-open]")) el.setAttribute("aria-expanded", String(open));
+  };
+  syncOpeners(!panel.classList.contains("hidden"));
   // The widget persists across view-transition navigations, so guard against
   // re-wiring the same (already-listening) elements a second time.
   if (root.dataset.chatReady === "1") return;
@@ -77,6 +81,7 @@ function initChatWidget(): void {
 
   const messages = loadHistory();
   let streaming = false;
+  let opener: HTMLElement | null = null;
 
   const saveHistory = () => {
     try {
@@ -92,8 +97,8 @@ function initChatWidget(): void {
     const bubble = document.createElement("div");
     bubble.className =
       role === "user"
-        ? "max-w-[85%] rounded-2xl rounded-br-sm bg-accent px-3 py-2 text-sm text-bg whitespace-pre-wrap break-words"
-        : "max-w-[85%] rounded-2xl rounded-bl-sm bg-surface-2 px-3 py-2 text-sm text-text whitespace-pre-wrap break-words";
+        ? "max-w-[85%] rounded-2xl rounded-br-sm bg-accent px-3 py-2 text-sm text-on-accent whitespace-pre-wrap break-words"
+        : "max-w-[85%] rounded-2xl rounded-bl-sm bg-surface-2 px-3 py-2 text-sm text-ink whitespace-pre-wrap break-words";
     bubble.textContent = content;
     row.appendChild(bubble);
     messagesEl.appendChild(row);
@@ -139,13 +144,16 @@ function initChatWidget(): void {
 
   const setOpen = (open: boolean) => {
     panel.classList.toggle("hidden", !open);
-    launcher.setAttribute("aria-expanded", String(open));
+    syncOpeners(open);
     if (open) {
       messagesEl.scrollTop = messagesEl.scrollHeight; // show the latest message
       // Auto-focus only the desktop popover. On the mobile full-screen overlay,
       // popping the keyboard the instant it opens would jolt the layout; visitors
       // tap the field when they want to type.
       if (!mqlFullscreen.matches) input.focus();
+    } else {
+      if (opener?.isConnected) opener.focus();
+      opener = null;
     }
     syncOverlayToViewport();
   };
@@ -227,7 +235,13 @@ function initChatWidget(): void {
   renderMessage("assistant", GREETING);
   for (const m of messages) renderMessage(m.role, m.content);
 
-  launcher.addEventListener("click", () => setOpen(panel.classList.contains("hidden")));
+  document.addEventListener("click", (e) => {
+    const trigger = (e.target as Element | null)?.closest<HTMLElement>("[data-ask-open]");
+    if (!trigger) return;
+    const open = panel.classList.contains("hidden");
+    if (open) opener = trigger;
+    setOpen(open);
+  });
   closeBtn.addEventListener("click", () => setOpen(false));
   clearBtn.addEventListener("click", () => {
     messages.length = 0;
@@ -237,7 +251,17 @@ function initChatWidget(): void {
     input.focus();
   });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !panel.classList.contains("hidden")) setOpen(false);
+    if (e.key === "Escape" && !panel.classList.contains("hidden")) {
+      setOpen(false);
+      return;
+    }
+    // ⌘K / Ctrl+K toggles the assistant instantly (a shortcut never animates).
+    if ((e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      const open = panel.classList.contains("hidden");
+      if (open) opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      setOpen(open);
+    }
   });
 
   const submit = () => {

@@ -1,0 +1,46 @@
+---
+/**
+ * Back-to-top as a Bagan hot-air balloon (scripts/balloon-top.ts): rises in
+ * while the skyline is on screen (always when the page cannot scroll), bobs,
+ * lifts on hover, and on press flies up out of view while the page scrolls up.
+ */
+const tip = [..."View from above!"];
+---
+<button class="bt" id="back-to-top" type="button" aria-label="Back to top" data-balloon data-visible="false" inert><span class="bt__tip" aria-hidden="true">{tip.map((ch, i) => <span class="bt__l" style={`--i:${i}`}>{ch === " " ? "\u00a0" : ch}</span>)}</span><svg class="bt__svg" viewBox="0 0 40 58" aria-hidden="true"><path d="M20 2C9 2 3 10 3 19c0 10 8 17 12 24h10c4-7 12-14 12-24C37 10 31 2 20 2Z" fill="var(--color-accent)"></path><path d="M20 2c-5 4-7 13-6 21s4 15 6 20c2-5 5-12 6-20s-1-17-6-21Z" fill="var(--color-ground)" fill-opacity=".3"></path><rect x="13" y="42" width="14" height="2.6" rx="1" fill="var(--color-brick)"></rect><path d="M14.5 44.5l2.2 5.5M25.5 44.5l-2.2 5.5" stroke="var(--color-ink-faint)" stroke-width="1.1" stroke-linecap="round"></path><rect x="15.5" y="50" width="9" height="6.5" rx="1.6" fill="var(--color-milktea)"></rect><path d="M15.5 53h9" stroke="var(--color-brick)" stroke-width=".9" stroke-opacity=".6"></path></svg></button>
+
+<style is:global>
+  @keyframes btbob{50%{transform:translateY(-4px) rotate(2deg)}}
+  @keyframes btfly{0%{transform:translateY(-8px) rotate(-4deg)}20%{transform:translateY(4px) rotate(2deg)}100%{transform:translateY(-110vh) rotate(-8deg) scale(.8)}}
+  @keyframes btshake{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(-.7px,.5px) rotate(-7deg)}50%{transform:translate(.6px,-.8px) rotate(6deg)}75%{transform:translate(-.4px,-.3px) rotate(-3deg)}100%{transform:translate(.5px,.6px) rotate(4deg)}}
+  @keyframes btyell{to{opacity:0;transform:translateY(-40px) scale(1.25)}}
+  .bt {position:fixed;right:28px;bottom:28px;z-index:20;display:inline-flex;align-items:center;gap:8px;padding:0;border:0;background:none;cursor:pointer;transition:opacity .4s ease,transform .7s var(--ease-out)}
+  .bt[data-visible="false"] {opacity:0;transform:translateY(70px);pointer-events:none}
+  .bt__svg {width:38px;height:55px;filter:drop-shadow(0 10px 12px rgba(0,0,0,.14));animation:btbob 3.2s ease-in-out infinite;transition:transform .35s var(--ease-pop)}
+  .bt:focus-visible .bt__svg {animation-play-state:paused;transform:translateY(-8px) rotate(-4deg)}
+  .bt__tip {display:inline-flex;font:600 var(--text-xs)/1 var(--font-mono);color:var(--color-accent);padding:6px 9px;border-radius:999px;background:var(--color-raised);box-shadow:0 0 0 1px var(--color-line),0 6px 14px -8px rgba(0,0,0,.25);opacity:0;transform:translateX(8px) scale(.6) rotate(6deg);transform-origin:right center;transition:opacity .15s,transform .3s var(--ease-pop)}
+  .bt:focus-visible .bt__tip {opacity:1;transform:none}
+  .bt:focus-visible {outline:none}
+  .bt:focus-visible .bt__svg {outline:2px solid var(--color-accent);outline-offset:4px;border-radius:12px}
+  @media (hover:hover) and (pointer:fine) {
+    .bt:hover .bt__svg {animation-play-state:paused;transform:translateY(-8px) rotate(-4deg)}
+    .bt:hover .bt__tip {opacity:1;transform:none}
+    .bt:hover .bt__l {animation:btshake .16s steps(2) infinite;animation-delay:calc(var(--i) * -23ms)}
+  }
+  .bt.is-launch .bt__svg {animation:btfly 1.1s cubic-bezier(.5,0,.75,.2) forwards}
+  .bt.is-launch .bt__tip {opacity:1;transform:translateY(-14px) scale(1.12);animation:btyell .5s ease-out .6s forwards}
+  @media (prefers-reduced-motion:reduce) {
+    .bt__svg {animation:none!important;transition:none}
+    .bt {transition:opacity .2s}
+  }
+  .bt__l {display:inline-block;white-space:pre}
+  .bt:focus-visible .bt__l {animation:btshake .16s steps(2) infinite;animation-delay:calc(var(--i) * -23ms)}
+  .bt.is-launch .bt__l {animation:btshake .09s steps(2) infinite;animation-delay:calc(var(--i) * -17ms)}
+  @media (prefers-reduced-motion:reduce) {
+    .bt__l, .bt__tip {animation:none!important}
+  }
+  @media (max-width:639.98px) {
+    .bt {right:16px;bottom:16px}
+    .bt__svg {width:32px;height:46px}
+    .bt:not(.is-launch) .bt__tip {display:none}
+  }
+</style>

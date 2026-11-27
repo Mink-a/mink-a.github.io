@@ -50,7 +50,7 @@ export default function ResumeVariants() {
           paint the printed page margins — force a white, light page. */}
       <style>{`@media print { html, body { color-scheme: light !important; background: #fff !important; min-height: 0 !important; } }`}</style>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-2 print:hidden">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-2 print:hidden">
         <nav aria-label="Résumé variants" className="flex gap-1">
           {resumeVariants.map((v) => (
             <button
@@ -58,7 +58,7 @@ export default function ResumeVariants() {
               onClick={() => setSlug(v.slug)}
               aria-pressed={v.slug === slug}
               className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
-                v.slug === slug ? "bg-surface-2 text-text" : "text-text-muted hover:text-text"
+                v.slug === slug ? "bg-surface-2 text-ink" : "text-ink-muted hover:text-ink"
               }`}
             >
               {v.label}
@@ -66,12 +66,12 @@ export default function ResumeVariants() {
           ))}
         </nav>
         <div className="flex items-center gap-3">
-          <span className="text-xs text-text-muted" aria-live="polite">
+          <span className="text-xs text-ink-muted" aria-live="polite">
             {fill}
           </span>
           <button
             onClick={download}
-            className="rounded-lg bg-accent px-4 py-1.5 text-sm font-semibold text-bg hover:opacity-90"
+            className="rounded-lg bg-accent px-4 py-1.5 text-sm font-semibold text-on-accent hover:opacity-90"
           >
             Download PDF
           </button>

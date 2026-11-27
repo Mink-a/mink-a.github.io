@@ -1,9 +1,29 @@
 @import "tailwindcss";
 
 /*
- * Self-hosted Inter (variable, latin subset, weights 100–900). Served from
- * /public/fonts so the site has no dependency on Google Fonts. Glyphs outside
- * the latin subset fall back to system-ui via the --font-sans stack.
+ * Self-hosted Geist + Geist Mono (variable, weights 100–900, SIL OFL — see
+ * /fonts/Geist-OFL.txt). Served from /public/fonts so the site has no
+ * dependency on a font CDN.
+ */
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/geist-variable.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/geist-mono-variable.woff2") format("woff2");
+}
+
+/*
+ * Self-hosted Inter (variable, latin subset). Used only by the résumé sheet
+ * (src/data/resume.ts, src/lib/resumeFit.ts, scripts/resume-pdf.ts), which
+ * keeps its own type so the PDF and the page match.
  */
 @font-face {
   font-family: "Inter";
@@ -14,24 +34,9 @@
 }
 
 /*
- * Metric-matched fallback: a local Arial reshaped to Inter's box (ascent /
- * descent / size). Sitting between Inter and system-ui in --font-sans, it
- * makes the pre-swap paint occupy the same space as Inter, so the swap on
- * load doesn't shift layout (near-zero font CLS).
- */
-@font-face {
-  font-family: "Inter Fallback";
-  src: local("Arial");
-  ascent-override: 90.44%;
-  descent-override: 22.52%;
-  line-gap-override: 0%;
-  size-adjust: 107.12%;
-}
-
-/*
  * Self-hosted Pyidaungsu 2.5.3 (Myanmar subset, woff2), Regular + Bold. Scoped
  * via unicode-range: downloaded only on pages with Burmese, used only for Myanmar
- * glyphs (latin stays Inter). `local()` reuses an installed Pyidaungsu. The real
+ * glyphs (latin stays Geist). `local()` reuses an installed Pyidaungsu. The real
  * Bold face means bold titles/headings aren't browser-synthesized — synthetic
  * bold smears complex Myanmar clusters.
  */
@@ -57,56 +62,70 @@
   unicode-range: U+1000-109F, U+200C-200D, U+25CC, U+A92E, U+A9E0-A9FE, U+AA60-AA7F, U+116D0-116E3;
 }
 
-@theme {
-  /* Colors — Stone + Amber palette (dark, default) */
-  --color-bg: #0c0a09;
-  --color-surface: #1c1917;
-  --color-surface-2: #292524;
-  --color-border: rgba(245, 245, 244, 0.08);
-  --color-border-strong: rgba(245, 245, 244, 0.16);
-  --color-text: #f5f5f4;
-  --color-text-muted: #a8a29e;
-  --color-text-dim: #78716c;
-  --color-accent: #fb923c;
-  --color-accent-soft: rgba(251, 146, 60, 0.1);
-  --color-accent-glow: rgba(251, 146, 60, 0.15);
-
-  /* Typography */
-  --font-sans: "Inter", "Inter Fallback", "Pyidaungsu", system-ui, -apple-system, sans-serif;
-
-  /* Motion */
-  --ease-out-soft: cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* Light theme overrides — applied when html[data-theme="light"] */
-:root[data-theme="light"] {
-  --color-bg: #fafaf9;
-  --color-surface: #f5f5f4;
-  --color-surface-2: #e7e5e4;
-  --color-border: rgba(28, 25, 23, 0.1);
-  --color-border-strong: rgba(28, 25, 23, 0.18);
-  --color-text: #1c1917;
-  --color-text-muted: #57534e;
-  --color-text-dim: #78716c;
-  --color-accent: #c2410c;
-  --color-accent-soft: rgba(194, 65, 12, 0.1);
-  --color-accent-glow: rgba(194, 65, 12, 0.18);
-}
-
 /*
- * Spotlight color for the mobile dot-pattern divider. A brighter, more
- * saturated take on the brand accent so the moving glow reads clearly against
- * the dot grid: the plain light-theme accent (#c2410c) is too dark to pop on
- * the near-white background, so light gets a vivid orange-500 instead.
+ * Myittar (မေတ္တာ) Regular by netpanchi.com, Myanmar-only subset, used under
+ * netpanchi's Digital Embedding License (see /fonts/Myittar-NOTICE.txt). The
+ * display face for Burmese titles and the sign-off; the family name matches the
+ * Doop token.
  */
-:root { --divider-glow: var(--color-accent); }
-:root[data-theme="light"] { --divider-glow: #f97316; }
+@font-face {
+  font-family: "M03_Myittar-Regular";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/myittar-myanmar.woff2") format("woff2");
+  unicode-range: U+1000-109F, U+200C-200D, U+25CC, U+A9E0-A9FE, U+AA60-AA7F;
+}
+
+/* Doop design tokens (canvas omNwiPWf5v), light by default. */
+@theme {
+  --color-ground: #F7F7F5;
+  --color-surface: #EEEEEB;
+  --color-surface-2: #E3E3DF;
+  --color-raised: #FFFFFF;
+  --color-line: rgba(23, 23, 23, 0.09);
+  --color-ink: #171717;
+  --color-ink-muted: #5E5E5A;
+  --color-ink-faint: #6C6C68;
+  --color-accent: #D6311D;
+  --color-on-accent: #FFFFFF;
+  --color-thermos: #1E7A57;
+  --color-enamel: #2F5BD3;
+  --color-milktea: #C8976A;
+  --color-brick: #A4492E;
+  --color-turmeric: #F2C230;
+  --radius-sm: 8px; --radius-md: 14px; --radius-lg: 24px; --radius-pill: 999px;
+  --spacing: 4px;
+  --spacing-1: 4px; --spacing-2: 8px; --spacing-3: 12px; --spacing-4: 16px; --spacing-6: 24px;
+  --spacing-8: 32px; --spacing-12: 48px; --spacing-16: 64px; --spacing-24: 96px;
+  --container-page: 640px;
+  --container-wide: 880px;
+  --font-sans: "Geist", "Pyidaungsu", system-ui, sans-serif;
+  --font-display: "Geist", "Pyidaungsu", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --font-myanmar: "Pyidaungsu", "Geist", sans-serif;
+  --font-myanmar-display: "M03_Myittar-Regular", "Pyidaungsu", sans-serif;
+  --text-xs: 12px; --text-sm: 14px; --text-base: 16px; --text-lg: 18px;
+  --text-xl: 22px; --text-2xl: 30px; --text-3xl: 44px;
+  --leading-tight: 1.15; --leading-body: 1.6; --leading-myanmar: 1.9;
+  --tracking-tight: -0.02em;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-pop: cubic-bezier(0.2, 0.8, 0.2, 1.5);
+}
+:root[data-theme="dark"] {
+  --color-ground: #121211; --color-surface: #1C1C1A; --color-surface-2: #262624; --color-raised: #2A2A27;
+  --color-line: rgba(242, 242, 240, 0.10); --color-ink: #F2F2F0; --color-ink-muted: #A9A9A3;
+  --color-ink-faint: #84847E; --color-accent: #FF5A43; --color-on-accent: #140606;
+  --color-thermos: #3DBA87; --color-enamel: #6C8CFF; --color-milktea: #D9AA7D;
+  --color-brick: #C0623F; --color-turmeric: #F5CB45;
+}
 
 html {
-  color-scheme: dark;
-}
-html[data-theme="light"] {
   color-scheme: light;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
 }
 /*
  * Transition theme tokens smoothly only WHILE the user toggles the theme.
@@ -132,34 +151,38 @@ html[data-theme="light"] {
 
 html {
   scroll-behavior: smooth;
-  /* Pad anchor jumps so the target doesn't land flush with the viewport top. */
+  /* Pad anchor jumps so the target clears the sticky nav. */
   scroll-padding-top: 96px;
-  /*
-   * Root font-size — fluid responsive scaling so Tailwind utilities (text-base,
-   * text-lg, etc.) and rem-based spacing shrink on small screens and grow up to
-   * 15px on tablets/desktop. Slope is gentle; clamp prevents extremes.
-   *  - At 360px:   ~13.6px
-   *  - At 768px:   ~14.8px
-   *  - At ≥1024px: 15px (clamped)
-   */
-  font-size: clamp(13.5px, 12.5px + 0.3vw, 15px);
 }
 
 body {
   margin: 0;
-  background-color: var(--color-bg);
-  color: var(--color-text);
+  background-color: var(--color-ground);
+  color: var(--color-ink);
   font-family: var(--font-sans);
-  font-size: 1rem; /* inherits from html (15px) */
-  line-height: 1.7;
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
 }
 
 /*
+ * Burmese runs: Pyidaungsu at a taller line-height so stacked vowels and
+ * medials don't clip. In `base`, so component CSS and utilities win.
+ */
+@layer base {
+  [lang="my"] {
+    font-family: var(--font-myanmar);
+    line-height: var(--leading-myanmar);
+    letter-spacing: 0;
+    font-style: normal;
+    font-synthesis: none;
+  }
+}
+
+/*
  * iOS Safari zooms the page in whenever a focused form control has a computed
- * font-size below 16px. The chat input's size is rem-based and lands well under
- * that on phones (root is ~13.6px), so pin it to 16px on iOS only. The desktop
+ * font-size below 16px. Pin the chat input to 16px on iOS only. The desktop
  * Tailwind size is left untouched; @supports(-webkit-touch-callout) matches
  * iOS/iPadOS Safari exclusively.
  */
@@ -179,7 +202,7 @@ img, svg {
   max-width: 100%;
 }
 
-/* Focus state — amber outline */
+/* Focus state — accent outline */
 :where(a, button, [tabindex]:not([tabindex="-1"])):focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
@@ -193,22 +216,6 @@ img, svg {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-}
-
-/* Display heading utility — clamped responsive size */
-.h-display {
-  font-size: clamp(40px, 8vw, 56px);
-  line-height: 1;
-  letter-spacing: -0.04em;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-@media (min-width: 1024px) {
-  .h-display {
-    /* Sidebar column is ~380px on desktop — cap so "Min Khant Kyaw" stays one line. */
-    font-size: clamp(32px, 4vw, 46px);
   }
 }
 
@@ -232,7 +239,7 @@ img, svg {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   font-weight: 600;
-  color: var(--color-text-dim);
+  color: var(--color-ink-faint);
 }
 
 .body-lg {
@@ -240,155 +247,56 @@ img, svg {
   line-height: 1.7;
 }
 
-/*
- * View Transitions: sidebar pieces and main column share transition:names
- * across Base and InnerLayout so they morph between layouts. We shorten
- * the main snapshot cross-fade so the column visibly resizes but doesn't
- * dwell on the content morph.
- */
-::view-transition-old(main-frame),
-::view-transition-new(main-frame) {
-  animation-duration: 120ms;
-}
-::view-transition-old(main-frame) {
-  animation-timing-function: ease-in;
-}
-::view-transition-new(main-frame) {
-  animation-timing-function: ease-out;
-  animation-delay: 80ms;
-}
-
-/*
- * Dotted backdrop placed after the slot in InnerLayout so the page has
- * extra scroll room (lets the TOC scroll-spy reach the last section)
- * and the bottom of inner routes feels intentional, not empty.
- */
-.dot-pattern-space {
-  height: clamp(240px, 40vh, 420px);
-  background-image: radial-gradient(
-    circle,
-    var(--color-border-strong) 1px,
-    transparent 1px
-  );
-  background-size: 16px 16px;
-  background-position: 0 0;
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.6), transparent);
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    rgba(0, 0, 0, 0.6),
-    transparent
-  );
-}
-
-/*
- * Mobile-only dotted band between the stacked sidebar and main content.
- * On large screens the sidebar is a side column (hidden here via `lg:hidden`),
- * so it only renders when the two sections stack vertically.
- *
- * The dot grid is the MASK, painted over a dim base plus a theme-accent radial
- * "spotlight". A looping keyframe bounces the spotlight across the band, so the
- * accent appears to travel through the dots, lighting them up as it passes.
- * Two mask layers (dots ∩ top/bottom fade) are intersected so the band still
- * feathers into the page at its edges.
- */
-.dot-pattern-divider {
-  height: clamp(120px, 22vh, 180px);
-  /* Base color of every dot, plus the moving accent spotlight on top. */
-  background-color: var(--color-text-dim);
-  background-image: radial-gradient(
-    circle at center,
-    var(--divider-glow) 0%,
-    var(--divider-glow) 16%,
-    color-mix(in srgb, var(--divider-glow) 45%, transparent) 38%,
-    transparent 62%
-  );
-  background-repeat: no-repeat;
-  background-size: 55% 200%;
-  background-position: 0% 20%;
-  /* Reveal the dot grid, intersected with a top/bottom fade. */
-  -webkit-mask-image:
-    radial-gradient(circle, #000 1px, transparent 1.4px),
-    linear-gradient(to bottom, transparent, #000 50%, transparent);
-  -webkit-mask-size: 16px 16px, 100% 100%;
-  -webkit-mask-position: center, center;
-  -webkit-mask-repeat: repeat, no-repeat;
-  -webkit-mask-composite: source-in;
-  mask-image:
-    radial-gradient(circle, #000 1px, transparent 1.4px),
-    linear-gradient(to bottom, transparent, #000 50%, transparent);
-  mask-size: 16px 16px, 100% 100%;
-  mask-position: center, center;
-  mask-repeat: repeat, no-repeat;
-  mask-composite: intersect;
-  animation: dot-divider-bounce 7s ease-in-out infinite;
-}
-
-/* Spotlight bounces left→right while bobbing, like a ball arcing across. */
-@keyframes dot-divider-bounce {
-  0%   { background-position: 0% 18%; }
-  25%  { background-position: 50% 88%; }
-  50%  { background-position: 100% 18%; }
-  75%  { background-position: 50% 88%; }
-  100% { background-position: 0% 18%; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .dot-pattern-divider {
-    animation: none;
-    background-position: 50% 50%;
-  }
-}
-
 /* Resume article styling — applied wherever .resume wraps rendered markdown. */
 .resume {
-  color: var(--color-text-muted);
+  color: var(--color-ink-muted);
   line-height: 1.7;
 }
 .resume > h1 {
   font-size: clamp(32px, 5vw, 44px);
   font-weight: 700;
-  color: var(--color-text);
+  color: var(--color-ink);
   letter-spacing: -0.03em;
   margin: 0 0 12px;
 }
 .resume > h1 + p {
-  color: var(--color-text);
+  color: var(--color-ink);
   font-weight: 600;
   margin: 0 0 12px;
 }
 .resume > h1 + p + p {
-  color: var(--color-text-muted);
+  color: var(--color-ink-muted);
   font-size: 15px;
   margin: 0 0 24px;
 }
 .resume hr {
   border: none;
-  border-top: 1px solid var(--color-border);
+  border-top: 1px solid var(--color-line);
   margin: 40px 0;
 }
 .resume h2 {
   font-size: 20px;
   font-weight: 600;
-  color: var(--color-text);
+  color: var(--color-ink);
   letter-spacing: -0.02em;
   margin: 0 0 16px;
 }
 .resume h3 {
   font-size: 16px;
   font-weight: 600;
-  color: var(--color-text);
+  color: var(--color-ink);
   margin: 24px 0 4px;
 }
 .resume p {
   margin: 10px 0 0;
 }
 .resume strong {
-  color: var(--color-text);
+  color: var(--color-ink);
   font-weight: 600;
 }
 .resume em {
   font-style: normal;
-  color: var(--color-text-dim);
+  color: var(--color-ink-faint);
   font-size: 14px;
 }
 .resume a {
@@ -528,40 +436,40 @@ html.js img.blur-up[data-loaded="true"] {
   align-items: center;
   gap: 0.375rem;
   border-radius: 0.375rem;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-line);
   padding: 0.375rem 0.625rem;
   font-size: 0.75rem;
   font-weight: 500;
-  color: var(--color-text-muted);
+  color: var(--color-ink-muted);
   cursor: pointer;
   transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease;
 }
 .post-chip:hover {
-  color: var(--color-text);
-  border-color: var(--color-border-strong);
+  color: var(--color-ink);
+  border-color: var(--color-line);
 }
 .post-toolbar-divider {
   width: 1px;
   height: 1rem;
   margin: 0 0.25rem;
-  background: var(--color-border);
+  background: var(--color-line);
 }
 .post-toolbar-label {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
   font-size: 0.75rem;
-  color: var(--color-text-dim);
+  color: var(--color-ink-faint);
 }
 .post-lang-badge {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
   border-radius: 9999px;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-line);
   padding: 0.125rem 0.625rem;
   font-size: 0.75rem;
-  color: var(--color-text-muted);
+  color: var(--color-ink-muted);
 }
 
 /* Chat "assistant is typing" indicator — three dots bouncing/fading in stagger
@@ -596,4 +504,17 @@ html.js img.blur-up[data-loaded="true"] {
     opacity: 1;
     transform: translateY(-3px);
   }
+}
+
+/* Layout shell (src/layouts/Base.astro) */
+.shell-main {
+  margin-inline: auto;
+  padding-top: 48px;
+  min-width: 0;
+}
+.shell-main--page {
+  width: min(var(--container-page), 100% - 48px);
+}
+.shell-main--wide {
+  width: min(var(--container-wide), 100% - 48px);
 }

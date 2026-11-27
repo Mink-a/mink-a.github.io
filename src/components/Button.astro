@@ -1,0 +1,25 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+/** Every clickable action. solid = primary, ghost = secondary, accent = the one red CTA per screen. */
+type Props = Omit<HTMLAttributes<"a">, "href" | "type"> & {
+  tone?: "solid" | "ghost" | "accent";
+  href?: string;
+};
+
+const { tone = "solid", href, class: className, ...rest } = Astro.props;
+---
+{href ? (
+  <a class:list={["btn", className]} data-tone={tone} href={href} {...rest}><slot /></a>
+) : (
+  <button class:list={["btn", className]} type="button" data-tone={tone} {...rest}><slot /></button>
+)}
+
+<style is:global>
+  .btn {display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px;border:0;border-radius:var(--radius-pill);font:500 var(--text-sm)/1 var(--font-sans);cursor:pointer;background:var(--color-ink);color:var(--color-ground);text-decoration:none;transition:transform .12s var(--ease-out),background-color .15s ease,box-shadow .15s ease}
+  .btn:active {transform:scale(.97)}
+  .btn:focus-visible {outline:2px solid var(--color-accent);outline-offset:2px}
+  .btn[data-tone="ghost"] {background:transparent;color:var(--color-ink);box-shadow:inset 0 0 0 1px var(--color-line)}
+  .btn[data-tone="ghost"]:hover {background:var(--color-surface)}
+  .btn[data-tone="accent"] {background:var(--color-accent);color:var(--color-on-accent)}
+</style>

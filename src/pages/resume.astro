@@ -1,5 +1,5 @@
 ---
-import Base from "../layouts/InnerLayout.astro";
+import Base from "../layouts/Base.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
 import { resumeCSS, renderResumeBody } from "../data/resume";
 ---
@@ -17,13 +17,13 @@ import { resumeCSS, renderResumeBody } from "../data/resume";
        line up with the breadcrumb on the left. -->
   <div class="max-w-[210mm]">
     <div class="flex items-center justify-between gap-4 mb-8 lg:mb-10">
-      <p class="text-xs uppercase tracking-[0.16em] font-semibold text-accent">
+      <h1 class="text-xs uppercase tracking-[0.16em] font-semibold text-accent">
         Resume
-      </p>
+      </h1>
       <a
         href="/Min-Khant-Kyaw-Resume.pdf"
         download
-        class="inline-flex items-center gap-2 text-sm font-semibold text-text hover:text-accent transition-colors"
+        class="inline-flex items-center gap-2 text-sm font-semibold text-ink hover:text-accent transition-colors"
       >
         <span aria-hidden="true">⬇</span>
         Download PDF
