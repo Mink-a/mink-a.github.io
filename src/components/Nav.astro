@@ -4,8 +4,9 @@ import OwlMark from "./OwlMark.astro";
 
 const p = Astro.url.pathname.replace(/\/$/, "") || "/";
 const items = [
-  { label: "Work", href: "/", active: p === "/" || p.startsWith("/projects") },
-  { label: "Writing", href: "/writing", active: p.startsWith("/writing") },
+  { label: "Home", href: "/", active: p === "/", home: true },
+  { label: "Projects", href: "/projects", active: p.startsWith("/projects"), home: false },
+  { label: "Writing", href: "/writing", active: p.startsWith("/writing"), home: false },
 ];
 ---
 <header class="site-header" transition:name="site-nav" transition:animate="none">
@@ -13,7 +14,7 @@ const items = [
     <a class="nav__home" href="/" aria-label="Min Khant Kyaw, home"><OwlMark size="sm" decorative /></a>
     <div class="nav__items">
       {items.map((item) => (
-        <a class="navi" href={item.href} data-active={String(item.active)} aria-current={item.active ? "page" : undefined}><span>{item.label}</span></a>
+        <a class:list={["navi", item.home && "navi--home"]} href={item.href} data-active={String(item.active)} aria-current={item.active ? "page" : undefined}><span>{item.label}</span></a>
       ))}
     </div>
     <span class="nav__sep"></span>
@@ -59,6 +60,8 @@ const items = [
   @media (max-width:480px) {
     .nav__ask kbd {display:none}
     .nav__ask {padding:0 12px}
+    /* Phones: the owl is the Home link, so the Home pill drops to keep the nav on one line. */
+    .nav .navi--home {display:none}
   }
 
   .navi {position:relative;display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:var(--radius-pill);font:500 var(--text-sm)/1 var(--font-sans);color:var(--color-ink-muted);text-decoration:none;transition:color .15s ease,background-color .2s ease}
@@ -66,7 +69,7 @@ const items = [
     .navi:hover {color:var(--color-ink)}
   }
   .navi[data-active="true"] {background:var(--color-raised);color:var(--color-ink);box-shadow:0 1px 2px rgba(0,0,0,.06),0 0 0 1px var(--color-line)}
-  /* Work · Writing · Ask Min fits a 320px phone only with tighter pills. */
+  /* Projects · Writing · Ask Min fits a 320px phone only with tighter pills. */
   @media (max-width:379.98px) {
     .nav {gap:0}
     .nav__home {margin-right:0}
