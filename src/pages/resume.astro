@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
 import PageHeader from "../components/PageHeader.astro";
 import Button from "../components/Button.astro";
+import { Icon } from "astro-icon/components";
 import { resumeCSS, renderResumeBody } from "../data/resume";
 ---
 <Base
@@ -17,7 +18,7 @@ import { resumeCSS, renderResumeBody } from "../data/resume";
   <div class="resume-page">
     <PageHeader meta="A4 · one page" title="Résumé">
       <Button slot="aside" tone="ghost" href="/Min-Khant-Kyaw-Resume.pdf" download="">
-        <span aria-hidden="true">⬇</span> Download PDF
+        <Icon name="lucide:download" width="14" height="14" aria-hidden="true" />Download PDF
       </Button>
     </PageHeader>
 
