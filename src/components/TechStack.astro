@@ -2,17 +2,19 @@
 /**
  * The tech stack as category rows (Doop Home "Tech stack"): a mono label, then
  * the tools as pills. Used on Home and on /stack; the list is src/data/stack.ts.
+ * Inside a `.fade-in-up` section (Home) the rows enter one after another when
+ * the section scrolls into view; on /stack they are simply there.
  */
 import TechPill from "./TechPill.astro";
 import { stack } from "../data/stack";
 ---
 <dl class="techs">
-  {stack.map((group) => (
-    <div class="techs__row">
+  {stack.map((group, i) => (
+    <div class="techs__row" style={`--i:${i}`}>
       <dt>{group.category}</dt>
       <dd>
         <ul>
-          {group.items.map((item) => <TechPill name={item.name} icon={item.icon} />)}
+          {group.items.map((item) => <TechPill name={item.name} icon={item.icon} color={item.color} />)}
         </ul>
       </dd>
     </div>
@@ -22,9 +24,18 @@ import { stack } from "../data/stack";
 <style is:global>
   .techs {margin:0;border-top:1px solid var(--color-line)}
   .techs__row {display:grid;grid-template-columns:128px minmax(0,1fr);gap:16px;align-items:start;padding:14px 0;border-bottom:1px solid var(--color-line)}
-  .techs dt {font:500 var(--text-xs)/30px var(--font-mono);color:var(--color-ink-faint)}
+  .techs dt {font:500 var(--text-xs)/30px var(--font-mono);color:var(--color-ink-faint);transition:color 150ms var(--ease-out)}
   .techs dd {margin:0}
   .techs ul {display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+  @media (hover:hover) and (pointer:fine) {
+    .techs__row:hover dt {color:var(--color-ink)}
+  }
+  /* Entrance: rows follow the section's fade, 50ms apart. */
+  html.js .fade-in-up .techs__row {opacity:0;transform:translateY(8px);transition:opacity 400ms var(--ease-out),transform 400ms var(--ease-out);transition-delay:calc(var(--i) * 50ms)}
+  html.js .fade-in-up.is-visible .techs__row {opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce) {
+    html.js .fade-in-up .techs__row {opacity:1;transform:none;transition:none}
+  }
   @media (max-width:639.98px) {
     .techs__row {grid-template-columns:minmax(0,1fr);gap:8px}
     .techs dt {line-height:1.4}
