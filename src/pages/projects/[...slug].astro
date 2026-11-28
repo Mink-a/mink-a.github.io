@@ -7,6 +7,8 @@ import Button from "../../components/Button.astro";
 import { Icon } from "astro-icon/components";
 import BlurImage from "../../components/BlurImage.astro";
 import { getCollection, render } from "astro:content";
+import TickRail from "../../components/TickRail.astro";
+import { sectionsFor } from "../../lib/sections";
 
 export async function getStaticPaths() {
   const projects = await getCollection("projects");
@@ -17,7 +19,8 @@ export async function getStaticPaths() {
 }
 
 const { project } = Astro.props;
-const { Content } = await render(project);
+const { Content, headings } = await render(project);
+const sections = sectionsFor(project.body, headings);
 ---
 <Base
   title={`${project.data.title} — Min Khant Kyaw`}
@@ -67,6 +70,7 @@ const { Content } = await render(project);
       </div>
     </Article>
   </article>
+  <TickRail sections={sections} />
 </Base>
 
 <style is:global>

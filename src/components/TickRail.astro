@@ -1,0 +1,93 @@
+---
+/**
+ * "On this page" for long case studies and posts: a rail of short ticks, one
+ * per h2, fixed in the left margin on wide screens. The ticks grow around the
+ * pointer, one card previews the section under it, and the current section's
+ * tick follows the scroll. Without JavaScript the ticks are plain anchors.
+ *
+ * Tick rail, https://microinteractions.dev/tick-rail/ (behaviour in scripts/tick-rail.ts).
+ */
+import type { Section } from "../lib/sections";
+import { burmeseLang } from "../lib/script";
+
+type Props = { sections: Section[] };
+const { sections } = Astro.props;
+const noteId = (s: Section) => `tkr-note-${s.id}`;
+---
+{sections.length >= 3 && (
+  <tick-rail class="tkr">
+    <nav class="tkr-rail" aria-label="On this page" data-rail>
+      {sections.map((s, i) => (
+        <a class="tkr-tick" href={`#${s.id}`} aria-describedby={s.note ? noteId(s) : undefined} aria-current={i === 0 ? "location" : undefined} data-tick>
+          <span class="tkr-label" lang={burmeseLang(s.title)}>{s.title}</span>
+          <span class="tkr-line" aria-hidden="true" data-line></span>
+        </a>
+      ))}
+    </nav>
+    <div hidden>
+      {sections.filter((s) => s.note).map((s) => <span id={noteId(s)} lang={burmeseLang(s.note)}>{s.note}</span>)}
+    </div>
+    <div class="tkr-card" aria-hidden="true" data-card>
+      <div class="tkr-card-box" data-card-box></div>
+    </div>
+    <template data-card-template>
+      <div class="tkr-face" data-face>
+        <p class="tkr-face-title" data-face-title></p>
+        <p class="tkr-face-text" data-face-text></p>
+      </div>
+    </template>
+  </tick-rail>
+)}
+
+<script>
+  import "../scripts/tick-rail";
+</script>
+
+<style is:global>
+  /* Only where the margin can hold it: the column is 880px wide at most. */
+  .tkr {display:none}
+  @media (min-width:1100px) {
+    .tkr {
+      /* Rows are the hit areas; the line inside each is drawn at full length and scaled down.
+         8px at rest, and never less than 16px for the current section. */
+      --tkr-size:24px;--tkr-length:24px;--tkr-rest:0.3333;--tkr-current:0.6667;--tkr-rail:48px;--tkr-side:left;--tkr-from:-4px;
+      --tkr-tick-color:var(--color-ink-faint);--tkr-lit-color:var(--color-ink);--tkr-current-color:var(--color-accent);
+      position:fixed;z-index:20;left:16px;top:0;bottom:0;margin-block:auto;height:fit-content;min-height:180px;
+      display:grid;width:var(--tkr-rail);isolation:isolate;font-family:var(--font-sans)
+    }
+  }
+  @media (min-width:1100px) and (pointer:coarse) {
+    .tkr {--tkr-size:32px}
+  }
+  /* The rail sets the component's height; past the view it scrolls, and `safe` keeps the first ticks reachable. */
+  .tkr-rail {display:grid;grid-auto-rows:var(--tkr-size);align-content:safe center;min-height:0;max-height:calc(100dvh - 240px);overflow-y:auto;padding-block:16px;scrollbar-width:none}
+  .tkr-rail::-webkit-scrollbar {display:none}
+  /* The link spans the rail's width, so the whole row is the target, not the 2px line. */
+  .tkr-tick {display:flex;align-items:center;padding-inline-start:12px;color:var(--tkr-tick-color);-webkit-tap-highlight-color:transparent}
+  .tkr-tick[aria-current] {color:var(--tkr-current-color)}
+  .tkr-tick[data-lit] {color:var(--tkr-lit-color)}
+  .tkr-tick:focus-visible {outline:2px solid var(--color-accent);outline-offset:-2px;border-radius:4px}
+  .tkr-label {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  /* Before the script runs, the current tick is the only longer one. */
+  .tkr-line {display:block;width:var(--tkr-length);height:2px;border-radius:1px;background:currentColor;transform:scaleX(var(--tkr-rest));transform-origin:var(--tkr-side) center;transition:transform 160ms cubic-bezier(0.23, 1, 0.32, 1)}
+  .tkr-tick[aria-current] .tkr-line {transform:scaleX(var(--tkr-current))}
+  .tkr[data-instant] .tkr-line {transition:none}
+
+  /* One card for the whole rail: it moves as a whole; its box fades, scales from the rail's side and fits the text. */
+  .tkr-card {position:absolute;top:0;inset-inline-start:var(--tkr-rail);z-index:1;width:260px;pointer-events:none;transition:transform 200ms cubic-bezier(0.23, 1, 0.32, 1)}
+  .tkr-card[data-showing] {cursor:pointer;pointer-events:auto}
+  .tkr-card-box {display:grid;box-sizing:border-box;padding:10px 12px;overflow:hidden;border-radius:var(--radius-md);background:var(--color-raised);box-shadow:0 0 0 1px var(--color-line),0 12px 28px -12px rgba(0,0,0,.25);opacity:0;transform:translateX(var(--tkr-from)) scale(.98);transform-origin:var(--tkr-side) center;transition:opacity 120ms cubic-bezier(0.23, 1, 0.32, 1),transform 120ms cubic-bezier(0.23, 1, 0.32, 1),height 200ms cubic-bezier(0.23, 1, 0.32, 1)}
+  .tkr-card[data-showing] .tkr-card-box {opacity:1;transform:none;transition:opacity 180ms cubic-bezier(0.23, 1, 0.32, 1),transform 180ms cubic-bezier(0.23, 1, 0.32, 1),height 200ms cubic-bezier(0.23, 1, 0.32, 1)}
+  .tkr-card[data-jump] {transition:none}
+  .tkr-card[data-jump] .tkr-card-box {transition-property:opacity, transform}
+  .tkr-card[data-instant], .tkr-card[data-instant] .tkr-card-box {transition:none}
+  .tkr-face {grid-area:1/1;align-self:start}
+  .tkr-face-title {margin:0;color:var(--color-ink);font-size:13px;font-weight:500;line-height:1.4}
+  .tkr-face-text {display:-webkit-box;margin:2px 0 0;overflow:hidden;color:var(--color-ink-muted);font-size:12px;line-height:1.5;text-wrap:pretty;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3}
+  .tkr-face-text:empty {display:none}
+  .tkr-face [lang="my"] {line-height:1.7}
+  @media (prefers-reduced-motion:reduce) {
+    .tkr-line, .tkr-card {transition:none}
+    .tkr-card-box, .tkr-card[data-showing] .tkr-card-box {transform:none;transition:none}
+  }
+</style>

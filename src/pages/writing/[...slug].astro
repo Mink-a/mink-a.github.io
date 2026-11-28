@@ -8,6 +8,8 @@ import { getCollection, render } from "astro:content";
 import { getEnglishDoc } from "../../lib/buildTranslate";
 import { burmeseLang } from "../../lib/script";
 import { Icon } from "astro-icon/components";
+import TickRail from "../../components/TickRail.astro";
+import { sectionsFor } from "../../lib/sections";
 
 export async function getStaticPaths() {
   const posts = await getCollection("writing", (p) => !p.data.draft);
@@ -18,7 +20,8 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
+const sections = sectionsFor(post.body, headings);
 
 // Build-time English version (non-English posts only); drives the toolbar link.
 const enMdUrl = (await getEnglishDoc(post)) ? postEnglishMarkdownUrl(post) : undefined;
@@ -87,6 +90,7 @@ const schema = {
       </div>
     </Article>
   </article>
+  <TickRail sections={sections} />
 
   <p class="post-more page-col">
     <a href="/writing">More writing <Icon name="isx/arrow-right" width="13" height="13" aria-hidden="true" /></a>
