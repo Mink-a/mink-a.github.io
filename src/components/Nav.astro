@@ -8,9 +8,11 @@ const items = [
   { label: "Writing", href: "/writing", active: p.startsWith("/writing") },
 ];
 ---
-<header class="site-header" transition:name="site-nav" transition:animate="none">
+<!-- Persisted across ClientRouter navigations so the active pill can slide from page to page (scripts/nav-pill.ts). -->
+<header class="site-header" transition:persist="site-nav" transition:animate="none">
   <nav class="nav" aria-label="Primary">
-    <div class="nav__items">
+    <div class="nav__items" data-nav-items>
+      <span class="nav__pill" aria-hidden="true"></span>
       {items.map((item) => (
         <a class="navi" href={item.href} data-active={String(item.active)} aria-current={item.active ? "page" : undefined}><span>{item.label}</span></a>
       ))}
@@ -25,6 +27,7 @@ const items = [
 </header>
 
 <script>
+  import "../scripts/nav-pill";
   // The shortcut is Ctrl+K off Apple platforms; relabel the hint to match.
   document.addEventListener("astro:page-load", () => {
     if (/Mac|iPhone|iPad|iPod/.test(navigator.platform)) return;
@@ -40,7 +43,10 @@ const items = [
   }
 
   .nav {display:inline-flex;align-items:center;gap:2px;padding:4px;border-radius:var(--radius-pill);background:color-mix(in srgb,var(--color-surface) 82%,transparent);backdrop-filter:blur(12px);box-shadow:0 0 0 1px var(--color-line),0 8px 24px -12px rgba(0,0,0,.18);font-family:var(--font-sans)}
-  .nav__items {display:inline-flex;gap:2px}
+  .nav__items {position:relative;display:inline-flex;gap:2px}
+  /* The one active pill; scripts/nav-pill.ts moves it. Without JS each active tab draws its own. */
+  .nav__pill {position:absolute;top:0;left:0;height:32px;width:0;border-radius:var(--radius-pill);background:var(--color-raised);box-shadow:0 1px 2px rgba(0,0,0,.06),0 0 0 1px var(--color-line);opacity:0;pointer-events:none;transition:opacity .15s var(--ease-out)}
+  .nav__pill[data-shown] {opacity:1}
   .nav__sep {width:1px;height:18px;background:var(--color-line);margin:0 6px}
   .nav__ask {white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 6px 0 12px;border:0;border-radius:var(--radius-pill);background:transparent;color:var(--color-ink);font:500 var(--text-sm)/1 var(--font-sans);cursor:pointer}
   .nav__ask:hover {background:var(--color-surface-2)}
@@ -59,11 +65,12 @@ const items = [
     .nav__ask {padding:0 12px}
   }
 
-  .navi {position:relative;display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:var(--radius-pill);font:500 var(--text-sm)/1 var(--font-sans);color:var(--color-ink-muted);text-decoration:none;transition:color .15s ease,background-color .2s ease}
+  .navi {position:relative;z-index:1;display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:var(--radius-pill);font:500 var(--text-sm)/1 var(--font-sans);color:var(--color-ink-muted);text-decoration:none;transition:color .15s ease}
   @media (hover:hover) and (pointer:fine) {
     .navi:hover {color:var(--color-ink)}
   }
-  .navi[data-active="true"] {background:var(--color-raised);color:var(--color-ink);box-shadow:0 1px 2px rgba(0,0,0,.06),0 0 0 1px var(--color-line)}
+  .navi[data-active="true"] {color:var(--color-ink)}
+  html:not(.js) .navi[data-active="true"] {background:var(--color-raised);box-shadow:0 1px 2px rgba(0,0,0,.06),0 0 0 1px var(--color-line)}
   /* Home · Projects · Writing · Ask Min fits a 320px phone only with tighter pills. */
   @media (max-width:379.98px) {
     .nav {gap:0}
