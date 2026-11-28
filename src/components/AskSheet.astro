@@ -40,8 +40,8 @@ for (const w of await getCollection("writing", (e) => !e.data.draft)) routes[`/w
       <!-- Hold to confirm: https://microinteractions.dev/hold-confirm/ (behaviour in scripts/hold-confirm.ts) -->
       <hold-to-confirm class="ask__hold">
         <button class="hold-button" type="button" aria-label="Hold to clear conversation" data-state="idle" data-ask-clear>
-          <span class="hold-labels" aria-hidden="true"><span class="hold-idle">Hold to clear</span><span class="hold-waiting">Keep holding…</span><span class="hold-sizer">Cleared</span></span>
-          <span class="hold-layer hold-layer-progress" data-hold-progress aria-hidden="true"><span class="hold-labels"><span class="hold-idle">Hold to clear</span><span class="hold-waiting">Keep holding…</span><span class="hold-sizer">Cleared</span></span></span>
+          <span class="hold-labels" aria-hidden="true"><span class="hold-idle"><Icon name="isx/trash" width="14" height="14" />Hold to clear</span><span class="hold-waiting"><Icon name="isx/trash" width="14" height="14" />Keep holding…</span><span class="hold-sizer">Cleared</span></span>
+          <span class="hold-layer hold-layer-progress" data-hold-progress aria-hidden="true"><span class="hold-labels"><span class="hold-idle"><Icon name="isx/trash" width="14" height="14" />Hold to clear</span><span class="hold-waiting"><Icon name="isx/trash" width="14" height="14" />Keep holding…</span><span class="hold-sizer">Cleared</span></span></span>
           <span class="hold-layer hold-layer-done" aria-hidden="true"><Icon name="isx/tick" width="14" height="14" />Cleared</span>
         </button>
         <span class="sr-only" data-hold-instructions></span>
@@ -166,6 +166,9 @@ for (const w of await getCollection("writing", (e) => !e.data.draft)) routes[`/w
   .hold-button[data-state="confirmed"] {--hold-confirmed:1}
   .hold-labels {display:inline-grid;justify-items:center;opacity:calc(1 - var(--hold-confirmed));transition:opacity var(--hold-state-duration) var(--hold-ease)}
   .hold-idle, .hold-waiting, .hold-sizer {grid-area:1/1}
+  /* The trash says what the hold does; it stays through the wait, so the label keeps its width. */
+  .hold-idle, .hold-waiting {display:inline-flex;align-items:center;gap:6px}
+  .hold-idle svg, .hold-waiting svg {flex:none}
   /* Sizes the button for the confirmed label and its check (14px + 6px gap), which sit in an absolute layer. */
   .hold-sizer {visibility:hidden;padding-inline-start:20px}
   .hold-waiting {visibility:hidden}
