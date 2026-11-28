@@ -47,9 +47,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
   /* Demos scale up to fill the stage. */
   .car .work__stage {height:470px}
   @media (min-width:640px) {
-    .car .arch {zoom:1.24}
-    .car .flip__view--ui {zoom:1.15}
-    .car .work__stage > :not(.corner):not(.flip) {zoom:1.15}
+    .car .work__stage > :not(.corner) {zoom:1.15}
   }
 
   /* Decorative loops (CSS keyframes, SVG pulses) only run while their stage is on screen (src/scripts/inview.ts). */
@@ -61,7 +59,6 @@ const pad = (n: number) => String(n).padStart(2, "0");
     .car__track {gap:12px}
     .car__track > * {flex-basis:342px}
     .car .work__stage {height:340px}
-    .car .arch {zoom:.82;padding-top:8px}
-    .car .flip__view--ui > :not(.corner) {zoom:.9}
+    .car .work__stage > :not(.corner) {zoom:.9}
   }
 </style>

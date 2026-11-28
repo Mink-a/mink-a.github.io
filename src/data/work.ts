@@ -1,9 +1,8 @@
 /**
  * The Home "Selected work" slider, in order. Each id is a projects-collection
  * entry (title and link come from there) with a bespoke demo in
- * components/demos and a diagram in data/architecture.ts. The card copy lives
- * here rather than in frontmatter so `/projects` and llms.txt keep the
- * collection's own descriptions.
+ * components/demos. The card copy lives here rather than in frontmatter so
+ * `/projects` and llms.txt keep the collection's own descriptions.
  */
 export type WorkItem = {
   id: string;

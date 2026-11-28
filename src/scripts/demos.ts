@@ -1,6 +1,6 @@
 /**
- * Behaviour for the Home "Selected work" cards: Product / How it's built flip,
- * architecture captions, and the Meeeetup, Coworking and CoBudget demos.
+ * Behaviour for the Home "Selected work" demos: Meeeetup check-in, Coworking
+ * slots and the CoBudget split.
  */
 
 const cleanups: Array<() => void> = [];
@@ -11,57 +11,6 @@ function bindAll(selector: string, bind: (el: HTMLElement) => void) {
     el.dataset.bound = "1";
     bind(el);
   }
-}
-
-/** Flip a card between its demo and its diagram, keeping the segment and the ⓘ button in step. */
-function setView(flip: HTMLElement, view: "ui" | "arch") {
-  flip.dataset.view = view;
-  for (const b of flip.querySelectorAll<HTMLElement>(".flip__seg button")) b.setAttribute("aria-pressed", String(b.dataset.v === view));
-  const info = flip.closest(".work")?.querySelector<HTMLElement>("[data-info]");
-  if (!info) return;
-  info.setAttribute("aria-pressed", String(view === "arch"));
-  info.setAttribute("aria-label", view === "arch" ? "Show the product" : "How it's built");
-}
-
-function bindFlip(flip: HTMLElement) {
-  for (const b of flip.querySelectorAll<HTMLElement>(".flip__seg button")) {
-    b.addEventListener("click", () => setView(flip, b.dataset.v === "arch" ? "arch" : "ui"));
-  }
-}
-
-function bindInfo(btn: HTMLElement) {
-  btn.addEventListener("click", () => {
-    const flip = btn.closest(".work")?.querySelector<HTMLElement>("[data-flip]");
-    if (flip) setView(flip, flip.dataset.view === "arch" ? "ui" : "arch");
-  });
-}
-
-/** Hover, focus or tap a node: light its edges and show its caption. */
-function bindArch(arch: HTMLElement) {
-  const cap = arch.querySelector<HTMLElement>(".arch__cap");
-  if (!cap) return;
-  const idle = cap.textContent ?? "";
-  const on = (node: HTMLElement | null) => {
-    for (const el of arch.querySelectorAll(".is-on")) el.classList.remove("is-on");
-    if (!node) {
-      cap.textContent = idle;
-      return;
-    }
-    node.classList.add("is-on");
-    for (const edge of (node.dataset.edges ?? "").split(" ")) if (edge) arch.querySelector(`.${edge}`)?.classList.add("is-on");
-    cap.textContent = node.dataset.cap ?? idle;
-  };
-  for (const node of arch.querySelectorAll<HTMLElement>(".an")) {
-    node.addEventListener("pointerenter", () => on(node));
-    node.addEventListener("focus", () => on(node));
-    node.addEventListener("click", () => on(node));
-    node.addEventListener("blur", () => on(null));
-    // A finger lifting fires pointerleave right away; the tap keeps its caption.
-    node.addEventListener("pointerleave", (e) => e.pointerType === "mouse" && on(null));
-  }
-  arch.addEventListener("pointerdown", (e) => {
-    if (!(e.target as Element).closest(".an")) on(null);
-  });
 }
 
 const GUESTS: [name: string, face: boolean][] = [
@@ -194,9 +143,6 @@ function bindSplit(card: HTMLElement) {
 }
 
 function init() {
-  bindAll("[data-flip]", bindFlip);
-  bindAll("[data-info]", bindInfo);
-  bindAll("[data-arch]", bindArch);
   bindAll("[data-mu]", bindCheckin);
   bindAll("[data-slots]", bindSlots);
   bindAll("[data-split]", bindSplit);

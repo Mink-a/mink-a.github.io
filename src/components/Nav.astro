@@ -1,20 +1,18 @@
 ---
 import { Icon } from "astro-icon/components";
-import OwlMark from "./OwlMark.astro";
 
 const p = Astro.url.pathname.replace(/\/$/, "") || "/";
 const items = [
-  { label: "Home", href: "/", active: p === "/", home: true },
-  { label: "Projects", href: "/projects", active: p.startsWith("/projects"), home: false },
-  { label: "Writing", href: "/writing", active: p.startsWith("/writing"), home: false },
+  { label: "Home", href: "/", active: p === "/" },
+  { label: "Projects", href: "/projects", active: p.startsWith("/projects") },
+  { label: "Writing", href: "/writing", active: p.startsWith("/writing") },
 ];
 ---
 <header class="site-header" transition:name="site-nav" transition:animate="none">
   <nav class="nav" aria-label="Primary">
-    <a class="nav__home" href="/" aria-label="Min Khant Kyaw, home"><OwlMark size="sm" decorative /></a>
     <div class="nav__items">
       {items.map((item) => (
-        <a class:list={["navi", item.home && "navi--home"]} href={item.href} data-active={String(item.active)} aria-current={item.active ? "page" : undefined}><span>{item.label}</span></a>
+        <a class="navi" href={item.href} data-active={String(item.active)} aria-current={item.active ? "page" : undefined}><span>{item.label}</span></a>
       ))}
     </div>
     <span class="nav__sep"></span>
@@ -43,7 +41,6 @@ const items = [
 
   .nav {display:inline-flex;align-items:center;gap:2px;padding:4px;border-radius:var(--radius-pill);background:color-mix(in srgb,var(--color-surface) 82%,transparent);backdrop-filter:blur(12px);box-shadow:0 0 0 1px var(--color-line),0 8px 24px -12px rgba(0,0,0,.18);font-family:var(--font-sans)}
   .nav__items {display:inline-flex;gap:2px}
-  .nav__home {display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--color-raised);box-shadow:0 0 0 1px var(--color-line);text-decoration:none;margin-right:4px;transition:transform .2s var(--ease-out)}
   .nav__sep {width:1px;height:18px;background:var(--color-line);margin:0 6px}
   .nav__ask {white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 6px 0 12px;border:0;border-radius:var(--radius-pill);background:transparent;color:var(--color-ink);font:500 var(--text-sm)/1 var(--font-sans);cursor:pointer}
   .nav__ask:hover {background:var(--color-surface-2)}
@@ -52,7 +49,6 @@ const items = [
   .nav__theme {display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:var(--color-ink-muted);cursor:pointer;transition:transform .3s var(--ease-out),color .15s}
   .nav__theme:hover {color:var(--color-ink)}
   @media (hover:hover) and (pointer:fine) {
-    .nav__home:hover {transform:rotate(-8deg)}
     .nav__theme:hover {transform:rotate(-20deg)}
   }
   .nav__theme .i-sun {display:none}
@@ -61,8 +57,6 @@ const items = [
   @media (max-width:480px) {
     .nav__ask kbd {display:none}
     .nav__ask {padding:0 12px}
-    /* Phones: the owl is the Home link, so the Home pill drops to keep the nav on one line. */
-    .nav .navi--home {display:none}
   }
 
   .navi {position:relative;display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:var(--radius-pill);font:500 var(--text-sm)/1 var(--font-sans);color:var(--color-ink-muted);text-decoration:none;transition:color .15s ease,background-color .2s ease}
@@ -70,10 +64,9 @@ const items = [
     .navi:hover {color:var(--color-ink)}
   }
   .navi[data-active="true"] {background:var(--color-raised);color:var(--color-ink);box-shadow:0 1px 2px rgba(0,0,0,.06),0 0 0 1px var(--color-line)}
-  /* Projects · Writing · Ask Min fits a 320px phone only with tighter pills. */
+  /* Home · Projects · Writing · Ask Min fits a 320px phone only with tighter pills. */
   @media (max-width:379.98px) {
     .nav {gap:0}
-    .nav__home {margin-right:0}
     .nav__sep {display:none}
     .navi {padding:0 9px}
     .nav__ask {padding:0 8px}

@@ -5,10 +5,7 @@ import PageHeader from "../../components/PageHeader.astro";
 import Article from "../../components/Article.astro";
 import Button from "../../components/Button.astro";
 import { Icon } from "astro-icon/components";
-import SectionHead from "../../components/SectionHead.astro";
-import ArchDiagram from "../../components/ArchDiagram.astro";
 import BlurImage from "../../components/BlurImage.astro";
-import { architecture } from "../../data/architecture";
 import { getCollection, render } from "astro:content";
 
 export async function getStaticPaths() {
@@ -22,7 +19,6 @@ export async function getStaticPaths() {
 const { project } = Astro.props;
 const { Content, headings } = await render(project);
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
-const hasArch = Boolean(architecture[project.id]);
 ---
 <Base
   title={`${project.data.title} — Min Khant Kyaw`}
@@ -66,17 +62,6 @@ const hasArch = Boolean(architecture[project.id]);
       </figure>
     )}
 
-    {hasArch && (
-      <section class="pd-arch">
-        <div class="page-col">
-          <SectionHead title="How it's built" />
-        </div>
-        <div class="pd-arch__stage">
-          <ArchDiagram id={project.id} />
-        </div>
-      </section>
-    )}
-
     <Article toc={toc}>
       <div class="prose">
         <Content />
@@ -85,22 +70,9 @@ const hasArch = Boolean(architecture[project.id]);
   </article>
 </Base>
 
-<script>
-  import "../../scripts/demos";
-</script>
-
 <style is:global>
   .ph:has(.pd-links, .pd-tech) {padding-bottom:var(--spacing-8)}
   .pd-tech {margin:var(--spacing-4) 0 0;font:400 var(--text-xs)/1.5 var(--font-mono);color:var(--color-ink-faint)}
   .pd-links {display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--spacing-6)}
   .pd-cover {margin:0 0 var(--spacing-16)}
-  .pd-arch {margin-bottom:var(--spacing-16)}
-  .pd-arch__stage {display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:var(--spacing-8) 16px;border-radius:var(--radius-lg);background:var(--color-surface);overflow:hidden}
-  .pd-arch__stage .arch {zoom:.82}
-  @media (min-width:640px) {
-    .pd-arch__stage .arch {zoom:1.24}
-  }
-  @media (max-width:379.98px) {
-    .pd-arch__stage .arch {zoom:.68}
-  }
 </style>
