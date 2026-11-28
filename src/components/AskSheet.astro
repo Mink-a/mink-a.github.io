@@ -10,6 +10,7 @@
  * composer keeps id="chat-input" (global.css pins it to 16px on iOS).
  */
 import { getCollection } from "astro:content";
+import { Icon } from "astro-icon/components";
 import OwlMark from "./OwlMark.astro";
 import PromptChip from "./PromptChip.astro";
 
@@ -36,8 +37,8 @@ for (const w of await getCollection("writing", (e) => !e.data.draft)) routes[`/w
         <b id="ask-title">Ask Min <span lang="my">မေးကြည့်ပါ</span></b>
         <span class="ask__sub" data-ask-status>Answers come from this site</span>
       </div>
-      <button type="button" class="ask__ic" aria-label="Clear conversation" data-ask-clear><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
-      <button type="button" class="ask__ic" aria-label="Close" data-ask-close><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg></button>
+      <button type="button" class="ask__ic" aria-label="Clear conversation" data-ask-clear><Icon name="isx/trash" width="16" height="16" aria-hidden="true" /></button>
+      <button type="button" class="ask__ic" aria-label="Close" data-ask-close><Icon name="isx/close" width="16" height="16" aria-hidden="true" /></button>
     </header>
     <div class="ask__thread" data-ask-thread role="log" aria-live="polite">
       <p class="ask__day">Today · <a href="/privacy#ai-chat" data-ask-source>How this works</a></p>
@@ -51,7 +52,7 @@ for (const w of await getCollection("writing", (e) => !e.data.draft)) routes[`/w
       <div class="cmp ask__cmp">
         <textarea id="chat-input" rows="1" maxlength="8000" placeholder="Ask anything about Min…" enterkeyhint="send" autocomplete="off" aria-label="Ask a question"></textarea>
         <span class="cmp__note" aria-hidden="true">Esc to close</span>
-        <button class="cmp__send" id="chat-send" type="button" aria-label="Send"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 11.5v-9M3 6.5l4-4 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+        <button class="cmp__send" id="chat-send" type="button" aria-label="Send"><Icon name="isx/arrow-up" width="16" height="16" aria-hidden="true" /></button>
       </div>
     </footer>
   </aside>

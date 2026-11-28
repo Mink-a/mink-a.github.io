@@ -3,8 +3,7 @@ import Badge from "../Badge.astro";
 import ExperienceRow from "../ExperienceRow.astro";
 import OwlMark from "../OwlMark.astro";
 import SectionHead from "../SectionHead.astro";
-import bankIcon from "../../assets/icons/bank.svg?raw";
-import codeIcon from "../../assets/icons/code-brackets.svg?raw";
+import { Icon } from "astro-icon/components";
 
 type Row = { id: string; company: string; role: string; years: string; current: boolean; logo?: string };
 type Props = { rows: Row[]; span: number };
@@ -23,7 +22,7 @@ const badge = span >= 1 ? (span === 1 ? "1+ year" : `${span}+ years`) : null;
           <OwlMark slot="logo" size="md" decorative />
         ) : (
           <Fragment slot="logo">
-            <Fragment set:html={r.id === "03-kbz-bank" ? bankIcon : codeIcon} />
+            <Icon name={r.id === "03-kbz-bank" ? "isx/bank" : "isx/code"} width="22" height="22" aria-hidden="true" />
             {/* A logo path that 404s (a CMS typo) drops back to the icon underneath. */}
             {r.logo && <img src={r.logo} alt="" width="44" height="44" onerror="this.remove()" />}
           </Fragment>
@@ -31,7 +30,7 @@ const badge = span >= 1 ? (span === 1 ? "1+ year" : `${span}+ years`) : null;
       </ExperienceRow>
     ))}
   </ul>
-  <a class="xp-more" href="/resume">Full résumé <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6h7M6.5 3l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+  <a class="xp-more" href="/resume">Full résumé <Icon name="isx/arrow-right" width="12" height="12" aria-hidden="true" /></a>
 </section>
 
 <style is:global>

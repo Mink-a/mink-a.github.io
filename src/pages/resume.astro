@@ -26,13 +26,13 @@ const pdf = "/Min-Khant-Kyaw-Resume.pdf";
     >
       <div slot="aside" class="resume-acts">
         <Button tone="accent" href={pdf} download="">
-          <Icon name="lucide:download" width="15" height="15" aria-hidden="true" />Download PDF
+          <Icon name="isx/document-download" width="15" height="15" aria-hidden="true" />Download PDF
         </Button>
         <Button tone="ghost" href="/llms.txt">
-          <Icon name="lucide:file-text" width="15" height="15" aria-hidden="true" />Plain text
+          <Icon name="isx/document-text" width="15" height="15" aria-hidden="true" />Plain text
         </Button>
         <Button tone="ghost" data-ask="">
-          <Icon name="lucide:message-circle" width="15" height="15" aria-hidden="true" />Ask Min
+          <Icon name="isx/message" width="15" height="15" aria-hidden="true" />Ask Min
         </Button>
       </div>
     </PageHeader>
@@ -42,7 +42,7 @@ const pdf = "/Min-Khant-Kyaw-Resume.pdf";
         <style is:inline id="resume-css" set:html={resumeCSS}></style>
         <div class="resume-doc" data-resume-doc set:html={renderResumeBody()}></div>
         <!-- Shown only while the page is scaled down to fit a phone: the PDF is the readable copy. -->
-        <a class="resume-open" href={pdf} aria-label="Open the résumé PDF at full size"><span><Icon name="lucide:maximize-2" width="13" height="13" aria-hidden="true" />Tap to open the PDF</span></a>
+        <a class="resume-open" href={pdf} aria-label="Open the résumé PDF at full size"><span><Icon name="isx/maximize" width="13" height="13" aria-hidden="true" />Tap to open the PDF</span></a>
       </div>
     </div>
   </div>

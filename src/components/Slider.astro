@@ -4,6 +4,8 @@
  * children passed in the default slot; src/scripts/slider.ts adds the carousel
  * ARIA and all behaviour.
  */
+import { Icon } from "astro-icon/components";
+
 type Props = {
   label: string;
   itemLabel: string;
@@ -16,8 +18,8 @@ const pad = (n: number) => String(n).padStart(2, "0");
 <div class="car" data-car data-label={label}>
   <div class="car__view"><div class="car__track"><slot /></div></div>
   <div class="car__ctl" hidden={count <= 1}>
-    <button type="button" class="car__btn" data-prev aria-label={`Previous ${itemLabel}`} disabled><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
-    <button type="button" class="car__btn" data-next aria-label={`Next ${itemLabel}`}><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+    <button type="button" class="car__btn" data-prev aria-label={`Previous ${itemLabel}`} disabled><Icon name="isx/chevron-left" width="16" height="16" aria-hidden="true" /></button>
+    <button type="button" class="car__btn" data-next aria-label={`Next ${itemLabel}`}><Icon name="isx/chevron-right" width="16" height="16" aria-hidden="true" /></button>
     <span class="car__count" data-car-count aria-hidden="true">{pad(1)} / {pad(count)}</span>
     <span class="car__hint">drag or use the arrows</span>
   </div>

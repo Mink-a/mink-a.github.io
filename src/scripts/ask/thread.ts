@@ -8,6 +8,7 @@
  */
 import { renderRich } from "./rich";
 import type { Source } from "./sources";
+import { isxSvg } from "../../lib/icons";
 
 export type From = "assistant" | "visitor";
 
@@ -58,8 +59,7 @@ export function renderTyping(): HTMLElement {
   return typing;
 }
 
-const ARROW =
-  '<svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
+const ARROW = isxSvg("arrow-up-right", 11);
 
 export function renderSources(sources: Source[]): HTMLElement[] {
   return sources.map((s) => {

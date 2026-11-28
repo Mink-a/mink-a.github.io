@@ -570,11 +570,10 @@ html.js img.blur-up[data-loaded="true"] {
 }
 
 /*
- * Lucide icons draw at stroke 2 on a 24 grid, so their weight shrinks with
- * size (≈1.1px at 13px). Pin them to the 1.4px the site's hand-drawn icons
- * use, whatever their size.
+ * UI icons are Iconsax Linear (src/icons/isx, src/lib/icons.ts): a 24 grid
+ * whose stroke would shrink with size. Pin them to 1.4px, whatever their size.
  */
-svg[data-icon^="lucide:"] :is(path, circle, rect, line, polyline, polygon, ellipse) {
+:is(svg[data-icon^="isx/"], svg[data-isx]) :is(path, circle, rect, line, polyline, polygon, ellipse) {
   stroke-width: 1.4px;
   vector-effect: non-scaling-stroke;
 }

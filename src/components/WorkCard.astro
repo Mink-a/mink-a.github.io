@@ -8,6 +8,8 @@
  * `tag="div"` when a parent gives the card its own role (the Home slider's
  * slides).
  */
+import { Icon } from "astro-icon/components";
+
 type Props = {
   title: string;
   href: string;
@@ -29,7 +31,7 @@ const H = `h${level}` as "h2" | "h3";
   <div class:list={["work__stage", stage === "media" && "work__stage--media"]}><slot name="demo" /></div>
   <div class="work__meta">
     <div class="work__row">
-      <H class="work__title"><a href={href}><span lang={titleLang}>{title}</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></H>
+      <H class="work__title"><a href={href}><span lang={titleLang}>{title}</span><Icon name="isx/arrow-up-right" width="12" height="12" aria-hidden="true" /></a></H>
       {year && <span class="work__year">{year}</span>}
     </div>
     <p class:list={["work__blurb", clamp && "work__blurb--clamp"]} lang={blurbLang}>{blurb}</p>

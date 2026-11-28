@@ -1,5 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import { Icon } from "astro-icon/components";
 
 /**
  * Section title (upright Geist) with an optional Burmese echo in Myittar, an
@@ -20,7 +21,7 @@ const { title, my, meta, metaShort, href, as: Heading = "h2", class: className, 
 <div class:list={["sh", className]} {...rest}>
   <Heading class="sh__t"><span>{title}</span>{my && <span class="sh__my" lang="my">{my}</span>}</Heading>
   {meta && href && (
-    <a class="sh__m" href={href} aria-label={metaShort ? meta : undefined}>{metaShort ? <><span class="sh__m-long">{meta}</span><span class="sh__m-short" aria-hidden="true">{metaShort}</span></> : <span>{meta}</span>}<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6h7M6.5 3l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+    <a class="sh__m" href={href} aria-label={metaShort ? meta : undefined}>{metaShort ? <><span class="sh__m-long">{meta}</span><span class="sh__m-short" aria-hidden="true">{metaShort}</span></> : <span>{meta}</span>}<Icon name="isx/arrow-right" width="12" height="12" aria-hidden="true" /></a>
   )}
   {Astro.slots.has("aside") && <div class="sh__aside"><slot name="aside" /></div>}
 </div>

@@ -3,6 +3,8 @@
  * Meeeetup door check-in: face first, QR fallback. Next guest (and a 5.2s
  * auto-advance while in view, src/scripts/demos.ts) runs scan → welcome.
  */
+import { Icon } from "astro-icon/components";
+
 const confetti = [
   ["0deg", "accent", "0s"],
   ["45deg", "enamel", "0.04s"],
@@ -37,7 +39,7 @@ const meshDots: [number, number][] = [[40, 18], [22, 28], [58, 28], [40, 42], [2
         {qrRects.map(([x, y, w, h]) => <rect x={x} y={y} width={w} height={h}></rect>)}
       </svg>
       <i class="mu2__line" aria-hidden="true"></i>
-      <span class="mu2__ok" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 14 14" fill="none"><path d="M3 7.5l2.5 2.5L11 4.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+      <span class="mu2__ok" aria-hidden="true"><Icon name="isx/tick" width="22" height="22" /></span>
     </div>
     {confetti.map(([a, c, d]) => <span class="mu2__c" style={`--a:${a};background:var(--color-${c});animation-delay:${d}`}></span>)}
   </div>
@@ -70,7 +72,7 @@ const meshDots: [number, number][] = [[40, 18], [22, 28], [58, 28], [40, 42], [2
   .mu2[data-state="scan"] .mu2__line {opacity:1;animation:mu2-scan .7s ease-in-out infinite alternate}
   @keyframes mu2-scan {to {top:96px}}
   /* The tick grows from .5 (never from nothing) while it fades in. */
-  .mu2__ok {position:absolute;width:46px;height:46px;border-radius:50%;background:var(--color-thermos);display:grid;place-items:center;transform:scale(.5);opacity:0;transition:transform .35s var(--ease-pop),opacity .2s}
+  .mu2__ok {position:absolute;width:46px;height:46px;border-radius:50%;background:var(--color-thermos);color:#fff;display:grid;place-items:center;transform:scale(.5);opacity:0;transition:transform .35s var(--ease-pop),opacity .2s}
   .mu2[data-state="done"] .mu2__ok {transform:scale(1);opacity:1}
   .mu2__c {position:absolute;left:50%;top:50%;width:6px;height:11px;margin:-5px -3px;border-radius:2px;opacity:0}
   .mu2[data-state="done"] .mu2__c {animation:mu2-burst .9s var(--ease-out) forwards}

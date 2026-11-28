@@ -1,6 +1,6 @@
 export interface StackItem {
   name: string;
-  /** astro-icon name, e.g. "simple-icons:typescript" or "lucide:server" */
+  /** astro-icon name, e.g. "simple-icons:typescript" or "isx/code" */
   icon: string;
   /**
    * Brand colour (simple-icons hex) the icon takes on hover. Omitted for
