@@ -1,0 +1,7 @@
+Icons in this folder are Iconsax (https://iconsax.io), Linear style, used under
+the Iconsax Free License for developers: integrated in this site's source code,
+not for redistribution as loose icons. Copyright and authorship remain Iconsax's.
+License: https://docs.iconsax.io/license-and-terms/license
+
+Derived here: arrow-up-right (arrow-right turned 45°), close (add turned 45°),
+tick (the check from tick-circle, scaled).
