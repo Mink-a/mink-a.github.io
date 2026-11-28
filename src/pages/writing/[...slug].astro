@@ -18,8 +18,7 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { Content, headings } = await render(post);
-const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const { Content } = await render(post);
 
 // Build-time English version (non-English posts only); drives the toolbar link.
 const enMdUrl = (await getEnglishDoc(post)) ? postEnglishMarkdownUrl(post) : undefined;
@@ -82,7 +81,7 @@ const schema = {
       />
     </header>
 
-    <Article toc={toc}>
+    <Article>
       <div class="prose" lang={post.data.lang}>
         <Content />
       </div>

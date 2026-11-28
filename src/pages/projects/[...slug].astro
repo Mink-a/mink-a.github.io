@@ -17,8 +17,7 @@ export async function getStaticPaths() {
 }
 
 const { project } = Astro.props;
-const { Content, headings } = await render(project);
-const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const { Content } = await render(project);
 ---
 <Base
   title={`${project.data.title} — Min Khant Kyaw`}
@@ -62,7 +61,7 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
       </figure>
     )}
 
-    <Article toc={toc}>
+    <Article>
       <div class="prose">
         <Content />
       </div>
