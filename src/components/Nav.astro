@@ -38,11 +38,16 @@ const items = [
 <style is:global>
   .site-header {position:sticky;top:0;z-index:30;display:flex;justify-content:center;padding-top:24px;pointer-events:none}
   .site-header .nav {pointer-events:auto}
+  /* An element with a view-transition-name is a backdrop root, so the nav's
+     blur saw nothing behind it. Astro marks <html> with data-astro-transition
+     only while a page transition runs; outside it the header drops its name
+     and the frosted glass works. */
+  html:not([data-astro-transition]) .site-header {view-transition-name:none}
   @media (max-width:639.98px) {
     .site-header {padding-top:16px}
   }
 
-  .nav {display:inline-flex;align-items:center;gap:2px;padding:4px;border-radius:var(--radius-pill);background:color-mix(in srgb,var(--color-surface) 82%,transparent);backdrop-filter:blur(12px);box-shadow:0 0 0 1px var(--color-line),0 8px 24px -12px rgba(0,0,0,.18);font-family:var(--font-sans)}
+  .nav {display:inline-flex;align-items:center;gap:2px;padding:4px;border-radius:var(--radius-pill);background:color-mix(in srgb,var(--color-surface) 82%,transparent);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);box-shadow:0 0 0 1px var(--color-line),0 8px 24px -12px rgba(0,0,0,.18);font-family:var(--font-sans)}
   .nav__items {position:relative;display:inline-flex;gap:2px}
   /* The one active pill; scripts/nav-pill.ts moves it. Without JS each active tab draws its own. */
   .nav__pill {position:absolute;top:0;left:0;height:32px;width:0;border-radius:var(--radius-pill);background:var(--color-raised);box-shadow:0 1px 2px rgba(0,0,0,.06),0 0 0 1px var(--color-line);opacity:0;pointer-events:none;transition:opacity .15s var(--ease-out)}
