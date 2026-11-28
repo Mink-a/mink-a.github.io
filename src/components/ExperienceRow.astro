@@ -20,7 +20,8 @@ const { company, role, years, current = false } = Astro.props;
   .xp {display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:16px;padding:10px 0;list-style:none;font-family:var(--font-sans)}
   .xp__logo {width:44px;height:44px;border-radius:12px;overflow:hidden;display:grid;place-items:center;background:var(--color-raised);box-shadow:0 0 0 1px var(--color-line);color:var(--color-ink-muted);transition:transform .25s var(--ease-pop)}
   .xp__logo > * {grid-area:1/1}
-  .xp__logo img {width:100%;height:100%;object-fit:cover;display:block;background:var(--color-raised)}
+  /* Company favicons are drawn for a light page, so they keep a white tile in dark mode too, like an app icon. */
+  .xp__logo img {width:100%;height:100%;object-fit:cover;display:block;background:#fff}
   .xp__logo svg {width:22px;height:22px}
   .xp__main {display:flex;flex-direction:column;gap:2px;min-width:0}
   .xp__co {font-weight:500;font-size:var(--text-base);color:var(--color-ink);line-height:1.3}
