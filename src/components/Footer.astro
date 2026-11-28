@@ -10,9 +10,12 @@ const links = [
 ---
 <div class="ft-wrap">
   <div class="ft">
+    <!-- Plucked underline: https://microinteractions.dev/plucked-underline/ (behaviour in scripts/plucked-underline.ts) -->
     <nav class="ft__links" aria-label="Elsewhere">
       {links.map((l) => (
-        <a href={l.href} target={l.external ? "_blank" : undefined} rel={l.external ? "noopener noreferrer" : undefined}>{l.label}<Icon name="isx/arrow-up-right" width="12" height="12" aria-hidden="true" /></a>
+        <plucked-underline>
+          <a href={l.href} target={l.external ? "_blank" : undefined} rel={l.external ? "noopener noreferrer" : undefined} data-pluck><span class="ft__text">{l.label}<svg class="ft__string" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q50 16 100 6"></path></svg></span><Icon name="isx/arrow-up-right" width="12" height="12" aria-hidden="true" /></a>
+        </plucked-underline>
       ))}
     </nav>
     <div class="ft__base">
@@ -26,10 +29,25 @@ const links = [
 <style is:global>
   .ft-wrap {width:min(var(--container-page), 100% - 48px);margin-inline:auto;padding-block:48px}
   .ft {font-family:var(--font-sans)}
-  .ft__links {display:grid;grid-template-columns:1fr 1fr;gap:6px 32px;margin-bottom:var(--spacing-16)}
-  .ft__links a {display:inline-flex;align-items:center;gap:8px;font:500 var(--text-2xl)/1.25 var(--font-sans);letter-spacing:var(--tracking-tight);color:var(--color-ink);text-decoration:none;width:max-content}
-  .ft__links a svg {width:14px;height:14px;color:var(--color-ink-faint);transition:transform .2s var(--ease-out),color .15s}
-  .ft__links a:hover svg {color:var(--color-accent)}
+  .ft__links {display:grid;grid-template-columns:1fr 1fr;gap:0 32px;margin-bottom:var(--spacing-16)}
+  /* The element only wires up its link, so the link stays the grid item. */
+  .ft__links plucked-underline {display:contents}
+  .ft__links a {--pluck-x:50%;--pluck-duration:720ms;display:inline-flex;align-items:center;gap:8px;min-height:44px;font:500 var(--text-2xl)/1.25 var(--font-sans);letter-spacing:var(--tracking-tight);color:var(--color-ink);text-decoration:none;width:max-content;max-width:100%;-webkit-tap-highlight-color:transparent}
+  .ft__links a > svg {width:14px;height:14px;color:var(--color-ink-faint);transition:transform .2s var(--ease-out),color .15s}
+  .ft__links a:hover > svg {color:var(--color-accent)}
+  .ft__text {position:relative;white-space:nowrap}
+  /* --pluck-ease: a damped oscillation sampled into linear() stops, past flat, back, settled in ~2.5 cycles.
+     Closed, the string is clipped into the pluck point; the negative insets leave room for the swing. */
+  .ft__links {--pluck-open:140ms;--pluck-close:110ms;--pluck-ease-out:cubic-bezier(0.23, 1, 0.32, 1);--pluck-ease:linear(0, 0.157, 0.424, 0.741, 1.051, 1.304, 1.471, 1.536, 1.506, 1.401, 1.247, 1.078, 0.923, 0.804, 0.734, 0.718, 0.749, 0.815, 0.9, 0.989, 1.065, 1.119, 1.146, 1.146, 1.122, 1.083, 1.036, 0.991, 0.954, 0.931, 0.922, 0.926, 0.942, 0.965, 0.989, 1.012, 1)}
+  .ft__string {position:absolute;bottom:-6px;left:0;width:100%;height:12px;overflow:visible;pointer-events:none;color:var(--color-ink);clip-path:inset(-4px calc(100% - var(--pluck-x)) -4px var(--pluck-x));transition:clip-path var(--pluck-close) var(--pluck-ease-out)}
+  .ft__string path {fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;vector-effect:non-scaling-stroke;transform-box:view-box;transform-origin:50% 50%}
+  .ft__links a[data-plucked] .ft__string {clip-path:inset(-4px -1px);transition-duration:var(--pluck-open)}
+  .ft__links a[data-ringing] .ft__string path {transform:scaleY(.001);transition:transform var(--pluck-duration) var(--pluck-ease)}
+  .ft__links a:focus-visible .ft__string {clip-path:inset(-4px -1px);transition:none}
+  .ft__links a:focus-visible .ft__string path {transform:scaleY(.001);transition:none}
+  @media (prefers-reduced-motion:reduce) {
+    .ft__links a .ft__string, .ft__links a .ft__string path {transition:none}
+  }
   .ft__base {display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-top:var(--spacing-4);border-top:1px solid var(--color-line)}
   .ft__me {display:inline-flex;align-items:center;gap:1px;font:500 var(--text-sm)/1 var(--font-mono);color:var(--color-ink-muted);text-decoration:none;transition:color .15s}
   .ft__me:hover {color:var(--color-ink)}
@@ -60,7 +78,7 @@ const links = [
     .ft__pin > * {transition:none}
   }
   @media (hover:hover) and (pointer:fine) {
-    .ft__links a:hover svg {transform:translate(3px,-3px)}
+    .ft__links a:hover > svg {transform:translate(3px,-3px)}
     .ft__me:hover > span:last-child {transform:translateX(5px)}
     .ft__me:hover .ft__at-c {opacity:0;transform:scale(.4) rotate(90deg);filter:blur(2px)}
     .ft__me:hover .ft__at svg {opacity:1;transform:none;filter:none}

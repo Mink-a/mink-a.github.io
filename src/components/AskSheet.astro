@@ -37,7 +37,20 @@ for (const w of await getCollection("writing", (e) => !e.data.draft)) routes[`/w
         <b id="ask-title">Ask Min <span lang="my">မေးကြည့်ပါ</span></b>
         <span class="ask__sub" data-ask-status>Answers come from this site</span>
       </div>
-      <button type="button" class="ask__ic" aria-label="Clear conversation" data-ask-clear><Icon name="isx/trash" width="16" height="16" aria-hidden="true" /></button>
+      <!-- Hold to confirm: https://microinteractions.dev/hold-confirm/ (behaviour in scripts/hold-confirm.ts) -->
+      <hold-to-confirm class="ask__hold">
+        <button class="hold-button" type="button" aria-label="Hold to clear conversation" data-state="idle" data-ask-clear>
+          <span class="hold-labels" aria-hidden="true"><span class="hold-idle">Hold to clear</span><span class="hold-waiting">Keep holding…</span><span class="hold-sizer">Cleared</span></span>
+          <span class="hold-layer hold-layer-progress" data-hold-progress aria-hidden="true"><span class="hold-labels"><span class="hold-idle">Hold to clear</span><span class="hold-waiting">Keep holding…</span><span class="hold-sizer">Cleared</span></span></span>
+          <span class="hold-layer hold-layer-done" aria-hidden="true"><Icon name="isx/tick" width="14" height="14" />Cleared</span>
+        </button>
+        <span class="sr-only" data-hold-instructions></span>
+        <span class="sr-only" role="status"></span>
+        <dialog class="hold-dialog" aria-label="Clear conversation">
+          <p>Clear this conversation? This can’t be undone.</p>
+          <div class="hold-dialog-actions"><button type="button" value="cancel">Cancel</button><button type="button" value="confirm">Clear</button></div>
+        </dialog>
+      </hold-to-confirm>
       <button type="button" class="ask__ic" aria-label="Close" data-ask-close><Icon name="isx/close" width="16" height="16" aria-hidden="true" /></button>
     </header>
     <div class="ask__thread" data-ask-thread role="log" aria-live="polite">
@@ -60,6 +73,7 @@ for (const w of await getCollection("writing", (e) => !e.data.draft)) routes[`/w
 </div>
 
 <script>
+  import "../scripts/hold-confirm";
   import "../scripts/ask/index";
 </script>
 
@@ -136,6 +150,62 @@ for (const w of await getCollection("writing", (e) => !e.data.draft)) routes[`/w
   .ask__sub {font:500 11px/1 var(--font-mono);color:var(--color-ink-faint)}
   .ask__ic {display:grid;place-items:center;flex:none;width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:var(--color-ink-muted);cursor:pointer;transition:background-color .15s,color .15s,transform .12s var(--ease-out)}
   .ask__ic:active {transform:scale(.92)}
+
+  /* Hold to clear: the accent fill is elapsed time, so it runs linear; its own copy of the
+     label is revealed along the same edge. Timings come from the study (hold-confirm.ts). */
+  .ask__hold {position:relative;display:inline-flex;flex:none}
+  .hold-button {--hold-ease:cubic-bezier(0.23, 1, 0.32, 1);--hold-confirmed:0;--hold-state-duration:0ms;--hold-release-duration:0ms;position:relative;isolation:isolate;display:inline-grid;place-items:center;min-height:32px;padding:0 12px;border:0;border-radius:var(--radius-pill);background:none;color:var(--color-ink-muted);font:500 13px/1 var(--font-sans);white-space:nowrap;cursor:pointer;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:pan-y}
+  .hold-button::before, .hold-layer-progress::before {content:'';position:absolute;z-index:-1;inset:0;border-radius:inherit;pointer-events:none;transition:transform 140ms var(--hold-ease)}
+  .hold-button::before {background:transparent;box-shadow:inset 0 0 0 1px var(--color-line);transition:background-color 150ms ease,transform 140ms var(--hold-ease)}
+  .hold-layer-progress::before {background:var(--color-accent)}
+  .hold-button:disabled {opacity:.45;cursor:default}
+  .hold-button:focus-visible {outline:2px solid var(--color-accent);outline-offset:2px}
+  @media (forced-colors:none) {
+    .hold-button[data-pointer-focus] {outline:none}
+  }
+  .hold-button[data-state="confirmed"] {--hold-confirmed:1}
+  .hold-labels {display:inline-grid;justify-items:center;opacity:calc(1 - var(--hold-confirmed));transition:opacity var(--hold-state-duration) var(--hold-ease)}
+  .hold-idle, .hold-waiting, .hold-sizer {grid-area:1/1}
+  /* Sizes the button for the confirmed label and its check (14px + 6px gap), which sit in an absolute layer. */
+  .hold-sizer {visibility:hidden;padding-inline-start:20px}
+  .hold-waiting {visibility:hidden}
+  .hold-button:is([data-state="holding"], [data-state="confirmed"]) .hold-idle {visibility:hidden}
+  .hold-button:is([data-state="holding"], [data-state="confirmed"]) .hold-waiting {visibility:visible}
+  .hold-layer {position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:inherit;color:var(--color-on-accent);pointer-events:none}
+  .hold-layer-progress {clip-path:inset(0 100% 0 0);transition:clip-path var(--hold-release-duration) var(--hold-ease)}
+  .hold-layer-done {opacity:var(--hold-confirmed);transform:translateY(calc((1 - var(--hold-confirmed)) * -3px));transition:opacity var(--hold-state-duration) var(--hold-ease),transform var(--hold-state-duration) var(--hold-ease)}
+  .hold-button[data-state="holding"] .hold-layer-progress {clip-path:inset(0);transition:clip-path var(--hold-duration) linear}
+  .hold-button[data-state="confirmed"] .hold-layer-progress {clip-path:inset(0)}
+  @media (hover:hover) and (pointer:fine) {
+    .hold-button:hover:not(:disabled)::before {background:var(--color-surface)}
+    .hold-button:hover:not(:disabled) {color:var(--color-ink)}
+  }
+  /* Keyboard, virtual clicks and reduced motion keep the linear fill but skip the short transitions. */
+  @media (prefers-reduced-motion:no-preference) {
+    .hold-button[data-input="pointer"] {--hold-state-duration:160ms;--hold-release-duration:180ms}
+    .hold-button[data-pressed]::before, .hold-button[data-pressed] .hold-layer-progress::before {transform:scale(.98)}
+  }
+  /* The global reduced-motion reset forces transition-duration; the fill is the wait itself, so it keeps its time. */
+  @media (prefers-reduced-motion:reduce) {
+    .hold-button[data-state="holding"] [data-hold-progress] {transition-duration:var(--hold-duration) !important}
+  }
+  .hold-dialog {width:min(320px, calc(100vw - 32px));margin:auto;padding:20px;border:0;border-radius:var(--radius-lg);background:var(--color-raised);color:var(--color-ink);font-family:var(--font-sans);box-shadow:0 0 0 1px var(--color-line),0 24px 60px -20px rgba(0,0,0,.35)}
+  .hold-dialog::backdrop {background:color-mix(in srgb, var(--color-ink) 24%, transparent)}
+  .hold-dialog p {margin:0 0 20px;font-size:var(--text-sm);line-height:1.5}
+  .hold-dialog-actions {display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+  .hold-dialog button {min-height:44px;padding:0 18px;border:0;border-radius:var(--radius-pill);background:transparent;color:inherit;font:500 var(--text-sm)/1 var(--font-sans);white-space:nowrap;cursor:pointer}
+  .hold-dialog button[value="confirm"] {background:var(--color-accent);color:var(--color-on-accent)}
+  .hold-dialog button:focus-visible {outline:2px solid var(--color-accent);outline-offset:2px}
+  @media (hover:hover) and (pointer:fine) {
+    .hold-dialog button[value="cancel"]:hover {background:var(--color-surface)}
+  }
+  @media (forced-colors:active) {
+    .hold-button {color:ButtonText;outline:1px solid ButtonText;outline-offset:0}
+    .hold-button:focus-visible {outline:2px solid Highlight;outline-offset:2px}
+    .hold-button::before, .hold-button:hover::before {background:ButtonFace}
+    .hold-layer {color:HighlightText;forced-color-adjust:none}
+    .hold-layer-progress::before {background:Highlight;forced-color-adjust:none}
+  }
   .ask__ic:focus-visible {outline:2px solid var(--color-accent);outline-offset:2px}
   .ask__thread {flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:8px;padding:18px 16px}
   /* A scrolling flex column would otherwise squash fixed-height items (source pills) once the thread overflows. */

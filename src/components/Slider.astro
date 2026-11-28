@@ -1,11 +1,13 @@
 ---
 /**
- * Drag / arrow slider for Home's Selected work. The slides are the direct
- * children passed in the default slot; src/scripts/slider.ts adds the carousel
- * ARIA and all behaviour.
+ * Scroll slider for Home's Selected work. The slides are the direct children
+ * passed in the default slot; src/scripts/slider.ts adds the carousel ARIA and
+ * all behaviour. The track is a native scroll container, and its scroll
+ * position is the only state.
+ *
+ * Dots: Worm dots, https://microinteractions.dev/worm-dots/
+ * Prev / next: Chevron morph buttons, https://microinteractions.dev/chevron-morph/
  */
-import { Icon } from "astro-icon/components";
-
 type Props = {
   label: string;
   itemLabel: string;
@@ -14,37 +16,105 @@ type Props = {
 
 const { label, itemLabel, count } = Astro.props;
 const pad = (n: number) => String(n).padStart(2, "0");
+const slides = Array.from({ length: count }, (_, n) => n);
 ---
-<div class="car" data-car data-label={label}>
-  <div class="car__view"><div class="car__track"><slot /></div></div>
+<div class="car" data-car data-label={label} data-item={itemLabel}>
+  <div class="car__track" tabindex="-1" data-track><slot /></div>
   <div class="car__ctl" hidden={count <= 1}>
-    <button type="button" class="car__btn" data-prev aria-label={`Previous ${itemLabel}`} disabled><Icon name="isx/chevron-left" width="16" height="16" aria-hidden="true" /></button>
-    <button type="button" class="car__btn" data-next aria-label={`Next ${itemLabel}`}><Icon name="isx/chevron-right" width="16" height="16" aria-hidden="true" /></button>
+    <div class="car__btns" role="group" aria-label={`${label} navigation`}>
+      <button type="button" class="car__btn car__btn--prev" data-prev aria-label={`Previous ${itemLabel}`} disabled>
+        <svg class="car__ic" viewBox="0 0 24 24" aria-hidden="true"><path class="car__chev" d="M14 7L9 12L14 17"></path><path class="car__stem" d="M16 12H8"></path></svg>
+      </button>
+      <button type="button" class="car__btn car__btn--next" data-next aria-label={`Next ${itemLabel}`}>
+        <svg class="car__ic" viewBox="0 0 24 24" aria-hidden="true"><path class="car__chev" d="M10 7L15 12L10 17"></path><path class="car__stem" d="M8 12H16"></path></svg>
+      </button>
+    </div>
+    <div class="car__strip" role="group" aria-label={`Choose ${itemLabel}`} data-strip>
+      <span class="car__ring" aria-hidden="true" data-ring></span>
+      <span class="car__worm" aria-hidden="true" data-worm></span>
+      {slides.map((n) => (
+        <button class="car__dot" type="button" aria-label={`${itemLabel[0].toUpperCase()}${itemLabel.slice(1)} ${n + 1} of ${count}`} aria-current={n === 0 ? "true" : undefined} tabindex={n === 0 ? undefined : "-1"} data-dot></button>
+      ))}
+    </div>
     <span class="car__count" data-car-count aria-hidden="true">{pad(1)} / {pad(count)}</span>
-    <span class="car__hint">drag or use the arrows</span>
   </div>
+  <p class="sr-only" aria-live="polite" data-status></p>
 </div>
 
 <style is:global>
-  .car {border-radius:var(--radius-lg)}
-  .car__view {overflow:hidden;touch-action:pan-y;cursor:grab}
-  .car.is-drag .car__view {cursor:grabbing;user-select:none;-webkit-user-select:none}
-  .car__track {display:flex;gap:24px;transition:transform .55s var(--ease-out)}
-  .car.is-drag .car__track {transition:none}
-  .car__track > * {flex:0 0 548px;min-width:0}
-  .car__ctl {display:flex;align-items:center;gap:8px;margin-top:24px}
+  /* Registered, so slider.ts reads them in px whatever unit they're written in. */
+  @property --car-dot {syntax:'<length>';inherits:true;initial-value:6px}
+  @property --car-pill {syntax:'<length>';inherits:true;initial-value:12px}
+  @property --car-gap {syntax:'<length>';inherits:true;initial-value:24px}
+  @property --car-ring {syntax:'<length>';inherits:true;initial-value:16px}
+
+  .car {--car-slide:548px;--car-dot:6px;--car-pill:12px;--car-gap:24px;--car-hit:40px;--car-reach:12px;--car-ring:16px;border-radius:var(--radius-lg)}
+
+  /* A native scroller: touch swipes scroll it, slider.ts drives mouse drags, taps and snaps.
+     slider.ts pads the end so every stop lands on a slide edge and the scroll position,
+     in slides, runs exactly 0 … last. */
+  .car__track {display:flex;gap:24px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;outline:none;cursor:grab}
+  .car__track::-webkit-scrollbar {display:none}
+  .car.is-drag .car__track {cursor:grabbing;user-select:none;-webkit-user-select:none}
+  .car__track > * {flex:0 0 var(--car-slide);min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+
+  .car__ctl {display:flex;align-items:center;gap:12px;margin-top:20px}
   .car__ctl[hidden] {display:none}
-  .car__btn {position:relative;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:var(--color-surface);color:var(--color-ink);cursor:pointer;transition:background-color .15s,transform .12s var(--ease-out),opacity .2s}
-  .car__btn:active {transform:scale(.92)}
-  .car__btn:disabled {opacity:.35;cursor:default;transform:none}
-  .car__btn:focus-visible {outline:2px solid var(--color-accent);outline-offset:2px}
-  .car__btn[data-next]:not(:disabled) svg {animation:car-nudge 2.4s ease-in-out 3}
-  @keyframes car-nudge {0%,70%,100% {transform:none}80% {transform:translateX(3px)}90% {transform:translateX(0)}}
+  .car__btns {display:inline-flex;align-items:center;gap:10px}
+
+  /* Chevron morph: 44px circles; on hover the chevron moves 2px and a stem grows from its tail. */
+  .car__btn {--morph-duration:190ms;--morph-ease:cubic-bezier(0.19, 1, 0.22, 1);display:inline-grid;place-items:center;width:44px;height:44px;flex-shrink:0;padding:0;border:1px solid transparent;border-radius:999px;background:var(--color-surface);color:var(--color-ink);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background-color var(--morph-duration) var(--morph-ease),transform 160ms var(--morph-ease),opacity .2s}
+  .car__btn:disabled {opacity:.35;cursor:default}
+  .car__btn:focus-visible {border-color:var(--color-ink);outline:2px solid var(--color-accent);outline-offset:3px;transition-duration:0ms}
+  .car__ic {width:22px;height:22px;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.6px;stroke-linecap:round;stroke-linejoin:round}
+  .car__ic path {vector-effect:non-scaling-stroke}
+  .car__chev {transition:transform var(--morph-duration) var(--morph-ease)}
+  .car__stem {opacity:0;transform:scaleX(.5);transform-box:fill-box;transition:opacity var(--morph-duration) var(--morph-ease),transform var(--morph-duration) var(--morph-ease)}
+  .car__btn--prev .car__stem {transform-origin:right center}
+  .car__btn--next .car__stem {transform-origin:left center}
+  .car__btn--prev:focus-visible .car__chev {transform:translateX(-2px)}
+  .car__btn--next:focus-visible .car__chev {transform:translateX(2px)}
+  .car__btn:focus-visible .car__stem {opacity:1;transform:scaleX(1)}
+  .car__btn:focus-visible :is(.car__chev, .car__stem) {transition-duration:0ms}
   @media (hover:hover) and (pointer:fine) {
     .car__btn:hover:not(:disabled) {background:var(--color-surface-2)}
+    .car__btn--prev:hover:not(:disabled) .car__chev {transform:translateX(-2px)}
+    .car__btn--next:hover:not(:disabled) .car__chev {transform:translateX(2px)}
+    .car__btn:hover:not(:disabled) .car__stem {opacity:1;transform:scaleX(1)}
   }
-  .car__count {margin-left:8px;font:500 var(--text-xs)/1 var(--font-mono);color:var(--color-ink-faint);font-variant-numeric:tabular-nums}
-  .car__hint {margin-left:auto;font:500 var(--text-xs)/1 var(--font-mono);color:var(--color-ink-faint)}
+  @media (prefers-reduced-motion:no-preference) {
+    .car__btn:active:not(:disabled) {transform:scale(.96)}
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .car__btn, .car__chev, .car__stem {transition:none}
+  }
+
+  /* Worm dots: the whole strip is the hit area; the worm is placed from the scroll position on every frame. */
+  .car__strip {position:relative;isolation:isolate;display:flex;padding-inline:var(--car-reach);touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .car[data-scrubbing] .car__strip {cursor:grabbing}
+  @media (pointer:coarse) {
+    .car__strip {--car-hit:44px}
+  }
+  .car__dot {position:relative;width:var(--car-gap);height:var(--car-hit);padding:0;border:0;background:transparent;cursor:inherit}
+  .car__dot::before {content:'';position:absolute;top:calc(50% - var(--car-dot) / 2);left:calc(50% - var(--car-dot) / 2);width:var(--car-dot);height:var(--car-dot);border-radius:999px;background:var(--color-ink-faint);opacity:.55;transition:background-color 150ms ease-out,opacity 150ms ease-out}
+  .car__dot[data-pressed]::before {background:var(--color-ink-muted);opacity:1}
+  .car__dot:focus-visible {outline:none}
+  .car__worm {position:absolute;top:calc(50% - var(--car-dot) / 2);left:var(--car-reach);z-index:1;width:var(--car-pill);height:var(--car-dot);border-radius:999px;background:var(--color-ink);pointer-events:none;transform:translateX(calc(var(--car-gap) / 2 - var(--car-pill) / 2))}
+  .car__strip:has(.car__dot:focus-visible) .car__worm {outline:2px solid var(--color-accent);outline-offset:2px}
+  .car__ring {position:absolute;top:calc(50% - var(--car-ring) / 2);left:var(--car-reach);width:var(--car-ring);height:var(--car-ring);border-radius:999px;background:color-mix(in oklch, var(--color-ink) 8%, transparent);opacity:0;pointer-events:none;transition-property:transform, width, opacity;transition-duration:80ms;transition-timing-function:cubic-bezier(0.23, 1, 0.32, 1)}
+  .car__ring[data-visible] {opacity:1}
+  @media (prefers-reduced-motion:reduce) {
+    .car__ring {transition-property:opacity}
+  }
+  @media (forced-colors:active) {
+    .car__strip {forced-color-adjust:none}
+    .car__dot::before {background:GrayText;opacity:1}
+    .car__dot[data-pressed]::before, .car__worm {background:CanvasText}
+    .car__ring {background:transparent;box-shadow:inset 0 0 0 1px CanvasText}
+    .car__strip:has(.car__dot:focus-visible) .car__worm {outline-color:Highlight}
+  }
+
+  .car__count {margin-left:auto;font:500 var(--text-xs)/1 var(--font-mono);color:var(--color-ink-faint);font-variant-numeric:tabular-nums}
 
   /* Demos scale up to fill the stage. */
   .car .work__stage {height:470px}
@@ -56,10 +126,10 @@ const pad = (n: number) => String(n).padStart(2, "0");
   .js .work__stage:not([data-inview]) *, .js .work__stage:not([data-inview]) *::before, .js .work__stage:not([data-inview]) *::after {animation-play-state:paused}
 
   @media (max-width:639.98px) {
-    .car {margin-right:-24px}
-    .car__ctl {margin-right:24px}
+    .car {--car-slide:342px;margin-right:-24px}
+    .car__ctl {margin-right:24px;gap:8px}
+    .car__btns {gap:8px}
     .car__track {gap:12px}
-    .car__track > * {flex-basis:342px}
     .car .work__stage {height:340px}
     .car .work__stage > :not(.corner) {zoom:.9}
   }

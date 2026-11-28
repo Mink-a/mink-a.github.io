@@ -15,6 +15,7 @@ function init() {
   const thread = root?.querySelector<HTMLElement>("[data-ask-thread]");
   const input = document.getElementById("chat-input") as HTMLTextAreaElement | null;
   const sendBtn = document.getElementById("chat-send") as HTMLButtonElement | null;
+  const clearBtn = root?.querySelector<HTMLButtonElement>("[data-ask-clear]");
   const status = root?.querySelector<HTMLElement>("[data-ask-status]");
   const owl = panel?.querySelector<HTMLElement>(".owlm");
   if (!root || !panel || !scrim || !thread || !input || !sendBtn || !status) return;
@@ -60,6 +61,7 @@ function init() {
     streaming = on;
     input.disabled = on;
     sendBtn.disabled = on;
+    if (clearBtn) clearBtn.disabled = on;
     panel.toggleAttribute("data-thinking", on);
     thread.setAttribute("aria-busy", String(on));
     status.textContent = on ? "Thinking…" : idleStatus;
@@ -137,12 +139,12 @@ function init() {
     else sheet.open("pointer", toggle);
   });
 
-  root.querySelector("[data-ask-clear]")?.addEventListener("click", () => {
+  // A completed hold (scripts/hold-confirm.ts) wipes the thread; the button is disabled while streaming.
+  clearBtn?.addEventListener("holdconfirm", () => {
     if (streaming) return;
     messages.length = 0;
     saveHistory(messages);
     renderAll();
-    input.focus({ preventScroll: true });
   });
 
   const submit = () => {
