@@ -12,6 +12,8 @@
  */
 import skyline from "../assets/bagan-horizon.svg?raw";
 import { seasonAt } from "../lib/season";
+// Paint and motion for the drawn layers (sky and palms, temples, cart), exported from Doop with the SVG.
+import "../styles/bagan-horizon-art.css";
 
 interface Props {
   my?: string;
@@ -48,29 +50,15 @@ const { my = "မြန်မာလိုလည်း ပြောလို့�
   .bh[data-season="moon"] [data-s~="moon"] {display:inline}
 
   /* Resting pose is the base style; motion is added only when the visitor allows it.
-     Linear for the cart and wheel (constant speed), ease-in-out for alternating loops, ease-out for the moonrise. */
-  @keyframes bh-lamp {0%,100% {opacity:1} 38% {opacity:.62} 64% {opacity:.9} 82% {opacity:.7}}
+     The drawn layers' motion lives in styles/bagan-horizon-art.css; the moonrise, halo and balloon float are here. */
   @keyframes bh-moonrise {from {transform:translateY(28px);opacity:0}}
   @keyframes bh-halo {to {opacity:.55}}
-  @keyframes bh-sway {to {transform:rotate(.9deg)}}
-  @keyframes bh-cart {from {transform:translateX(-60px)} to {transform:translateX(1340px)}}
-  @keyframes bh-spin {to {transform:rotate(360deg)}}
-  .bh__cart {transform:translateX(560px)}
-  .bh__palm, .bh__wheel {transform-box:fill-box}
-  .bh__palm {transform-origin:50% 100%}
-  .bh__wheel {transform-origin:50% 50%}
   @media (prefers-reduced-motion:no-preference) {
     .bh__b {animation:bhfloat 7s ease-in-out infinite alternate}
-    .bh__lamps {animation:bh-lamp 3.1s ease-in-out -.8s infinite}
-    .bh__lamps--b {animation:bh-lamp 4.3s ease-in-out -2.1s infinite}
     .bh__moonrise {animation:bh-moonrise 2.4s var(--bh-out) .2s backwards}
     .bh__halo {animation:bh-halo 9s ease-in-out infinite alternate}
-    .bh__palm--hero {animation:bh-sway 7.5s ease-in-out infinite alternate}
-    .bh__palm--b {animation:bh-sway 9.5s ease-in-out -3s infinite alternate}
-    .bh__cart {animation:bh-cart 140s linear -62s infinite}
-    .bh__wheel {animation:bh-spin 3.5s linear infinite}
   }
-  /* With JavaScript: loops rest while the footer is off screen, and the moonrise waits for its first view. */
-  .js .bh:not([data-inview="true"]) :is(.bh__b, .bh__anim, .bh__palm, .bh__wheel) {animation-play-state:paused}
+  /* With JavaScript: loops rest while the footer is off screen, and the one-shots wait for its first view. */
+  .js .bh:not([data-inview="true"]) :is(.bh__b, .bh__anim) {animation-play-state:paused}
   .js .bh:not([data-seen="true"]) .bh__once {animation-play-state:paused}
 </style>

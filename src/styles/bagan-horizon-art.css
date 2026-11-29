@@ -1,0 +1,122 @@
+/*
+ * Bagan footer art (components/BaganHorizon.astro): paint and motion for the drawn layers,
+ * exported with src/assets/bagan-horizon.svg from the Doop BaganHorizon component.
+ * Brief: docs/superpowers/doop/footer-illustration-guide.md. Tokens only; transform and opacity only;
+ * every animation sits inside prefers-reduced-motion: no-preference. Loops carry .bh__anim, one-shots .bh__once.
+ */
+/* sky-palms layer. Resting pose is the base style; every animation is inside the media query.
+   Site-owned and reused untouched: .bh__moonrise (one-shot), .bh__halo (9 s breathe), .bh__b (float). */
+.bh-s-p1 {transform-origin: 896px 240px}
+.bh-s-p2 {transform-origin: 494px 240px}
+.bh-s-p3 {transform-origin: 1038px 240px}
+.bh-s-c1, .bh-s-sk1 {transform-origin: 896px 165px}
+.bh-s-c2, .bh-s-c3 {transform-origin: 0 -50px}
+.bh-s-hf1 {transform-origin: 883.4px 161.4px; --a: 3.5deg}
+.bh-s-hf2 {transform-origin: 909.3px 164.1px; --a: 2.5deg}
+.bh-s-hf3 {transform-origin: 883.7px 168.8px; --a: 5deg}
+.bh-s-blip {transform-box: fill-box; transform-origin: 50% 50%}
+
+@keyframes bh-s-sway {from {transform: rotate(-.5deg)} to {transform: rotate(.5deg)}}
+/* crown: +-2 deg, amplitude 1.6x (3.2 deg) through 72-84 % = the gust, then settles */
+@keyframes bh-s-gust {
+  0% {transform: rotate(-2deg)}
+  20% {transform: rotate(2deg)}
+  40% {transform: rotate(-2deg)}
+  58% {transform: rotate(2deg)}
+  72% {transform: rotate(-3.2deg)}
+  84% {transform: rotate(3.2deg)}
+  100% {transform: rotate(-2deg)}
+}
+@keyframes bh-s-skirt {from {transform: rotate(-7deg)} to {transform: rotate(7deg)}}
+@keyframes bh-s-fan {from {transform: rotate(calc(var(--a) * -1))} to {transform: rotate(var(--a))}}
+/* burner blip: 0.4 s of an 8.6 s loop */
+@keyframes bh-s-blip {0%, 4.7%, 100% {opacity: .4} 1.4% {opacity: 1}}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* hero palm: trunk 7.5 s; crown gust 11.6 s (its delay trails the trunk's); skirt 3.2 s, 0.2 s behind the crown */
+  .bh-s-p1 {animation: bh-s-sway 7.5s ease-in-out infinite alternate}
+  .bh-s-c1 {animation: bh-s-gust 11.6s ease-in-out -4s infinite}
+  .bh-s-sk1 {animation: bh-s-skirt 3.2s ease-in-out -.9s infinite alternate}
+  .bh-s-hf1 {animation: bh-s-fan 2.7s ease-in-out -.6s infinite alternate}
+  .bh-s-hf2 {animation: bh-s-fan 2.2s ease-in-out -1.5s infinite alternate}
+  .bh-s-hf3 {animation: bh-s-fan 3.1s ease-in-out -2.2s infinite alternate}
+  /* the gust travels outward from the moon: crown delays -4 s (hero), -3.4 s (1038, +0.6 s), -2.8 s (494, +1.2 s) */
+  .bh-s-p3 {animation: bh-s-sway 9.1s ease-in-out -2s infinite alternate}
+  .bh-s-c3 {animation: bh-s-gust 11.6s ease-in-out -3.4s infinite}
+  .bh-s-p2 {animation: bh-s-sway 8.3s ease-in-out -5s infinite alternate}
+  .bh-s-c2 {animation: bh-s-gust 11.6s ease-in-out -2.8s infinite}
+  .bh-s-blip {animation: bh-s-blip 8.6s ease-in-out -3s infinite}
+  /* balloon periods: balloon 1 keeps the site's 7 s */
+  .bh__b.bh-s-b2 {animation-duration: 9.5s}
+  .bh__b.bh-s-b3 {animation-duration: 11s}
+}
+
+/* Temples layer: paints, resting pose, motion. Tokens only. */
+.bh-t-b, .bh-t-bf { fill: var(--color-brick); }
+.bh-t-b, .bh-t-m, .bh-t-r, .bh-t-gs { stroke-width: .8; stroke-linejoin: round; }
+.bh-t-b { stroke: var(--color-brick); }
+.bh-t-m { fill: var(--color-milktea); stroke: var(--color-milktea); }
+.bh-t-r { fill: var(--color-raised); stroke: var(--color-raised); }
+.bh-t-g { fill: var(--color-accent); }
+.bh-t-gs { fill: var(--color-accent); stroke: var(--color-accent); }
+.bh-t-k { fill: var(--color-ground); }
+.bh-t-l { fill: none; stroke: var(--color-raised); stroke-width: .9; }
+
+/* lamps: round-cap dots; resting pose is a steady .85 */
+.bh-t-lamps-a, .bh-t-lamps-b { fill: none; stroke: var(--color-accent); stroke-width: 2.2; stroke-linecap: round; opacity: .85; }
+.bh-t-vane { transform-box: fill-box; transform-origin: 0 50%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .bh-t-lamps-a { animation: bh-t-fl-a 2.9s ease-in-out -.7s infinite; }
+  .bh-t-lamps-b { animation: bh-t-fl-b 3.4s ease-in-out -2.1s infinite; }
+  .bh-t-vane-a { animation: bh-t-vane 4.8s ease-in-out -1.1s infinite; }
+  .bh-t-vane-b { animation: bh-t-vane 5.6s ease-in-out -3.4s infinite; }
+  /* lamp wave: one-shot per building, outward from the moon (--d set inline) */
+  .bh-t-lamps-a > path, .bh-t-lamps-b > path { animation: bh-t-on .4s cubic-bezier(.2, .8, .2, 1) var(--d, 1.2s) backwards; }
+}
+
+@keyframes bh-t-fl-a { 0%, 100% { opacity: .95 } 13% { opacity: .72 } 29% { opacity: 1 } 38% { opacity: .9 } 61% { opacity: .62 } 74% { opacity: .94 } }
+@keyframes bh-t-fl-b { 0%, 100% { opacity: 1 } 17% { opacity: .78 } 26% { opacity: .97 } 52% { opacity: .64 } 67% { opacity: .92 } 83% { opacity: .74 } }
+@keyframes bh-t-vane { 0%, 100% { transform: rotate(-4deg) } 50% { transform: rotate(4deg) } }
+@keyframes bh-t-on { from { opacity: 0 } }
+
+/* cart layer: resting pose in the base style; all motion inside no-preference */
+.bh-c-scene{transform:translateX(560px)}
+.bh-c-cart,.bh-c-spokes{transform-origin:16px 16px}
+.bh-c-lantern{transform-origin:5.4px 10.3px}
+.bh-c-nhead,.bh-c-fhead{transform-origin:17.4px 3.6px;transform:rotate(3deg)}
+.bh-c-ear{transform-origin:19.5px 5px}
+.bh-c-ntail{transform-origin:.6px 4.6px}
+.bh-c-nlh{transform-origin:3.2px 8.2px;transform:rotate(6deg)}
+.bh-c-nlf{transform-origin:15.5px 9.5px;transform:rotate(-4deg)}
+.bh-c-nlh2{transform-origin:5.4px 8.2px;transform:rotate(-4deg)}
+.bh-c-nlf2{transform-origin:12.9px 9.5px;transform:rotate(6deg)}
+.bh-c-flh{transform-origin:4.3px 8.2px;transform:rotate(-4deg)}
+.bh-c-flf{transform-origin:14.2px 9.5px;transform:rotate(6deg)}
+@media (prefers-reduced-motion:no-preference){
+.bh-c-scene{animation:bh-c-travel 144s linear -64s infinite}
+.bh-c-spokes{animation:bh-c-spin 3.96s linear infinite}
+.bh-c-cart{animation:bh-c-cart 6s ease-in-out infinite}
+.bh-c-lantern{animation:bh-c-swing 1.6s ease-in-out infinite,bh-c-flick 2.3s ease-in-out infinite}
+.bh-c-nbob{animation:bh-c-bob .6s ease-in-out infinite}
+.bh-c-nhead{animation:bh-c-lead 7.2s ease-in-out infinite}
+.bh-c-fhead{animation:bh-c-nod 1.2s ease-in-out -.9s infinite}
+.bh-c-ear{animation:bh-c-flap 4.1s ease-in-out infinite}
+.bh-c-ntail{animation:bh-c-tail 2.4s infinite}
+.bh-c-nlh,.bh-c-nlf,.bh-c-nlh2,.bh-c-nlf2,.bh-c-flh,.bh-c-flf{animation:bh-c-leg 1.2s ease-in-out infinite}
+.bh-c-nlf,.bh-c-flh{animation-delay:-.9s}
+.bh-c-nlh2,.bh-c-flf{animation-delay:-.6s}
+.bh-c-nlf2{animation-delay:-.3s}
+}
+@keyframes bh-c-travel{from{transform:translateX(-80px)}to{transform:translateX(1360px)}}
+@keyframes bh-c-spin{to{transform:rotate(360deg)}}
+@keyframes bh-c-cart{0%{transform:translateY(0px) rotate(-0.80deg)}10%{transform:translateY(0px) rotate(0.80deg)}20%{transform:translateY(0px) rotate(-0.80deg)}30%{transform:translateY(0px) rotate(0.80deg)}40%{transform:translateY(0px) rotate(-0.80deg)}50%{transform:translateY(0px) rotate(0.80deg)}60%{transform:translateY(0px) rotate(-0.80deg)}70%{transform:translateY(0px) rotate(0.80deg)}80%{transform:translateY(0px) rotate(-0.80deg)}85%{transform:translateY(0px) rotate(-0.00deg)}86.5%{transform:translateY(-0.4px) rotate(0.36deg)}90%{transform:translateY(-0.1px) rotate(0.80deg)}93%{transform:translateY(0px) rotate(0.47deg)}100%{transform:translateY(0px) rotate(-0.80deg)}}
+@keyframes bh-c-swing{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes bh-c-flick{0%,100%{opacity:1}18%{opacity:.85}34%{opacity:.96}51%{opacity:.8}70%{opacity:.97}86%{opacity:.88}}
+@keyframes bh-c-bob{0%,100%{transform:translateY(-.3px)}50%{transform:translateY(.3px)}}
+@keyframes bh-c-lead{0.0%{transform:rotate(-3deg)}8.3%{transform:rotate(3deg)}16.7%{transform:rotate(-3deg)}25.0%{transform:rotate(3deg)}33.3%{transform:rotate(-3deg)}41.7%{transform:rotate(3deg)}50.0%{transform:rotate(-3deg)}58.3%{transform:rotate(3deg)}66.7%{transform:rotate(-3deg)}75.0%{transform:rotate(-6.5deg)}83.3%{transform:rotate(-6.5deg)}91.7%{transform:rotate(3deg)}100.0%{transform:rotate(-3deg)}}
+@keyframes bh-c-nod{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes bh-c-flap{0%,62%,100%{transform:rotate(0)}65.7%{transform:rotate(-15deg)}73%{transform:rotate(0)}}
+@keyframes bh-c-tail{0%,100%{transform:rotate(-12deg);animation-timing-function:cubic-bezier(.2,.7,.3,1)}25%{transform:rotate(12deg);animation-timing-function:ease-in-out}}
+@keyframes bh-c-leg{0%,100%{transform:translateY(-.8px) rotate(-12deg)}25%{transform:rotate(-4deg)}50%{transform:rotate(6deg)}75%{transform:translateY(-.4px) rotate(12deg)}}
+
