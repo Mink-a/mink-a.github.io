@@ -39,12 +39,12 @@ const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
 <link rel="canonical" href={canonical} />
 
 <link rel="icon" href="/favicon.ico" sizes="32x32" />
-<link rel="icon" href="/owl-day.svg" type="image/svg+xml" data-owl-favicon />
+<link rel="icon" href="/owl-night.svg" type="image/svg+xml" data-owl-favicon />
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<meta name="theme-color" content="#F7F7F5" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#0F1222" />
+<meta name="color-scheme" content="dark" />
 
 <meta property="og:type" content={ogType} />
 <meta property="og:title" content={title} />
@@ -84,14 +84,6 @@ const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
 
 <script is:inline>
   document.documentElement.classList.add('js');
-  (function () {
-    try {
-      var stored = localStorage.getItem('theme');
-      var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-      if (dark) { var fav = document.querySelector('link[data-owl-favicon]'); if (fav) fav.setAttribute('href', '/owl-night.svg'); }
-    } catch (e) {}
-  })();
 </script>
 
 {schemas.map((s) => (

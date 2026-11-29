@@ -94,9 +94,8 @@ for (const w of await getCollection("writing", (e) => !e.data.draft)) routes[`/w
   .bub__t code {padding:1px 4px;border-radius:4px;background:var(--color-surface);font:500 .92em var(--font-mono)}
   .bub__t:empty {display:none}
   .bub[data-from="visitor"] {align-self:flex-end}
-  .bub[data-from="visitor"] .bub__t {border-radius:18px 18px 6px 18px;background:var(--color-enamel);color:#fff;box-shadow:none}
-  /* Dark enamel (#6C8CFF) under white text is ~3:1; darken it so the visitor's own words pass AA. */
-  :root[data-theme="dark"] .bub[data-from="visitor"] .bub__t {background:color-mix(in srgb, var(--color-enamel) 72%, #000)}
+  /* Enamel under white text is ~3:1; darken it so the visitor's own words pass AA (4.9:1). */
+  .bub[data-from="visitor"] .bub__t {border-radius:18px 18px 6px 18px;background:color-mix(in srgb, var(--color-enamel) 66%, #000);color:#fff;box-shadow:none}
   .bub[data-state="streaming"] p.bub__t::after,
   .bub[data-state="streaming"] .bub__t > p:last-child::after,
   .bub[data-state="streaming"] .bub__t > :is(ul, ol):last-child > li:last-child::after {content:"";display:inline-block;width:7px;height:14px;margin-left:3px;vertical-align:-2px;border-radius:1px;background:var(--color-accent);animation:bubcaret .9s steps(2) infinite}

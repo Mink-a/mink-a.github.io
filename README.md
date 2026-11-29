@@ -73,7 +73,7 @@ src/
 public/
 ├─ fonts/            # self-hosted Inter (variable woff2) + OFL license
 ├─ assets/covers/    # project cover images (WebP)
-├─ favicon.svg       # light/dark-aware monogram (+ apple-touch-icon.png, favicon-32.png, og.png)
+├─ owl-night.svg     # the owl favicon (owl-sleep.svg while the tab is hidden; + favicon.ico, favicon-32.png, icon-192.png, apple-touch-icon.png, og.png)
 ├─ robots.txt        # points at the generated sitemap
 └─ CNAME             # pins the custom domain
 .github/workflows/   # deploy.yml — build + publish to GitHub Pages
@@ -121,7 +121,7 @@ Add a file to the matching collection; frontmatter is validated against `src/con
 
 ## Customizing
 
-- **Colors & typography** — edit the `@theme` tokens in `src/styles/global.css`; light-mode overrides live under `:root[data-theme="light"]`. The self-hosted font and its metric-matched fallback are declared as `@font-face` at the top of the same file.
+- **Colors & typography** — edit the `@theme` tokens in `src/styles/global.css`. The site is dark only (Padauk Night), so there is one set of tokens and no theme switch. The self-hosted font and its metric-matched fallback are declared as `@font-face` at the top of the same file.
 - **Tech stack page** — edit the categorized list in `src/data/stack.ts` (each item uses an `astro-icon` name).
 - **Resume** — `src/data/resume.ts` is the single source for the one two-column résumé (Experience in the wide column; Skills, Selected Projects, then Education in the narrow one). `/resume` renders it as an A4 sheet and `bun run resume:pdf` (`scripts/resume-pdf.ts` → headless Chromium) regenerates `public/Min-Khant-Kyaw-Resume.pdf`. Both run the same full-page fit (`src/lib/resumeFit.ts`, measured at the 182mm print width): one `--density` (leading and vertical gaps only, never font size) sized so the sheet fills the page, plus a higher density on the shorter column so both columns end level — no white tail.
 - **Résumé variants (admin only)** — Full-stack, Frontend and Backend versions live in `src/data/resumeVariants.ts`, imported only by the admin island, so no public page or PDF exists for them. The admin **Résumés** tab previews each with the same full-page fit and downloads it through the browser's print dialog. Edit them in that file; name, contact and education come from `src/data/resume.ts`.

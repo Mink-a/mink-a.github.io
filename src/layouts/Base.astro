@@ -47,10 +47,11 @@ const { width = "wide", ...head } = Astro.props;
   import "../scripts/entry-anim";
   import "../scripts/img-blur";
   import "../scripts/nav-scroll";
-  import "../scripts/theme";
   import "../scripts/owl";
   import "../scripts/post-tools";
   import "../scripts/balloon-top";
   import "../scripts/footer-clock";
   import "../scripts/plucked-underline";
+  // Astro's ClientRouter swaps <html>'s attributes on navigation, dropping the pre-paint `js` class.
+  document.addEventListener("astro:before-swap", (e) => (e as Event & { newDocument: Document }).newDocument.documentElement.classList.add("js"));
 </script>

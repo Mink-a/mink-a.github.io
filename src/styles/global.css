@@ -64,23 +64,26 @@
   unicode-range: U+1000-109F, U+200C-200D, U+25CC, U+A9E0-A9FE, U+AA60-AA7F;
 }
 
-/* Doop design tokens (canvas omNwiPWf5v), light by default. */
+/*
+ * Doop design tokens (canvas omNwiPWf5v). Padauk Night: the site is dark only,
+ * the gold of Thingyan's padauk flower against a monsoon-indigo dusk over Bagan.
+ */
 @theme {
-  --color-ground: #F7F7F5;
-  --color-surface: #EEEEEB;
-  --color-surface-2: #E3E3DF;
-  --color-raised: #FFFFFF;
-  --color-line: rgba(23, 23, 23, 0.09);
-  --color-ink: #171717;
-  --color-ink-muted: #5E5E5A;
-  --color-ink-faint: #6C6C68;
-  --color-accent: #D6311D;
-  --color-on-accent: #FFFFFF;
-  --color-thermos: #1E7A57;
-  --color-enamel: #2F5BD3;
-  --color-milktea: #C8976A;
-  --color-brick: #A4492E;
-  --color-turmeric: #F2C230;
+  --color-ground: #0F1222;
+  --color-surface: #171B2E;
+  --color-surface-2: #20253B;
+  --color-raised: #242A42;
+  --color-line: rgba(236, 232, 255, 0.10);
+  --color-ink: #F3EFE3;
+  --color-ink-muted: #B4B2C0;
+  --color-ink-faint: #9A98AC;
+  --color-accent: #F4BC1C;
+  --color-on-accent: #1B1503;
+  --color-thermos: #4CC9A4;
+  --color-enamel: #8FA6FF;
+  --color-milktea: #E9DDBF;
+  --color-brick: #C8643F;
+  --color-turmeric: #F4BC1C;
   --radius-sm: 8px; --radius-md: 14px; --radius-lg: 24px; --radius-pill: 999px;
   --spacing: 4px;
   --spacing-1: 4px; --spacing-2: 8px; --spacing-3: 12px; --spacing-4: 16px; --spacing-6: 24px;
@@ -100,35 +103,8 @@
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-pop: cubic-bezier(0.2, 0.8, 0.2, 1.5);
 }
-:root[data-theme="dark"] {
-  --color-ground: #121211; --color-surface: #1C1C1A; --color-surface-2: #262624; --color-raised: #2A2A27;
-  --color-line: rgba(242, 242, 240, 0.10); --color-ink: #F2F2F0; --color-ink-muted: #A9A9A3;
-  --color-ink-faint: #93938D; --color-accent: #FF5A43; --color-on-accent: #140606;
-  --color-thermos: #3DBA87; --color-enamel: #6C8CFF; --color-milktea: #D9AA7D;
-  --color-brick: #C0623F; --color-turmeric: #F5CB45;
-}
-
 html {
-  color-scheme: light;
-}
-html[data-theme="dark"] {
   color-scheme: dark;
-}
-/*
- * Transition theme tokens smoothly only WHILE the user toggles the theme.
- * The .theme-transitioning class is added by the toggle handler then removed
- * after ~250ms so we don't accidentally animate colors on other interactions.
- */
-.theme-transitioning,
-.theme-transitioning *,
-.theme-transitioning *::before,
-.theme-transitioning *::after {
-  transition:
-    background-color 220ms ease,
-    border-color 220ms ease,
-    color 220ms ease,
-    fill 220ms ease,
-    stroke 220ms ease !important;
 }
 
 /* Base resets */
@@ -500,17 +476,7 @@ html.js img.blur-up[data-loaded="true"] {
   line-height: 1.6;
   box-shadow: 0 0 0 1px var(--color-line);
 }
-/* Shiki dual themes (astro.config.mjs): pick the palette that matches the site theme. */
-.astro-code,
-.astro-code span {
-  color: var(--shiki-light);
-  background-color: var(--shiki-light-bg);
-}
-:root[data-theme="dark"] .astro-code,
-:root[data-theme="dark"] .astro-code span {
-  color: var(--shiki-dark);
-  background-color: var(--shiki-dark-bg);
-}
+/* Code blocks use Shiki's github-dark-default (astro.config.mjs), inlined. */
 .prose pre code {
   font-family: var(--font-mono);
 }

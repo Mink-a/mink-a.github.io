@@ -5,7 +5,7 @@ export interface StackItem {
   /**
    * Brand colour (simple-icons hex) the icon takes on hover. Omitted for
    * black or near-black marks (Next.js, Bun, Prisma, AWS, Vercel), which
-   * would vanish in dark mode; those go to ink instead.
+   * would vanish on the dark page; those go to ink instead.
    */
   color?: string;
   /**

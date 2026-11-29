@@ -106,8 +106,9 @@ const kind = (type: string) => type.split(" · ")[0];
     .pj-grid {grid-template-columns:repeat(2, minmax(0, 1fr));gap:48px 24px}
     /* Odd-sized groups lead with one full-width card, its cover contained, not cropped. */
     .pj-grid--odd > li:first-child {grid-column:1 / -1}
-    .pj-grid--odd > li:first-child .work__stage--media {aspect-ratio:2 / 1;background:#EEEEEB} /* the covers' own ground (light surface), in both themes */
-    .pj-grid--odd > li:first-child .work__stage--media > div {background-size:contain}
+    .pj-grid--odd > li:first-child .work__stage--media {aspect-ratio:2 / 1;background:var(--color-surface)} /* the covers' own ground */
+    /* The blur-up placeholder covers exactly the contained 16:10 cover in this 2:1 stage (1.6 / 2 = 80% wide), or its edges peek out beside the image. */
+    .pj-grid--odd > li:first-child .work__stage--media > div {background-size:80% 100%}
     .pj-grid--odd > li:first-child .work__stage--media img {object-fit:contain}
   }
 

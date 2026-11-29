@@ -72,7 +72,7 @@ const meshDots: [number, number][] = [[40, 18], [22, 28], [58, 28], [40, 42], [2
   .mu2[data-state="scan"] .mu2__line {opacity:1;animation:mu2-scan .7s ease-in-out infinite alternate}
   @keyframes mu2-scan {to {top:96px}}
   /* The tick grows from .5 (never from nothing) while it fades in. */
-  .mu2__ok {position:absolute;width:46px;height:46px;border-radius:50%;background:var(--color-thermos);color:#fff;display:grid;place-items:center;transform:scale(.5);opacity:0;transition:transform .35s var(--ease-pop),opacity .2s}
+  .mu2__ok {position:absolute;width:46px;height:46px;border-radius:50%;background:var(--color-thermos);color:var(--color-ground);display:grid;place-items:center;transform:scale(.5);opacity:0;transition:transform .35s var(--ease-pop),opacity .2s}
   .mu2[data-state="done"] .mu2__ok {transform:scale(1);opacity:1}
   .mu2__c {position:absolute;left:50%;top:50%;width:6px;height:11px;margin:-5px -3px;border-radius:2px;opacity:0}
   .mu2[data-state="done"] .mu2__c {animation:mu2-burst .9s var(--ease-out) forwards}

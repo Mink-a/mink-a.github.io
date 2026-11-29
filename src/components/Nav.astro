@@ -19,10 +19,6 @@ const items = [
     </div>
     <span class="nav__sep"></span>
     <button class="nav__ask" type="button" data-ask-open aria-controls="chat-panel" aria-expanded="false" aria-keyshortcuts="Meta+K Control+K">Ask Min <kbd aria-hidden="true"><Icon name="isx/command" width="11" height="11" /><span>K</span></kbd></button>
-    <button class="nav__theme" type="button" data-theme-toggle aria-label="Toggle color theme">
-      <Icon name="isx/moon" class="i-moon" width="16" height="16" aria-hidden="true" />
-      <Icon name="isx/sun" class="i-sun" width="16" height="16" aria-hidden="true" />
-    </button>
   </nav>
 </header>
 
@@ -57,14 +53,6 @@ const items = [
   .nav__ask:hover {background:var(--color-surface-2)}
   .nav__ask kbd {display:inline-flex;align-items:center;gap:2px;height:20px;padding:0 6px;border-radius:6px;background:var(--color-raised);color:var(--color-ink-muted);box-shadow:0 0 0 1px var(--color-line);font:600 11px/1 var(--font-sans)}
   .nav__ask kbd svg {flex:none}
-  .nav__theme {display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:var(--color-ink-muted);cursor:pointer;transition:transform .3s var(--ease-out),color .15s}
-  .nav__theme:hover {color:var(--color-ink)}
-  @media (hover:hover) and (pointer:fine) {
-    .nav__theme:hover {transform:rotate(-20deg)}
-  }
-  .nav__theme .i-sun {display:none}
-  :root[data-theme="dark"] .nav__theme .i-moon {display:none}
-  :root[data-theme="dark"] .nav__theme .i-sun {display:block}
   @media (max-width:480px) {
     .nav__ask kbd {display:none}
     .nav__ask {padding:0 12px}

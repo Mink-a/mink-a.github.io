@@ -212,7 +212,7 @@ export const resume: ResumeData = {
  */
 export const resumeCSS = `
 .resume-doc {
-  --accent: #d6311d;
+  --accent: #2b3a8f;
   --ink: #171717;
   --body: #4a4a46;
   --muted: #6c6c68;
