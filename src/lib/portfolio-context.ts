@@ -9,11 +9,11 @@ import { getCollection } from "astro:content";
 
 const techStack: [string, string][] = [
   ["Languages", "TypeScript, JavaScript, Python, PHP"],
-  ["Frontend", "React, Next.js, Astro, Vite, Tailwind CSS, shadcn/ui, Redux, TanStack Query / Router / Table, Zustand"],
-  ["Backend", "Node.js, Bun, Hono, NestJS, Next.js (RSC & Server Actions), Odoo (Python), WordPress (PHP)"],
-  ["Database & ORM", "PostgreSQL, OracleDB, MySQL, Redis, Supabase, Prisma"],
-  ["Auth & Payments", "NextAuth, JWT / RBAC, Stripe & Stripe Connect"],
-  ["Cloud & Tooling", "AWS (S3, Rekognition, SES/SNS/SQS, Lambda, Amplify), Vercel, DigitalOcean, Cloudflare, Docker, GitHub Actions, Turborepo, esbuild"],
+  ["Frontend", "React, Next.js, Astro, Vite, Tailwind CSS, shadcn/ui, React-Bootstrap, TanStack Query / Router / Table, React Router, Redux, Zustand, nuqs, Axios"],
+  ["Backend", "Node.js, Bun, NestJS, Hono, Next.js (RSC & Server Actions), Odoo (Python), WordPress (PHP), Zod, NextAuth, JWT / RBAC, Stripe & Stripe Connect"],
+  ["Data & AI", "PostgreSQL, MySQL, OracleDB, Redis, Supabase, Prisma, ChromaDB, LangChain, MediaPipe"],
+  ["Cloud", "AWS (S3, Rekognition, SES/SNS/SQS, Lambda, Amplify), Cloudflare, Vercel, DigitalOcean, GitHub Pages"],
+  ["DevOps & Build", "Docker, GitHub Actions, Turborepo, esbuild, PostCSS, Sharp, Satori, Pages CMS, Google Drive API"],
   ["Testing", "Vitest, Playwright, e2e (TesterArmy), Storybook"],
 ];
 

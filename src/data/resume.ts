@@ -144,18 +144,24 @@ export const resume: ResumeData = {
     {
       label: "Frontend",
       items:
-        "React, Next.js, Astro, Vite, Tailwind CSS, shadcn/ui, Redux, TanStack Query / Router / Table, Zustand",
+        "React, Next.js, Astro, Vite, Tailwind CSS, shadcn/ui, React-Bootstrap, TanStack Query / Router / Table, React Router, Redux, Zustand, nuqs, Axios",
     },
     {
       label: "Backend",
-      items: "Node.js, Bun, Hono, NestJS, Next.js (RSC & Server Actions), Odoo (Python), WordPress (PHP)",
-    },
-    { label: "Database & ORM", items: "PostgreSQL, OracleDB, MySQL, Redis, Supabase, Prisma" },
-    { label: "Auth & Payments", items: "NextAuth, JWT / RBAC, Stripe & Stripe Connect" },
-    {
-      label: "Cloud & Tooling",
       items:
-        "AWS (S3, Rekognition, SES/SNS/SQS, Lambda, Amplify), Vercel, DigitalOcean, Cloudflare, Docker, GitHub Actions, Turborepo, esbuild",
+        "Node.js, Bun, NestJS, Hono, Next.js (RSC & Server Actions), Odoo (Python), WordPress (PHP), Zod, NextAuth, JWT / RBAC, Stripe & Stripe Connect",
+    },
+    {
+      label: "Data & AI",
+      items: "PostgreSQL, MySQL, OracleDB, Redis, Supabase, Prisma, ChromaDB, LangChain, MediaPipe",
+    },
+    {
+      label: "Cloud",
+      items: "AWS (S3, Rekognition, SES/SNS/SQS, Lambda, Amplify), Cloudflare, Vercel, DigitalOcean, GitHub Pages",
+    },
+    {
+      label: "DevOps & Build",
+      items: "Docker, GitHub Actions, Turborepo, esbuild, PostCSS, Sharp, Satori, Pages CMS, Google Drive API",
     },
     { label: "Testing", items: "Vitest, Playwright, e2e (TesterArmy), Storybook" },
   ],
@@ -368,7 +374,7 @@ export const resumeCSS = `
 
 /**
  * Escapes text for HTML interpolation. The résumé is plain text, so this is a
- * no-op visually (`&` in "Database & ORM" becomes `&amp;`, which renders
+ * no-op visually (`&` in "Data & AI" becomes `&amp;`, which renders
  * identically).
  */
 const esc = (s: string): string =>
