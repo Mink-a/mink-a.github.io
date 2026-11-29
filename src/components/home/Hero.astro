@@ -1,5 +1,4 @@
 ---
-import Badge from "../Badge.astro";
 import Button from "../Button.astro";
 import OwlMark from "../OwlMark.astro";
 import Sticker from "../Sticker.astro";
@@ -20,7 +19,6 @@ import Sticker from "../Sticker.astro";
   <div class="hero__cta">
     <Button tone="accent" data-ask="" aria-controls="chat-panel">Ask about me</Button>
     <Button tone="ghost" href="/resume">Résumé</Button>
-    <span class="hero__badge"><Badge tone="live">Shipping at Meeeetup</Badge></span>
   </div>
   <span class="hero__stk"><Sticker /></span>
 </section>
@@ -38,7 +36,6 @@ import Sticker from "../Sticker.astro";
   .hero__p--before {margin-bottom:var(--spacing-8)}
   .hero__p a {color:var(--color-ink)}
   .hero__cta {display:flex;align-items:center;gap:10px;flex-wrap:wrap;animation:hero-in .5s var(--ease-out) .24s both;--rise:4px}
-  .hero__badge {margin-left:6px}
   .wavy {text-decoration:underline wavy var(--color-accent);text-decoration-thickness:1.5px;text-underline-offset:5px;text-decoration-skip-ink:none;transition:text-decoration-color .2s}
   .greet {position:relative;line-height:1;font-family:var(--font-myanmar-display);font-size:1.15em;color:var(--color-accent);cursor:help;outline:none}
   .greet__tip {position:absolute;left:50%;bottom:calc(100% + 6px);transform:translate(-50%,4px);white-space:nowrap;padding:5px 8px;border-radius:8px;background:var(--color-ink);color:var(--color-ground);font:500 11px/1 var(--font-mono);letter-spacing:0;opacity:0;pointer-events:none;transition:opacity .15s,transform .2s var(--ease-out)}
