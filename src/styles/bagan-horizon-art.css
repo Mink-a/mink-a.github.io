@@ -94,7 +94,26 @@
 .bh-c-flh{transform-origin:4.3px 8.2px;transform:rotate(-4deg)}
 .bh-c-flf{transform-origin:14.2px 9.5px;transform:rotate(6deg)}
 @media (prefers-reduced-motion:no-preference){
-.bh-c-scene{animation:bh-c-travel 144s linear -64s infinite}
+/* The scene is drawn at 1.6×, so it travels at 16 units/s (wheel and stride stay in step). */
+.bh-c-scene{animation:bh-c-travel 95.6s linear -43.1s infinite}
+/* Below 1280px the art is not scaled (1 unit = 1px) and the view is x 640 ± 50vw, so the cart loops across
+   just the visible part (140 + w units). Durations per width band keep it at 14–18 units/s, close to the
+   wheel's 16; the delay starts it mid-view. */
+@media (max-width:1279.98px){
+.bh-c-scene{animation-name:bh-c-travel-view;animation-duration:81s;animation-delay:-40.5s}
+}
+@media (max-width:1023.98px){
+.bh-c-scene{animation-duration:65s;animation-delay:-32.5s}
+}
+@media (max-width:767.98px){
+.bh-c-scene{animation-duration:52s;animation-delay:-26s}
+}
+@media (max-width:600px){
+.bh-c-scene{animation-duration:43s;animation-delay:-21.5s}
+}
+@media (max-width:480px){
+.bh-c-scene{animation-duration:34s;animation-delay:-17s}
+}
 .bh-c-spokes{animation:bh-c-spin 3.96s linear infinite}
 .bh-c-cart{animation:bh-c-cart 6s ease-in-out infinite}
 .bh-c-lantern{animation:bh-c-swing 1.6s ease-in-out infinite,bh-c-flick 2.3s ease-in-out infinite}
@@ -108,7 +127,8 @@
 .bh-c-nlh2,.bh-c-flf{animation-delay:-.6s}
 .bh-c-nlf2{animation-delay:-.3s}
 }
-@keyframes bh-c-travel{from{transform:translateX(-80px)}to{transform:translateX(1360px)}}
+@keyframes bh-c-travel{from{transform:translateX(-130px)}to{transform:translateX(1400px)}}
+@keyframes bh-c-travel-view{from{transform:translateX(calc(510px - 50vw))}to{transform:translateX(calc(650px + 50vw))}}
 @keyframes bh-c-spin{to{transform:rotate(360deg)}}
 @keyframes bh-c-cart{0%{transform:translateY(0px) rotate(-0.80deg)}10%{transform:translateY(0px) rotate(0.80deg)}20%{transform:translateY(0px) rotate(-0.80deg)}30%{transform:translateY(0px) rotate(0.80deg)}40%{transform:translateY(0px) rotate(-0.80deg)}50%{transform:translateY(0px) rotate(0.80deg)}60%{transform:translateY(0px) rotate(-0.80deg)}70%{transform:translateY(0px) rotate(0.80deg)}80%{transform:translateY(0px) rotate(-0.80deg)}85%{transform:translateY(0px) rotate(-0.00deg)}86.5%{transform:translateY(-0.4px) rotate(0.36deg)}90%{transform:translateY(-0.1px) rotate(0.80deg)}93%{transform:translateY(0px) rotate(0.47deg)}100%{transform:translateY(0px) rotate(-0.80deg)}}
 @keyframes bh-c-swing{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}

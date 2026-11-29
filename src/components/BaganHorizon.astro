@@ -34,8 +34,10 @@ const { my = "မြန်မာလိုလည်း ပြောလို့�
 
 <style is:global>
   @keyframes bhfloat{to{transform:translate(18px,-14px)}}
-  .bh {--bh-out:cubic-bezier(.2,.8,.2,1);position:relative;width:100%;height:350px;overflow:hidden;font-family:var(--font-sans)}
-  .bh__svg {position:absolute;left:0;right:0;bottom:0;width:100%;height:260px}
+  /* The art slices to the width (xMidYMax). Past 1440px the band grows with the width (260 × w / 1440),
+     so the top crop never exceeds the 29 units it has at 1440: balloons and moon stay whole on wide screens. */
+  .bh {--bh-art:max(260px, 18.056vw);--bh-out:cubic-bezier(.2,.8,.2,1);position:relative;width:100%;height:calc(90px + var(--bh-art));overflow:hidden;font-family:var(--font-sans)}
+  .bh__svg {position:absolute;left:0;right:0;bottom:0;width:100%;height:var(--bh-art)}
   /* Acheik (luntaya silk wave) hem along the top edge, outside the cropped art. Static. */
   .bh__hem {position:absolute;top:0;left:0;right:0;display:block;width:100%;height:8px}
   .bh__line {position:absolute;left:50%;top:16px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;margin:0;text-align:center;z-index:1;white-space:nowrap}
