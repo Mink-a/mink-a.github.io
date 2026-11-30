@@ -238,35 +238,34 @@ export const POST: APIRoute = async ({ request, locals }) => {
 
   // Wait for the first words before answering 200: a model or gateway failure
   // (e.g. an empty balance) used to stream an empty 200, a blank bubble.
+  // Failures arrive as `error` parts; a rejected read (e.g. an abort) counts the same.
   const parts = result.fullStream[Symbol.asyncIterator]();
-  let first: string | null = null;
-  while (first === null) {
-    const { done, value } = await parts.next();
-    if (done) break;
-    if (value.type === "error") {
-      console.error("chat model failed:", value.error);
-      break;
+  const nextText = async (): Promise<string | null> => {
+    for (;;) {
+      try {
+        const { done, value } = await parts.next();
+        if (done) return null;
+        if (value.type === "error") throw value.error;
+        if (value.type === "text-delta" && value.text) return value.text;
+      } catch (err) {
+        console.error("chat model failed:", err);
+        return null;
+      }
     }
-    if (value.type === "text-delta" && value.text) first = value.text;
-  }
+  };
+
+  const first = await nextText();
   if (first === null) return new Response("Ask Min is unavailable right now.", { status: 503 });
-  const firstText = first;
 
   const encoder = new TextEncoder();
   const body = new ReadableStream<Uint8Array>({
     start(controller) {
-      controller.enqueue(encoder.encode(firstText));
+      controller.enqueue(encoder.encode(first));
     },
     async pull(controller) {
-      for (;;) {
-        const { done, value } = await parts.next();
-        if (done) return controller.close();
-        if (value.type === "error") {
-          console.error("chat model failed mid-answer:", value.error);
-          return controller.close();
-        }
-        if (value.type === "text-delta" && value.text) return controller.enqueue(encoder.encode(value.text));
-      }
+      const text = await nextText();
+      if (text === null) controller.close();
+      else controller.enqueue(encoder.encode(text));
     },
     async cancel() {
       await parts.return?.();
