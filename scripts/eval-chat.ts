@@ -175,10 +175,10 @@ async function main() {
         const r = await evaluate(job).catch((err): Result => ({ ...job, answer: "", failures: [`error: ${err.message}`], notes: [], inputTokens: 0, outputTokens: 0, judgeTokens: 0, steps: 0, ms: 0 }));
         results.push(r);
         console.log(`${r.failures.length ? "✗" : "✓"} ${r.c.id}${runs > 1 ? ` #${r.run + 1}` : ""}  (${r.inputTokens} in / ${r.outputTokens} out, ${r.steps} step${r.steps === 1 ? "" : "s"}, ${(r.ms / 1000).toFixed(1)}s)`);
-        // Out of credit: every remaining call fails the same way, and the balance is shared with production.
-        if (r.failures.some((f) => /insufficient_balance|top up/i.test(f))) {
+        // Out of credit or a bad key: every remaining call fails the same way.
+        if (r.failures.some((f) => /insufficient_balance|top up|invalid api key|unauthorized/i.test(f))) {
           queue.length = 0;
-          console.log("! Gateway is out of credit; stopping.");
+          console.log("! Gateway refused the key or has no credit; stopping.");
         }
       }
     }),
