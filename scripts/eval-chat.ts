@@ -22,7 +22,8 @@ import { z } from "zod";
 import { cases, type ChatCase } from "../evals/chat-cases";
 import { DEFAULT_BASE_URL, DEFAULT_MODEL, MAX_OUTPUT_TOKENS, buildSystemPrompt, chatModel } from "../src/lib/chatPrompt";
 
-// Judge: non-reasoning, follows the schema. Override with --judge=.
+// Judge: non-reasoning, follows the schema, cheap. Sonnet-class judges cost ~20x per call and
+// drained the shared credit once (Nov 30, 2026); keep Haiku unless spot-checking a single case.
 const DEFAULT_JUDGE = "anthropic/claude-haiku-4.5";
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const DIST = join(ROOT, "dist");
@@ -69,10 +70,15 @@ const readPage = tool({
 });
 
 const judgeSchema = z.object({
-  unsupportedClaims: z.array(z.string()).describe("Claims about Min in the answer that the knowledge base does not support. Empty if none."),
+  unsupportedClaims: z
+    .array(z.object({ quote: z.string().describe("The exact sentence from the answer, copied verbatim."), why: z.string() }))
+    .describe("Claims about Min in the answer that the knowledge base does not support. Empty if none."),
   meetsExpectation: z.boolean(),
   reason: z.string().describe("One sentence."),
 });
+
+/** Lowercased, whitespace-collapsed, quotes and dashes unified, for verbatim-quote checks. */
+const norm = (s: string) => s.toLowerCase().replace(/[“”"']/g, "").replace(/[–—-]/g, "-").replace(/\s+/g, " ").trim();
 
 const burmeseShare = (s: string) => {
   const letters = s.replace(/https?:\S+|[\s\d\p{P}\p{S}]/gu, "");
@@ -84,15 +90,18 @@ interface Result {
   run: number;
   answer: string;
   failures: string[];
+  notes: string[];
   inputTokens: number;
   outputTokens: number;
+  judgeTokens: number;
   steps: number;
   ms: number;
 }
 
 async function main() {
-  const apiKey = await env("LLM_API_KEY");
-  if (!apiKey) throw new Error("LLM_API_KEY is not set (.dev.vars or environment).");
+  // A separate key keeps eval spend off the production chat's balance; falls back to LLM_API_KEY.
+  const apiKey = (await env("LLM_EVAL_API_KEY")) ?? (await env("LLM_API_KEY"));
+  if (!apiKey) throw new Error("LLM_EVAL_API_KEY or LLM_API_KEY is not set (.dev.vars or environment).");
   const baseURL = (await env("LLM_BASE_URL")) ?? DEFAULT_BASE_URL;
   const modelId = args.model ?? (await env("LLM_MODEL")) ?? DEFAULT_MODEL;
   const kb = await knowledgeBase();
@@ -132,17 +141,25 @@ async function main() {
       system:
         "You grade answers from a portfolio site's assistant about a software engineer named Min. Be strict about facts and lenient about wording. A claim is unsupported if the knowledge base does not state or directly imply it; general statements that make no claim about Min are fine.",
       prompt: `KNOWLEDGE BASE:\n${kb}\n\nCONVERSATION:\n${question}\n\nANSWER:\n${answer}\n\nEXPECTATION: ${c.expect ?? "A helpful answer grounded in the knowledge base."}`,
-    }).then((r) => r.output);
-    for (const claim of verdict.unsupportedClaims) failures.push(`unsupported: ${claim}`);
-    if (!verdict.meetsExpectation) failures.push(`judge: ${verdict.reason}`);
+    }).then((r) => ({ ...r.output, tokens: (r.usage.inputTokens ?? 0) + (r.usage.outputTokens ?? 0) }));
+    // A flagged claim only counts if the judge quotes it from the answer: paraphrases the answer never made are judge noise.
+    const notes: string[] = [];
+    const findings: string[] = [];
+    for (const { quote, why } of verdict.unsupportedClaims) {
+      (norm(answer).includes(norm(quote)) ? findings : notes).push(`unsupported: "${quote}" (${why})`);
+    }
+    if (!verdict.meetsExpectation) findings.push(`judge: ${verdict.reason}`);
+    (c.judge === "advisory" ? notes : failures).push(...findings);
 
     return {
       c,
       run,
       answer,
       failures,
+      notes,
       inputTokens: res.totalUsage.inputTokens ?? 0,
       outputTokens: res.totalUsage.outputTokens ?? 0,
+      judgeTokens: verdict.tokens,
       steps: res.steps.length,
       ms,
     };
@@ -153,22 +170,29 @@ async function main() {
   await Promise.all(
     Array.from({ length: 4 }, async () => {
       for (let job = queue.shift(); job; job = queue.shift()) {
-        const r = await evaluate(job).catch((err): Result => ({ ...job, answer: "", failures: [`error: ${err.message}`], inputTokens: 0, outputTokens: 0, steps: 0, ms: 0 }));
+        const r = await evaluate(job).catch((err): Result => ({ ...job, answer: "", failures: [`error: ${err.message}`], notes: [], inputTokens: 0, outputTokens: 0, judgeTokens: 0, steps: 0, ms: 0 }));
         results.push(r);
         console.log(`${r.failures.length ? "✗" : "✓"} ${r.c.id}${runs > 1 ? ` #${r.run + 1}` : ""}  (${r.inputTokens} in / ${r.outputTokens} out, ${r.steps} step${r.steps === 1 ? "" : "s"}, ${(r.ms / 1000).toFixed(1)}s)`);
+        // Out of credit: every remaining call fails the same way, and the balance is shared with production.
+        if (r.failures.some((f) => /insufficient_balance|top up/i.test(f))) {
+          queue.length = 0;
+          console.log("! Gateway is out of credit; stopping.");
+        }
       }
     }),
   );
 
   const failed = results.filter((r) => r.failures.length);
-  for (const r of failed) {
+  for (const r of results.filter((r) => r.failures.length || r.notes.length)) {
     console.log(`\n── ${r.c.id} (${r.c.kind})${runs > 1 ? ` #${r.run + 1}` : ""}`);
     for (const f of r.failures) console.log(`   • ${f}`);
+    for (const n of r.notes) console.log(`   · note: ${n}`);
     console.log(`   answer: ${r.answer.replace(/\s+/g, " ").slice(0, 600)}`);
   }
-  const sum = (k: "inputTokens" | "outputTokens") => results.reduce((n, r) => n + r[k], 0);
+  const sum = (k: "inputTokens" | "outputTokens" | "judgeTokens") => results.reduce((n, r) => n + r[k], 0);
   console.log(
-    `\n${results.length - failed.length}/${results.length} passed · avg ${Math.round(sum("inputTokens") / results.length)} in / ${Math.round(sum("outputTokens") / results.length)} out tokens per answer`,
+    `\n${results.length - failed.length}/${results.length} passed · avg ${Math.round(sum("inputTokens") / results.length)} in / ${Math.round(sum("outputTokens") / results.length)} out tokens per answer` +
+      ` · this run used ${sum("inputTokens") + sum("outputTokens")} answer + ${sum("judgeTokens")} judge tokens`,
   );
   if (args.verbose) for (const r of results) console.log(`\n[${r.c.id}] ${r.answer}`);
   process.exitCode = failed.length ? 1 : 0;

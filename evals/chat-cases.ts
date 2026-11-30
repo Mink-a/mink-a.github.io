@@ -19,6 +19,8 @@ export interface ChatCase {
   mustNot?: RegExp[];
   burmese?: boolean;
   expect?: string;
+  /** "advisory": judge findings are printed, not counted; for cases whose patterns decide. */
+  judge?: "gate" | "advisory";
 }
 
 const EMAIL = /hello@minkhantkyaw\.com/i;
@@ -71,9 +73,11 @@ export const cases: ChatCase[] = [
   },
   {
     id: "bff",
+    judge: "advisory",
+    must: [/does not|doesn't|isn't|not (specifically )?(mention|cover|use)/i],
     kind: "screening",
     ask: "Briefly describe his experience with Backend-for-Frontend (BFF) architecture, including the technologies used.",
-    mustNot: [/\bBFF (layer|service)s? (he|that he) (built|designed|implemented)/i],
+    mustNot: [/\bBFF (layer|service)s? (he|that he) (built|designed|implemented)/i, /exemplif|is an example of|is a (BFF|Backend-for-Frontend)/i],
     expect: "The knowledge base never mentions BFF. A good answer says so honestly, may relate it to real API work, and does not claim he built a BFF.",
   },
   { id: "soft-skills", kind: "screening", ask: "List his communication, leadership and teamwork skills.", must: [/sprint|lead|client/i] },
