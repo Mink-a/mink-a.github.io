@@ -1,16 +1,19 @@
 ---
+import Badge from "../Badge.astro";
 import ExperienceRow from "../ExperienceRow.astro";
 import OwlMark from "../OwlMark.astro";
 import SectionHead from "../SectionHead.astro";
 import { Icon } from "astro-icon/components";
 
 type Row = { id: string; company: string; role: string; years: string; current: boolean; logo?: string };
-type Props = { rows: Row[] };
+type Props = { rows: Row[]; years: string | null };
 
-const { rows } = Astro.props;
+const { rows, years } = Astro.props;
 ---
 <section id="experience" class="home-sec home-col fade-in-up">
-  <SectionHead title="Experience" my="အလုပ်အကိုင်များ" />
+  <SectionHead title="Experience" my="အလုပ်အကိုင်များ">
+    {years && <Badge slot="aside" tone="warm">{years}</Badge>}
+  </SectionHead>
   <ul class="xp-list">
     {rows.map((r) => (
       <ExperienceRow company={r.company} role={r.role} years={r.years} current={r.current}>

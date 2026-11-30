@@ -16,10 +16,12 @@ interface Props {
 }
 
 const { data } = Astro.props;
+/** Whole years since the first role started, for the hero and the Experience badge. */
+const years = data.span >= 1 ? (data.span === 1 ? "1+ year" : `${data.span}+ years`) : null;
 ---
-<Hero span={data.span} />
+<Hero years={years} />
 {data.work.length > 0 && <WorkSection items={data.work} total={data.total} />}
-{data.rows.length > 0 && <ExperienceSection rows={data.rows} />}
+{data.rows.length > 0 && <ExperienceSection rows={data.rows} years={years} />}
 <SkillsSection />
 {data.posts.length > 0 && <WritingSection posts={data.posts} />}
 

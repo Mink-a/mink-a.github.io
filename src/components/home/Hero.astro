@@ -3,10 +3,8 @@ import Button from "../Button.astro";
 import OwlMark from "../OwlMark.astro";
 import Sticker from "../Sticker.astro";
 
-/** Whole years since the first role started (pages/index.astro). */
-type Props = { span: number };
-const { span } = Astro.props;
-const years = span >= 1 ? (span === 1 ? "1+ year" : `${span}+ years`) : null;
+type Props = { years: string | null };
+const { years } = Astro.props;
 ---
 <section id="about" class="home-sec home-col hero">
   <div class="hero__id">
