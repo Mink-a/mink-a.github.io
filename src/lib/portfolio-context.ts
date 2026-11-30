@@ -69,14 +69,14 @@ export async function buildKnowledgeBase(baseOrigin: string): Promise<string> {
       ]
         .filter(Boolean)
         .join(", ");
-      return `- [${p.data.title}](${url(`/projects/${p.id}`)}): ${p.data.type} — ${p.data.description} (Tech: ${p.data.tech.join(", ")})${extra ? ` — ${extra}` : ""}`;
+      return `- [${p.data.title}](${url(`/projects/${p.id}/`)}): ${p.data.type} — ${p.data.description} (Tech: ${p.data.tech.join(", ")})${extra ? ` — ${extra}` : ""}`;
     })
     .join("\n");
 
   const writingLines = posts.length
     ? posts
         .map(
-          (p) => `- [${p.data.title}](${url(`/writing/${p.id}`)}): ${p.data.description}`,
+          (p) => `- [${p.data.title}](${url(`/writing/${p.id}/`)}): ${p.data.description}`,
         )
         .join("\n")
     : "- No published writing yet.";
@@ -94,12 +94,12 @@ The site is a statically generated Astro site, so the linked pages are HTML. Pri
 ## Key pages
 
 - [Home / About](${url("/")}): Bio, current and past roles, featured projects, and recent writing.
-- [Projects](${url("/projects")}): Full list of selected projects with descriptions and tech stacks.
-- [Writing](${url("/writing")}): Engineering notes and articles.
-- [Resume](${url("/resume")}): Condensed CV covering experience, selected projects, and contact details. Downloadable PDF: ${url("/Min-Khant-Kyaw-Resume.pdf")}
-- [Tech stack](${url("/stack")}): Languages, frameworks, and tools he works with.
-- [Privacy notice](${url("/privacy")}): What the site collects, including the AI chat assistant.
-- [Use policy](${url("/policy")}): Terms for using the site, its content, and the AI assistant.
+- [Projects](${url("/projects/")}): Full list of selected projects with descriptions and tech stacks.
+- [Writing](${url("/writing/")}): Engineering notes and articles.
+- [Resume](${url("/resume/")}): Condensed CV covering experience, selected projects, and contact details. Downloadable PDF: ${url("/Min-Khant-Kyaw-Resume.pdf")}
+- [Tech stack](${url("/stack/")}): Languages, frameworks, and tools he works with.
+- [Privacy notice](${url("/privacy/")}): What the site collects, including the AI chat assistant.
+- [Use policy](${url("/policy/")}): Terms for using the site, its content, and the AI assistant.
 
 ## What he brings
 

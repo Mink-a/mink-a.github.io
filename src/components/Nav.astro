@@ -4,8 +4,8 @@ import { Icon } from "astro-icon/components";
 const p = Astro.url.pathname.replace(/\/$/, "") || "/";
 const items = [
   { label: "Home", href: "/", active: p === "/" },
-  { label: "Projects", href: "/projects", active: p.startsWith("/projects") },
-  { label: "Writing", href: "/writing", active: p.startsWith("/writing") },
+  { label: "Projects", href: "/projects/", active: p.startsWith("/projects") },
+  { label: "Writing", href: "/writing/", active: p.startsWith("/writing") },
 ];
 ---
 <!-- Persisted across ClientRouter navigations so the active pill can slide from page to page (scripts/nav-pill.ts). -->

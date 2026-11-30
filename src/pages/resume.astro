@@ -10,7 +10,7 @@ const pdf = "/Min-Khant-Kyaw-Resume.pdf";
 ---
 <Base
   title="Resume — Min Khant Kyaw"
-  description="Resume of Min Khant Kyaw — full-stack software engineer."
+  description="Résumé of Min Khant Kyaw, full-stack TypeScript engineer in Yangon: Meeeetup, KBZ Bank and Myanmar Information Technology. One A4 page, as PDF and Markdown."
   markdown="/resume.md"
 >
   <Breadcrumb visible={false} items={[
@@ -41,7 +41,7 @@ const pdf = "/Min-Khant-Kyaw-Resume.pdf";
     <div class="resume-stage">
       <div class="resume-frame" data-resume-frame>
         <style is:inline id="resume-css" set:html={resumeCSS}></style>
-        <div class="resume-doc" data-resume-doc set:html={renderResumeBody()}></div>
+        <div class="resume-doc" data-resume-doc set:html={renderResumeBody(undefined, { embedded: true })}></div>
         <!-- Shown only while the page is scaled down to fit a phone: the PDF is the readable copy. -->
         <a class="resume-open" href={pdf} aria-label="Open the résumé PDF at full size"><span><Icon name="isx/maximize" width="13" height="13" aria-hidden="true" />Tap to open the PDF</span></a>
       </div>

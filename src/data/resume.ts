@@ -411,8 +411,13 @@ const icon = (name: keyof typeof ICONS, size = 11): string =>
 const contactIcon = (href: string): string =>
   icon(href.startsWith("mailto:") ? "mail" : href.includes("github.com") ? "github" : href.includes("linkedin.com") ? "linkedin" : "globe");
 
-/** Renders the résumé markup (the inner content of `.resume-doc`). */
-export function renderResumeBody(data: ResumeData = resume): string {
+/**
+ * Renders the résumé markup (the inner content of `.resume-doc`). `embedded`:
+ * the sheet sits inside a page with its own <h1> (/resume, the admin preview),
+ * so the name is not a heading there; the PDF keeps it as the <h1>.
+ */
+export function renderResumeBody(data: ResumeData = resume, opts: { embedded?: boolean } = {}): string {
+  const nameTag = opts.embedded ? "p" : "h1";
   const contact =
     data.contact.map((c) => `<li>${contactIcon(c.href)}<a href="${esc(c.href)}">${esc(c.label)}</a></li>`).join("") +
     `<li>${icon("mapPin")}<span>${esc(data.location)}</span></li>`;
@@ -461,7 +466,7 @@ export function renderResumeBody(data: ResumeData = resume): string {
   return `
     <header>
       <div>
-        <h1 class="name">${esc(data.name)}</h1>
+        <${nameTag} class="name">${esc(data.name)}</${nameTag}>
         <p class="subtitle">${esc(data.subtitle)}</p>
       </div>
       <ul class="contact">${contact}</ul>

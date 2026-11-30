@@ -14,7 +14,7 @@ const kind = (type: string) => type.split(" · ")[0];
 ---
 <Base
   title="Projects — Min Khant Kyaw"
-  description="Selected work and side projects by Min Khant Kyaw."
+  description="Case studies by Min Khant Kyaw: event and coworking platforms at Meeeetup, banking systems at KBZ Bank, Odoo work at MIT, freelance products and side projects."
   width="wide"
 >
   <Breadcrumb visible={false} items={[
@@ -50,7 +50,7 @@ const kind = (type: string) => type.split(" · ")[0];
               stage="media"
               clamp
               title={entry.data.title}
-              href={`/projects/${entry.id}`}
+              href={`/projects/${entry.id}/`}
               year={kind(entry.data.type)}
               blurb={entry.data.description}
               tech={entry.data.tech.slice(0, 4).join(" · ")}

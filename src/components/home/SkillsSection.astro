@@ -11,7 +11,7 @@ import { stack } from "../../data/stack";
 const total = stack.reduce((n, g) => n + g.items.length, 0);
 ---
 <section id="skills" class="home-sec home-col fade-in-up">
-  <SectionHead title="What I bring" my="ကျွမ်းကျင်မှုများ" meta={`All ${total} tools`} metaShort={`All ${total}`} href="/stack" />
+  <SectionHead title="What I bring" my="ကျွမ်းကျင်မှုများ" meta={`All ${total} tools`} metaShort={`All ${total}`} href="/stack/" />
   <ul class="skills">
     {capabilities.map((c, i) => <SkillRow name={c.name} proof={c.proof} href={c.href} tools={c.tools} style={`--i:${i}`} />)}
   </ul>

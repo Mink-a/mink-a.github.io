@@ -20,7 +20,7 @@ const LatestStage = latest ? latestStages[latest.id] : undefined;
 ---
 <Base
   title="Writing — Min Khant Kyaw"
-  description="Notes and articles on software engineering by Min Khant Kyaw."
+  description="Engineering notes by Min Khant Kyaw on building production web apps: architecture write-ups, AWS and Linux guides, and lessons from shipping, in English and Burmese."
   width="wide"
 >
   <Breadcrumb visible={false} items={[
@@ -43,7 +43,7 @@ const LatestStage = latest ? latestStages[latest.id] : undefined;
         level={2}
         title={latest.data.title}
         titleLang={burmeseLang(latest.data.title)}
-        href={`/writing/${latest.id}`}
+        href={`/writing/${latest.id}/`}
         year={day.format(latest.data.pubDate)}
         blurb={latest.data.description}
         blurbLang={burmeseLang(latest.data.description)}
@@ -70,7 +70,7 @@ const LatestStage = latest ? latestStages[latest.id] : undefined;
       <div class="posts">
         {posts.map((p) => (
           <PostItem
-            href={`/writing/${p.id}`}
+            href={`/writing/${p.id}/`}
             date={day.format(p.data.pubDate)}
             title={p.data.title}
             desc={p.data.description}

@@ -1,6 +1,13 @@
-# Crawl rules for this site are managed by Cloudflare (AI/bot controls), which
-# prepends its own "User-agent: *" group ahead of this file. Keep only the
-# sitemap here so the served robots.txt doesn't gain a duplicate group.
+# minkhantkyaw.com — every crawler is welcome, including search engines, AI
+# search and AI assistants. Content-Signal (https://contentsignals.org): use
+# for search, as AI input (answers, agents) and for AI training.
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
 Sitemap: https://minkhantkyaw.com/sitemap-index.xml
+
 # For AI agents: an index of every page as Markdown is at
 # https://minkhantkyaw.com/llms.txt (everything in one file: /llms-full.txt).

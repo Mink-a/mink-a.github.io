@@ -16,7 +16,7 @@ const workItems = work.flatMap((w) => {
     console.warn(`[home] work.ts lists "${w.id}", which is not in the projects collection; skipped.`);
     return [];
   }
-  return [{ ...w, title: entry.data.title, href: `/projects/${entry.id}` }];
+  return [{ ...w, title: entry.data.title, href: `/projects/${entry.id}/` }];
 });
 
 const year = (s: string) => Number(s.match(/\d{4}/)?.[0]);
@@ -35,36 +35,48 @@ const posts = (await getCollection("writing"))
   .filter((e) => !e.data.draft)
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3)
-  .map((e) => ({ title: e.data.title, href: `/writing/${e.id}`, date: dateFmt.format(e.data.pubDate) }));
+  .map((e) => ({ title: e.data.title, href: `/writing/${e.id}/`, date: dateFmt.format(e.data.pubDate) }));
 
 const data: HomeData = { work: workItems, total: projects.length, rows, span, posts };
 
 const description =
   "Min Khant Kyaw — full-stack software engineer in TypeScript, focused on frontend, API design, and system architecture. Selected projects, experience, and writing.";
 
+// Google's profile-page markup: the home page is about one person.
+const person = {
+  "@type": "Person",
+  "@id": "https://minkhantkyaw.com/#person",
+  name: "Min Khant Kyaw",
+  jobTitle: "Full-stack Software Engineer",
+  description,
+  url: "https://minkhantkyaw.com/",
+  image: "https://minkhantkyaw.com/og.png",
+  email: "mailto:hello@minkhantkyaw.com",
+  address: { "@type": "PostalAddress", addressLocality: "Yangon", addressCountry: "MM" },
+  knowsLanguage: ["en", "my"],
+  worksFor: { "@type": "Organization", name: "Meeeetup", url: "https://meeeetup.com" },
+  // Only finished studies; an in-progress degree is not an alumni relation.
+  alumniOf: resume.education.filter((e) => !e.date.includes("expected")).map((e) => ({ "@type": "EducationalOrganization", name: e.school })),
+  knowsAbout: stack.flatMap((g) => g.items.map((i) => i.name)),
+  sameAs: ["https://github.com/mink-a", "https://www.linkedin.com/in/min-khant-kyaw-56b05724b/", "https://t.me/mkhant"],
+};
+
 const schema = [
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "@id": "https://minkhantkyaw.com/#person",
-    name: "Min Khant Kyaw",
-    jobTitle: "Full-stack Software Engineer",
-    description,
-    url: "https://minkhantkyaw.com",
-    email: "mailto:hello@minkhantkyaw.com",
-    address: { "@type": "PostalAddress", addressLocality: "Yangon", addressCountry: "MM" },
-    knowsLanguage: ["en", "my"],
-    worksFor: { "@type": "Organization", name: "Meeeetup", url: "https://meeeetup.com" },
-    // Only finished studies; an in-progress degree is not an alumni relation.
-    alumniOf: resume.education.filter((e) => !e.date.includes("expected")).map((e) => ({ "@type": "EducationalOrganization", name: e.school })),
-    knowsAbout: stack.flatMap((g) => g.items.map((i) => i.name)),
-    sameAs: ["https://github.com/mink-a", "https://www.linkedin.com/in/min-khant-kyaw-56b05724b/", "https://t.me/mkhant"],
+    "@type": "ProfilePage",
+    "@id": "https://minkhantkyaw.com/#profile",
+    url: "https://minkhantkyaw.com/",
+    name: "Min Khant Kyaw — Full-stack Software Engineer",
+    dateModified: new Date().toISOString(),
+    mainEntity: person,
   },
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": "https://minkhantkyaw.com/#website",
     name: "Min Khant Kyaw",
-    url: "https://minkhantkyaw.com",
+    url: "https://minkhantkyaw.com/",
     author: { "@id": "https://minkhantkyaw.com/#person" },
   },
 ];

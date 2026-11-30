@@ -21,7 +21,7 @@ export default function ResumeVariants() {
     if (!sheet) return;
     // Written here, not via dangerouslySetInnerHTML: React would re-apply that
     // markup on the next render and wipe the fitter's per-column overrides.
-    sheet.innerHTML = renderResumeBody(variant.data);
+    sheet.innerHTML = renderResumeBody(variant.data, { embedded: true });
     let live = true;
     setFill("");
     void fitResumeDocument(new URL("/fonts/", location.href).href, sheet).then(

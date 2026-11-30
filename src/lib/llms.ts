@@ -125,11 +125,11 @@ ${postLines}
 ## Optional
 
 - [Home](${url("/")}): the portfolio home page (HTML).
-- [All projects](${url("/projects")}): projects grouped by employer (HTML).
-- [Tech stack](${url("/stack")}): every tool he has shipped with (HTML).
+- [All projects](${url("/projects/")}): projects grouped by employer (HTML).
+- [Tech stack](${url("/stack/")}): every tool he has shipped with (HTML).
 - [RSS](${url("/rss.xml")}): new writing.
 - [Sitemap](${url("/sitemap-index.xml")}): every indexable page.
-- [Privacy](${url("/privacy")}) and [use policy](${url("/policy")}), including the AI assistant on the site.
+- [Privacy](${url("/privacy/")}) and [use policy](${url("/policy/")}), including the AI assistant on the site.
 `;
 }
 

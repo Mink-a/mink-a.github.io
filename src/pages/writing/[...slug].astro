@@ -63,7 +63,7 @@ const schema = {
   <div class="page-col">
     <Breadcrumb items={[
       { label: "Home", href: "/" },
-      { label: "Writing", href: "/writing" },
+      { label: "Writing", href: "/writing/" },
       { label: post.data.title, lang: burmeseLang(post.data.title) },
     ]} />
   </div>
@@ -94,7 +94,7 @@ const schema = {
   <TickRail sections={sections} />
 
   <p class="post-more page-col">
-    <a href="/writing">More writing <Icon name="isx/arrow-right" width="13" height="13" aria-hidden="true" /></a>
+    <a href="/writing/">More writing <Icon name="isx/arrow-right" width="13" height="13" aria-hidden="true" /></a>
   </p>
 </Base>
 

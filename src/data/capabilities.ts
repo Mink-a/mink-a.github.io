@@ -17,31 +17,31 @@ export const capabilities: Capability[] = [
   {
     name: "Frontend",
     proof: "An Excel-upload payroll review at KBZ Bank: a Zod-validated, editable, virtualized table.",
-    href: "/projects/07-kbz-payroll-h2h",
+    href: "/projects/07-kbz-payroll-h2h/",
     tools: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
   },
   {
     name: "Backend & APIs",
     proof: "Two production products on one multi-tenant engine at Meeeetup, split by configuration, not forks.",
-    href: "/projects/01-event-recognition",
+    href: "/projects/01-event-recognition/",
     tools: ["Node.js", "NestJS", "Next.js server actions", "Zod"],
   },
   {
     name: "Data",
     proof: "A ~40-model Prisma schema on Postgres at Meeeetup; row-level security as the trust boundary in CoBudget.",
-    href: "/projects/04-cobudget",
+    href: "/projects/04-cobudget/",
     tools: ["PostgreSQL", "Prisma", "OracleDB", "Supabase"],
   },
   {
     name: "Cloud & DevOps",
     proof: "Email off the request path through SQS, Lambda and SES; face matching on Rekognition behind a browser-side gate.",
-    href: "/projects/02-coworking-platform",
+    href: "/projects/02-coworking-platform/",
     tools: ["AWS", "Cloudflare", "Docker", "GitHub Actions"],
   },
   {
     name: "AI & LLMs",
     proof: "A hackathon-winning RAG document manager on a local LLM, and Ask Min, the assistant on this site.",
-    href: "/projects/14-ai-document-management",
+    href: "/projects/14-ai-document-management/",
     tools: ["LangChain", "ChromaDB", "MediaPipe", "AI SDK"],
   },
   {
@@ -57,13 +57,13 @@ export const capabilities: Capability[] = [
   {
     name: "Delivery & leadership",
     proof: "I plan sprints, estimate and break down work, lead projects and scope features with clients. At KBZ I took over the cash system mid-build from a senior engineer.",
-    href: "/projects/03-kbz-cash-management",
+    href: "/projects/03-kbz-cash-management/",
     tools: ["Jira", "GitHub Projects", "Notion", "Obsidian"],
   },
   {
     name: "Communication",
     proof: "I turn technical trade-offs into decisions clients can make easily, and I write guides in English and Burmese.",
-    href: "/writing",
+    href: "/writing/",
     tools: ["English (professional)", "Burmese (native)"],
   },
 ];

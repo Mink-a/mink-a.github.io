@@ -1,8 +1,6 @@
 import { generateText } from "ai";
 import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
-
-export const DEFAULT_BASE_URL = "https://api.sargalay.com/v1";
-export const DEFAULT_MODEL = "google/gemini-3.1-flash-lite-preview";
+import { DEFAULT_BASE_URL, DEFAULT_MODEL } from "./chatPrompt";
 
 // Each LLM call covers up to this many characters of source fragments.
 // Smaller batches keep the model from miscounting array elements; residual
@@ -100,7 +98,7 @@ export async function translateItems(opts: {
   const targetName = languageName(target);
   const system = systemPrompt(targetName, kind);
   const model = createOpenAICompatible({
-    name: "sargalay",
+    name: "openrouter",
     baseURL: env.LLM_BASE_URL ?? DEFAULT_BASE_URL,
     apiKey: env.LLM_API_KEY ?? "",
   }).chatModel(env.LLM_MODEL ?? DEFAULT_MODEL);
