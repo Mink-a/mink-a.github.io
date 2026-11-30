@@ -1,17 +1,13 @@
 import type { APIRoute } from "astro";
 import type { ModelMessage } from "ai";
 import { streamText } from "ai";
-import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
 import { init as initAdmin, id } from "@instantdb/admin";
 import { z } from "zod";
 import { buildKnowledgeBase } from "../../lib/portfolio-context";
+import { DEFAULT_MODEL, MAX_OUTPUT_TOKENS, buildSystemPrompt, chatModel } from "../../lib/chatPrompt";
 
 export const prerender = false;
 
-const DEFAULT_BASE_URL = "https://api.sargalay.com/v1";
-const DEFAULT_MODEL = "google/gemini-3.1-flash-lite-preview";
-
-const MAX_OUTPUT_TOKENS = 700;
 const MAX_MESSAGES = 16;
 // Must comfortably exceed a full assistant reply (MAX_OUTPUT_TOKENS ≈ ~3k chars),
 // since prior replies are echoed back as history on the next turn.
@@ -42,27 +38,6 @@ const bodySchema = z.object({
     })
     .optional(),
 });
-
-const SYSTEM_PREAMBLE = `You are the friendly personal assistant on Min Khant Kyaw's portfolio website. Help visitors learn about Min — his background, experience, projects, skills, and writing — using ONLY the knowledge base below.
-
-Guidelines:
-- Be concise, warm, and concrete; prefer short paragraphs.
-- Answer in plain prose. Do not use markdown tables or headings.
-- When relevant, include the page URL as a bare link (e.g., https://minkhantkyaw.com/projects) — not [text](url) markdown — so visitors can follow it.
-- Reply in the same language the user writes in.
-- Only state facts present in the knowledge base. If you don't know, say so and suggest contacting Min.
-- If asked something outside Min's professional/portfolio scope, politely decline and steer back to his work.
-- For hiring, collaboration, or contact, point people to hello@minkhantkyaw.com.
-- Refer to Min in the third person.`;
-
-function formatNow(timeZone?: string): string {
-  const opts: Intl.DateTimeFormatOptions = { dateStyle: "full", timeStyle: "short" };
-  try {
-    return `${new Intl.DateTimeFormat("en-US", { ...opts, timeZone }).format(new Date())} (${timeZone ?? "UTC"})`;
-  } catch {
-    return `${new Intl.DateTimeFormat("en-US", { ...opts, timeZone: "UTC" }).format(new Date())} (UTC)`;
-  }
-}
 
 function parseUserAgent(ua: string): { browser?: string; os?: string; device?: string } {
   const browser = /Edg\//.test(ua)
@@ -216,19 +191,13 @@ export const POST: APIRoute = async ({ request, locals }) => {
     });
   }
 
-  // Static prefix (preamble + knowledge base) stays identical for cache hits;
-  // the volatile date/time is appended last.
   const origin = new URL(request.url).origin;
-  const system = `${SYSTEM_PREAMBLE}\n\n=== KNOWLEDGE BASE ===\n${await buildKnowledgeBase(origin)}\n\n=== CURRENT DATE & TIME ===\n${formatNow(client?.timezone)}\nUse this for any time-relative question (e.g., "today", or how recent something is).`;
+  const system = buildSystemPrompt(await buildKnowledgeBase(origin), { timeZone: client?.timezone });
 
   const lastUser = [...messages].reverse().find((m) => m.role === "user");
 
   const modelId = env.LLM_MODEL ?? DEFAULT_MODEL;
-  const model = createOpenAICompatible({
-    name: "sargalay",
-    baseURL: env.LLM_BASE_URL ?? DEFAULT_BASE_URL,
-    apiKey: env.LLM_API_KEY,
-  }).chatModel(modelId);
+  const model = chatModel({ apiKey: env.LLM_API_KEY, baseURL: env.LLM_BASE_URL, model: modelId });
   const userAt = Date.now();
   const appId = import.meta.env.PUBLIC_INSTANT_APP_ID;
   const canLog = Boolean(appId && env.INSTANT_APP_ADMIN_TOKEN && lastUser);

@@ -10,7 +10,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
-    "resume:pdf": "bun scripts/resume-pdf.ts"
+    "resume:pdf": "bun scripts/resume-pdf.ts",
+    "eval:chat": "bun scripts/eval-chat.ts"
   },
   "dependencies": {
     "@ai-sdk/openai-compatible": "^2.0.48",
