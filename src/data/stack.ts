@@ -127,12 +127,3 @@ export const stack: StackCategory[] = [
     ],
   },
 ];
-
-/** Home shows only these daily drivers, each with how many projects use it; the rest are on /stack. */
-const CORE = ["TypeScript", "React", "Next.js", "NestJS", "PostgreSQL", "Prisma", "Tailwind CSS", "Zod"];
-
-export const core: StackItem[] = CORE.map((name) => {
-  const item = stack.flatMap((g) => g.items).find((i) => i.name === name);
-  if (!item) throw new Error(`core stack names "${name}", which is not in the stack`);
-  return item;
-});

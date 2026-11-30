@@ -1,0 +1,28 @@
+---
+/**
+ * Home's "What I bring": each capability with its proof and a short tools
+ * line (src/data/capabilities.ts), linking to every tool on /stack.
+ */
+import SectionHead from "../SectionHead.astro";
+import SkillRow from "../SkillRow.astro";
+import { capabilities } from "../../data/capabilities";
+import { stack } from "../../data/stack";
+
+const total = stack.reduce((n, g) => n + g.items.length, 0);
+---
+<section id="skills" class="home-sec home-col fade-in-up">
+  <SectionHead title="What I bring" my="ကျွမ်းကျင်မှုများ" meta={`All ${total} tools`} metaShort={`All ${total}`} href="/stack" />
+  <ul class="skills">
+    {capabilities.map((c, i) => <SkillRow name={c.name} proof={c.proof} href={c.href} tools={c.tools} style={`--i:${i}`} />)}
+  </ul>
+</section>
+
+<style is:global>
+  .skills {margin:0;padding:0;list-style:none;border-top:1px solid var(--color-line)}
+  /* Entrance: rows follow the section's fade, 40ms apart. */
+  html.js .fade-in-up .skill {opacity:0;transform:translateY(8px);transition:opacity 400ms var(--ease-out),transform 400ms var(--ease-out);transition-delay:calc(var(--i) * 40ms)}
+  html.js .fade-in-up.is-visible .skill {opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce) {
+    html.js .fade-in-up .skill {opacity:1;transform:none;transition:none}
+  }
+</style>

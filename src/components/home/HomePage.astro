@@ -7,7 +7,7 @@
 import Hero from "./Hero.astro";
 import WorkSection from "./WorkSection.astro";
 import ExperienceSection from "./ExperienceSection.astro";
-import StackSection from "./StackSection.astro";
+import SkillsSection from "./SkillsSection.astro";
 import WritingSection from "./WritingSection.astro";
 import type { HomeData } from "../../data/home-fixtures";
 
@@ -20,7 +20,7 @@ const { data } = Astro.props;
 <Hero span={data.span} />
 {data.work.length > 0 && <WorkSection items={data.work} total={data.total} />}
 {data.rows.length > 0 && <ExperienceSection rows={data.rows} />}
-<StackSection />
+<SkillsSection />
 {data.posts.length > 0 && <WritingSection posts={data.posts} />}
 
 <script>

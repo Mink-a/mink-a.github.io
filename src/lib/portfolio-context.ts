@@ -1,4 +1,5 @@
 import { getCollection } from "astro:content";
+import { capabilities } from "../data/capabilities";
 
 /**
  * Portfolio content as one full, link-rich markdown doc — `buildKnowledgeBase(origin)`.
@@ -18,6 +19,12 @@ const techStack: [string, string][] = [
 ];
 
 const techLines = techStack.map(([k, v]) => `- **${k}:** ${v}`).join("\n");
+
+/** Capability lines with absolute links to the pages that back them. */
+const capabilityLines = (url: (path: string) => string) =>
+  capabilities
+    .map((c) => `- **${c.name}:** ${c.href ? `[${c.proof}](${url(c.href)})` : c.proof} (${c.tools.join(", ")})`)
+    .join("\n");
 
 async function loadCollections() {
   const experience = (await getCollection("experience")).sort(
@@ -89,6 +96,10 @@ The site is a statically generated Astro site, so the linked pages are HTML. Pri
 - [Tech stack](${url("/stack")}): Languages, frameworks, and tools he works with.
 - [Privacy notice](${url("/privacy")}): What the site collects, including the AI chat assistant.
 - [Use policy](${url("/policy")}): Terms for using the site, its content, and the AI assistant.
+
+## What he brings
+
+${capabilityLines(url)}
 
 ## Tech stack
 

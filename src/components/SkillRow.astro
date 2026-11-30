@@ -1,0 +1,46 @@
+---
+/**
+ * One capability in "What I bring" (Doop SkillRow): the name, one line of
+ * proof (a link when a page backs it) and a short mono tools line.
+ */
+import { Icon } from "astro-icon/components";
+
+interface Props {
+  name: string;
+  proof: string;
+  /** Site path that backs the proof. */
+  href?: string;
+  tools: string[];
+  /** e.g. the entrance stagger index, `--i:2` */
+  style?: string;
+}
+
+const { name, proof, href, tools, style } = Astro.props;
+---
+<li class="skill" style={style}>
+  <h3 class="skill__n">{name}</h3>
+  <p class="skill__p">
+    {href ? (
+      <a href={href}>{proof}<Icon name="isx/arrow-right" width="12" height="12" aria-hidden="true" /></a>
+    ) : proof}
+  </p>
+  <p class="skill__t">{tools.join(" · ")}</p>
+</li>
+
+<style is:global>
+  .skill {display:grid;grid-template-columns:168px minmax(0,1fr);column-gap:20px;padding:14px 0;border-bottom:1px solid var(--color-line)}
+  .skill__n {grid-row:span 2;margin:0;font:600 var(--text-sm)/1.5 var(--font-sans);color:var(--color-ink)}
+  .skill__p {margin:0;font-size:var(--text-sm);line-height:1.5;color:var(--color-ink-muted)}
+  .skill__p a {color:inherit;text-decoration:underline;text-decoration-color:var(--color-line);text-underline-offset:3px;transition:color .15s,text-decoration-color .15s}
+  .skill__p svg {display:inline;margin-left:4px;vertical-align:-1px;transition:transform .2s var(--ease-out)}
+  .skill__p a:focus-visible {outline:2px solid var(--color-accent);outline-offset:2px;border-radius:4px}
+  .skill__t {margin:6px 0 0;font:500 var(--text-xs)/1.5 var(--font-mono);color:var(--color-ink-faint)}
+  @media (hover:hover) and (pointer:fine) {
+    .skill__p a:hover {color:var(--color-ink);text-decoration-color:var(--color-ink-faint)}
+    .skill__p a:hover svg {transform:translateX(3px)}
+  }
+  @media (max-width:639.98px) {
+    .skill {grid-template-columns:minmax(0,1fr)}
+    .skill__n {grid-row:auto;margin-bottom:4px}
+  }
+</style>

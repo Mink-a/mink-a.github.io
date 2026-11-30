@@ -14,13 +14,11 @@ interface Props {
   /** Brand colour for the hover state. */
   color?: string;
   motion?: "tilt" | "spin" | "hop";
-  /** `span` when the pill sits inside some other list item. */
-  tag?: "li" | "span";
 }
 
-const { name, icon, color, motion = "tilt", tag: Tag = "li" } = Astro.props;
+const { name, icon, color, motion = "tilt" } = Astro.props;
 ---
-<Tag class="tech" data-motion={motion} style={color ? `--brand:${color}` : undefined}><Icon name={icon} width="14" height="14" aria-hidden="true" /><span>{name}</span></Tag>
+<li class="tech" data-motion={motion} style={color ? `--brand:${color}` : undefined}><Icon name={icon} width="14" height="14" aria-hidden="true" /><span>{name}</span></li>
 
 <style is:global>
   .tech {display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px 0 10px;border-radius:var(--radius-pill);background:var(--color-raised);box-shadow:0 0 0 1px var(--color-line);font:500 13px/1 var(--font-sans);color:var(--color-ink);white-space:nowrap;transition:box-shadow 150ms var(--ease-out),background-color 150ms var(--ease-out)}
