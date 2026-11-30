@@ -22,9 +22,10 @@ import { z } from "zod";
 import { cases, type ChatCase } from "../evals/chat-cases";
 import { DEFAULT_BASE_URL, DEFAULT_MODEL, MAX_OUTPUT_TOKENS, buildSystemPrompt, chatModel } from "../src/lib/chatPrompt";
 
-// Judge: non-reasoning, follows the schema, cheap. Sonnet-class judges cost ~20x per call and
-// drained the shared credit once (Nov 30, 2026); keep Haiku unless spot-checking a single case.
-const DEFAULT_JUDGE = "anthropic/claude-haiku-4.5";
+// Judge: a different, stronger tier than the chat model, and no Anthropic models (Min's call).
+// Not benchmarked yet: the gateway had no credit when it was chosen. Pro-class judges cost far
+// more per call and drained the shared credit once (Nov 30, 2026); spot-check with --judge= only.
+const DEFAULT_JUDGE = "google/gemini-3-flash-preview";
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const DIST = join(ROOT, "dist");
 
@@ -136,7 +137,8 @@ async function main() {
     const verdict = await generateText({
       model: judge,
       maxRetries: 1,
-      maxOutputTokens: 1500,
+      // Generous: a reasoning judge spends part of this on thinking before the JSON.
+      maxOutputTokens: 4000,
       output: Output.object({ schema: judgeSchema }),
       system:
         "You grade answers from a portfolio site's assistant about a software engineer named Min. Be strict about facts and lenient about wording. A claim is unsupported if the knowledge base does not state or directly imply it; general statements that make no claim about Min are fine.",
