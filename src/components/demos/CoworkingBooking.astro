@@ -20,7 +20,7 @@ const slots: { t: string; state?: "taken" | "on" }[] = [
 </div>
 
 <style is:global>
-  .cw {width:300px;padding:16px;border-radius:var(--radius-md);background:var(--color-raised);box-shadow:0 0 0 1px var(--color-line),0 18px 40px -24px rgba(0,0,0,.35)}
+  .cw {width:300px;padding:16px;border-radius:var(--radius-md);background:var(--color-raised);box-shadow:var(--shadow-raised)}
   .cw__h {display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
   .cw__t {font-size:13px;font-weight:600}
   .cw__s {font:500 11px/1 var(--font-mono);color:var(--color-ink-faint)}
@@ -31,7 +31,8 @@ const slots: { t: string; state?: "taken" | "on" }[] = [
   @media (hover:hover) and (pointer:fine) {
     .slot:hover:not(:disabled):not([data-state="on"]) {background:var(--color-surface-2);color:var(--color-ink)}
   }
-  .slot[data-state="on"] {background:var(--color-accent);color:var(--color-on-accent)}
+  /* Selected reads as "booked": thermos, the gate's colour, not the CTA gold. */
+  .slot[data-state="on"] {background:var(--color-thermos);color:var(--color-ground)}
   .slot[data-state="taken"] {background:repeating-linear-gradient(-45deg,var(--color-surface),var(--color-surface) 4px,var(--color-surface-2) 4px,var(--color-surface-2) 8px);color:var(--color-ink-faint);cursor:not-allowed;text-decoration:line-through}
   .cw__gate {display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--color-line);font-size:12px;color:var(--color-ink-muted)}
   .cw__gate b {color:var(--color-ink);font-weight:600}

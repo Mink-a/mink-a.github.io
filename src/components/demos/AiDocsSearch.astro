@@ -20,7 +20,7 @@ import { Icon } from "astro-icon/components";
   .ai__typed {overflow:hidden;white-space:nowrap;border-right:1.5px solid var(--color-accent);animation:ai-type 4.8s steps(38) -3.6s infinite,ai-caret .7s step-end infinite;width:38ch;max-width:100%}
   @keyframes ai-type {0% {width:0}40%,100% {width:38ch}}
   @keyframes ai-caret {50% {border-color:transparent}}
-  .ai__a {margin-top:10px;padding:14px;border-radius:var(--radius-md);background:var(--color-raised);box-shadow:0 0 0 1px var(--color-line),0 18px 40px -24px rgba(0,0,0,.35);animation:ai-rise 4.8s ease -3.6s infinite}
+  .ai__a {margin-top:10px;padding:14px;border-radius:var(--radius-md);background:var(--color-raised);box-shadow:var(--shadow-raised);animation:ai-rise 4.8s ease -3.6s infinite}
   @keyframes ai-rise {0%,42% {opacity:0;transform:translateY(6px)}52%,100% {opacity:1;transform:none}}
   .ai__p {margin:0;font-size:12.5px;line-height:1.55;color:var(--color-ink-muted)}
   .ai__p b {color:var(--color-ink);font-weight:600}

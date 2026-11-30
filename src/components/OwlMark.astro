@@ -8,7 +8,7 @@
  */
 interface Props {
   size?: "sm" | "md" | "lg" | "xl";
-  mode?: "auto" | "day" | "night" | "sleep";
+  mode?: "auto" | "night" | "sleep";
   interactive?: boolean;
   decorative?: boolean;
 }
@@ -64,7 +64,7 @@ const hidden = interactive || decorative;
   .owlm[data-size="sm"] .owlm__svg {width:18px;height:18px}
   .owlm[data-size="lg"] .owlm__svg {width:56px;height:56px}
   .owlm[data-size="xl"] .owlm__svg {width:200px;height:200px}
-  /* Night eyes: cream eyes, indigo pupils with a glint; auto and night widen the pupils, day keeps them small. */
+  /* Night eyes (the site is dark only): cream eyes, indigo pupils with a glint, widened in auto and night. */
   .owlm__eye {fill:color-mix(in srgb,var(--color-milktea) 55%,#fff);transition:fill .4s}
   .owlm__pupil {fill:var(--color-ground);transform-box:fill-box;transform-origin:center;transition:transform .45s var(--ease-pop)}
   .owlm__glint {fill:var(--color-ink);opacity:0;transition:opacity .3s}

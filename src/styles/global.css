@@ -102,6 +102,8 @@
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-pop: cubic-bezier(0.2, 0.8, 0.2, 1.5);
+  /* Raised UI on a stage: on dark, depth reads from a 1px top highlight, a hairline ring and a soft drop. */
+  --shadow-raised: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 0 0 1px var(--color-line), 0 18px 40px -24px rgba(0, 0, 0, 0.35);
 }
 html {
   color-scheme: dark;
