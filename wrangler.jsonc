@@ -13,7 +13,7 @@
   // BUILD time by Vite, so it must be a build env var (see deploy workflow).
   "vars": {
     "LLM_MODEL": "google/gemini-3.1-flash-lite-preview",
-    "LLM_BASE_URL": "https://api.sargalay.com/v1"
+    "LLM_BASE_URL": "https://openrouter.ai/api/v1"
   },
 
   // KV namespaces (created via `wrangler kv namespace create`).

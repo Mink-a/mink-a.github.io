@@ -7,7 +7,7 @@ import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
  * the harness runs under plain bun.
  */
 
-export const DEFAULT_BASE_URL = "https://api.sargalay.com/v1";
+export const DEFAULT_BASE_URL = "https://openrouter.ai/api/v1";
 export const DEFAULT_MODEL = "google/gemini-3.1-flash-lite-preview";
 export const MAX_OUTPUT_TOKENS = 700;
 
@@ -44,7 +44,7 @@ export function buildSystemPrompt(knowledgeBase: string, opts: { timeZone?: stri
 
 export function chatModel(opts: { apiKey: string; baseURL?: string; model?: string }) {
   return createOpenAICompatible({
-    name: "sargalay",
+    name: "openrouter",
     baseURL: opts.baseURL ?? DEFAULT_BASE_URL,
     apiKey: opts.apiKey,
   }).chatModel(opts.model ?? DEFAULT_MODEL);
