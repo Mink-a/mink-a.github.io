@@ -5,6 +5,7 @@ import DevDataToggle from "../components/home/DevDataToggle.astro";
 import { getCollection } from "astro:content";
 import { work } from "../data/work";
 import { stack } from "../data/stack";
+import { resume } from "../data/resume";
 import type { HomeData } from "../data/home-fixtures";
 
 const projects = await getCollection("projects");
@@ -45,19 +46,25 @@ const schema = [
   {
     "@context": "https://schema.org",
     "@type": "Person",
+    "@id": "https://minkhantkyaw.com/#person",
     name: "Min Khant Kyaw",
     jobTitle: "Full-stack Software Engineer",
+    description,
     url: "https://minkhantkyaw.com",
     email: "mailto:hello@minkhantkyaw.com",
+    address: { "@type": "PostalAddress", addressLocality: "Yangon", addressCountry: "MM" },
+    knowsLanguage: ["en", "my"],
     worksFor: { "@type": "Organization", name: "Meeeetup", url: "https://meeeetup.com" },
+    alumniOf: resume.education.map((e) => ({ "@type": "EducationalOrganization", name: e.school })),
     knowsAbout: stack.flatMap((g) => g.items.map((i) => i.name)),
-    sameAs: ["https://github.com/mink-a", "https://www.linkedin.com/in/min-khant-kyaw-56b05724b/"],
+    sameAs: ["https://github.com/mink-a", "https://www.linkedin.com/in/min-khant-kyaw-56b05724b/", "https://t.me/mkhant"],
   },
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Min Khant Kyaw",
     url: "https://minkhantkyaw.com",
+    author: { "@id": "https://minkhantkyaw.com/#person" },
   },
 ];
 ---

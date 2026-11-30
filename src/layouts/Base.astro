@@ -15,6 +15,8 @@ interface Props {
   publishedTime?: string;
   tags?: string[];
   schema?: Record<string, unknown> | Record<string, unknown>[];
+  /** Path of this page's Markdown version, announced to AI agents. */
+  markdown?: string;
   /** Content column: 640px (`page`), 880px (`wide`, inner pages), or `full` (Home: each section sets its own width). */
   width?: "page" | "wide" | "full";
 }

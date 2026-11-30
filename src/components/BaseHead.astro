@@ -12,6 +12,8 @@ interface Props {
   tags?: string[];
   /** JSON-LD structured data object(s). */
   schema?: Record<string, unknown> | Record<string, unknown>[];
+  /** Path of this page's Markdown version, announced to AI agents. */
+  markdown?: string;
 }
 
 const {
@@ -22,6 +24,7 @@ const {
   publishedTime,
   tags = [],
   schema,
+  markdown,
 } = Astro.props;
 
 const site = Astro.site ?? new URL("https://minkhantkyaw.com");
@@ -73,6 +76,8 @@ const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
   title="Min Khant Kyaw — Writing"
   href="/rss.xml"
 />
+{markdown && <link rel="alternate" type="text/markdown" href={markdown} />}
+<link rel="alternate" type="text/plain" title="LLM index (llms.txt)" href="/llms.txt" />
 
 <link
   rel="preload"

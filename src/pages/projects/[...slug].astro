@@ -29,12 +29,28 @@ const facts = [
   ["Outcome", outcome],
   ["What I'd change", change],
 ].filter((f): f is [string, string] => Boolean(f[1]));
+
+const site = Astro.site ?? new URL("https://minkhantkyaw.com");
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  name: project.data.title,
+  description: project.data.description,
+  genre: project.data.type,
+  keywords: project.data.tech.join(", "),
+  url: new URL(`/projects/${project.id}/`, site).href,
+  ...(project.data.image && { image: new URL(project.data.image, site).href }),
+  ...(project.data.demoUrl && { sameAs: project.data.demoUrl }),
+  creator: { "@id": "https://minkhantkyaw.com/#person" },
+};
 ---
 <Base
   title={`${project.data.title} — Min Khant Kyaw`}
   description={project.data.description}
   image={project.data.image}
   width="wide"
+  schema={schema}
+  markdown={`/projects/${project.id}.md`}
 >
   <Breadcrumb items={[
     { label: "Home", href: "/" },

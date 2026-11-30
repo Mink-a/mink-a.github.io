@@ -58,6 +58,7 @@ const schema = {
   publishedTime={post.data.pubDate.toISOString()}
   tags={post.data.tags}
   schema={schema}
+  markdown={postMarkdownUrl(post)}
 >
   <div class="page-col">
     <Breadcrumb items={[
