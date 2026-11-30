@@ -7,6 +7,8 @@ demoUrl: https://coworking.meeeetup.com
 image: /assets/covers/coworking-cover.webp
 featured: true
 order: 95
+role: "Software Engineer, full-stack; built the facial reception pipeline"
+timeline: "2025 — now"
 ---
 
 ## Overview

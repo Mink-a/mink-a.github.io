@@ -6,6 +6,8 @@ tech: ["Odoo", "Python", "JavaScript", "XML", "PostgreSQL"]
 image: /assets/covers/odoo-pos-cover.webp
 featured: false
 order: 40
+role: "Odoo developer; POS customization"
+timeline: "2022 — 2023"
 ---
 
 ## Overview

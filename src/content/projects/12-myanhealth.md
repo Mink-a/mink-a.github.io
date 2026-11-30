@@ -7,6 +7,7 @@ demoUrl: https://myanhealth.org
 image: /assets/covers/myan-health-cover.webp
 featured: false
 order: 70
+role: "Sole engineer (freelance)"
 ---
 
 ## Overview

@@ -6,6 +6,8 @@ tech: ["Odoo", "Python", "JavaScript", "XML", "PostgreSQL"]
 image: /assets/covers/hotel-management-cover.webp
 featured: false
 order: 50
+role: "Odoo developer; booking timeline calendar"
+timeline: "2022 — 2023"
 ---
 
 ## Overview

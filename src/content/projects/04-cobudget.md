@@ -7,6 +7,8 @@ demoUrl: https://co-budget-snowy.vercel.app
 image: /assets/covers/co-budget-cover.webp
 featured: true
 order: 90
+role: "Personal project"
+team: "Solo"
 ---
 
 ## Overview

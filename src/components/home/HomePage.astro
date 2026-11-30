@@ -17,9 +17,9 @@ interface Props {
 
 const { data } = Astro.props;
 ---
-<Hero />
+<Hero span={data.span} />
 {data.work.length > 0 && <WorkSection items={data.work} total={data.total} />}
-{data.rows.length > 0 && <ExperienceSection rows={data.rows} span={data.span} />}
+{data.rows.length > 0 && <ExperienceSection rows={data.rows} />}
 <StackSection />
 {data.posts.length > 0 && <WritingSection posts={data.posts} />}
 

@@ -6,6 +6,7 @@ tech: ["TypeScript", "React", "Vite", "React Router", "TanStack Query", "TanStac
 image: /assets/covers/burmauni-cover.webp
 featured: true
 order: 85
+role: "Sole engineer (freelance)"
 ---
 
 ## Overview

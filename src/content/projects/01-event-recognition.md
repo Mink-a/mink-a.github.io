@@ -7,6 +7,8 @@ demoUrl: https://meeeetup.com
 image: /assets/covers/event-cover.webp
 featured: true
 order: 100
+role: "Software Engineer, full-stack"
+timeline: "2025 — now"
 ---
 
 ## Overview

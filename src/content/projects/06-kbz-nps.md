@@ -6,6 +6,8 @@ tech: ["TypeScript", "React", "NestJS", "OracleDB"]
 image: /assets/covers/nps-cover.webp
 featured: false
 order: 55
+role: "Frontend; queue-management integration"
+timeline: "2023 — 2025"
 ---
 
 ## Overview

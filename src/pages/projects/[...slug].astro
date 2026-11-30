@@ -21,6 +21,14 @@ export async function getStaticPaths() {
 const { project } = Astro.props;
 const { Content, headings } = await render(project);
 const sections = sectionsFor(project.body, headings);
+const { role, team, timeline, outcome, change } = project.data;
+const facts = [
+  ["My role", role],
+  ["Team", team],
+  ["Timeline", timeline],
+  ["Outcome", outcome],
+  ["What I'd change", change],
+].filter((f): f is [string, string] => Boolean(f[1]));
 ---
 <Base
   title={`${project.data.title} — Min Khant Kyaw`}
@@ -36,6 +44,11 @@ const sections = sectionsFor(project.body, headings);
 
   <article>
     <PageHeader meta={project.data.type} title={project.data.title} lead={project.data.description}>
+      {facts.length > 0 && (
+        <dl class="pd-facts">
+          {facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+        </dl>
+      )}
       {project.data.tech.length > 0 && <p class="pd-tech">{project.data.tech.join(" · ")}</p>}
       {(project.data.demoUrl || project.data.repoUrl) && (
         <div class="pd-links">
@@ -76,6 +89,9 @@ const sections = sectionsFor(project.body, headings);
 <style is:global>
   .ph:has(.pd-links, .pd-tech) {padding-bottom:var(--spacing-8)}
   .pd-tech {margin:var(--spacing-4) 0 0;font:400 var(--text-xs)/1.5 var(--font-mono);color:var(--color-ink-faint)}
+  .pd-facts {display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 24px;margin:var(--spacing-6) 0 0;padding:14px 0;border-block:1px solid var(--color-line)}
+  .pd-facts dt {font:500 11px/1.4 var(--font-mono);color:var(--color-ink-faint)}
+  .pd-facts dd {margin:4px 0 0;font-size:var(--text-sm);line-height:1.45;color:var(--color-ink)}
   .pd-links {display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--spacing-6)}
   .pd-cover {margin:0 0 var(--spacing-16)}
 </style>

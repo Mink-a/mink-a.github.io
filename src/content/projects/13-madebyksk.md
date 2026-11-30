@@ -7,6 +7,8 @@ demoUrl: https://madebyksk.com
 image: /assets/covers/ksdk-cover.webp
 featured: true
 order: 80
+role: "Personal project"
+team: "Solo"
 ---
 
 ## Overview

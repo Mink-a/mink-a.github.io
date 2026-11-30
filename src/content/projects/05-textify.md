@@ -6,6 +6,8 @@ tech: ["TypeScript", "React", "Vite", "NestJS", "Tailwind CSS", "Zod", "Axios", 
 image: /assets/covers/textify-cover.webp
 featured: false
 order: 65
+role: "Personal project"
+team: "Solo"
 ---
 
 ## Overview

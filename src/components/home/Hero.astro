@@ -2,13 +2,18 @@
 import Button from "../Button.astro";
 import OwlMark from "../OwlMark.astro";
 import Sticker from "../Sticker.astro";
+
+/** Whole years since the first role started (pages/index.astro). */
+type Props = { span: number };
+const { span } = Astro.props;
+const years = span >= 1 ? (span === 1 ? "1+ year" : `${span}+ years`) : null;
 ---
 <section id="about" class="home-sec home-col hero">
   <div class="hero__id">
     <div class="hero__owl"><OwlMark size="lg" interactive /></div>
     <div>
       <h1 class="hero-name">Min Khant Kyaw</h1>
-      <p class="hero__role">Full-stack software engineer · TypeScript</p>
+      <p class="hero__role">Full-stack software engineer{years && ` · ${years}`} · TypeScript</p>
     </div>
   </div>
   <p class="hero__lead"><span class="greet" lang="my" tabindex="0">မင်္ဂလာပါ<span class="greet__tip" lang="en">Mingalaba · hello</span></span> I'm a full-stack engineer who builds products end to end: the interface, the API and the architecture underneath. I'm happiest where visual design meets system design, and I lean toward simple solutions over clever ones.</p>
@@ -17,8 +22,8 @@ import Sticker from "../Sticker.astro";
     <p class="hero__p hero__p--before">Before that, frontend at KBZ Bank, Myanmar's largest private bank, and enterprise work across Myanmar, Singapore and Thailand. Off the clock: reading, and time with family.</p>
   </div>
   <div class="hero__cta">
-    <Button tone="accent" data-ask="" aria-controls="chat-panel">Ask about me</Button>
-    <Button tone="ghost" href="/resume">Résumé</Button>
+    <Button tone="accent" href="/resume">Résumé</Button>
+    <Button tone="ghost" data-ask="" aria-controls="chat-panel">Ask about me</Button>
   </div>
   <span class="hero__stk" data-sling-target=""><Sticker /></span>
 </section>

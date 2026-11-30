@@ -6,6 +6,8 @@ tech: ["TypeScript", "React", "NestJS", "OracleDB"]
 image: /assets/covers/cash-cover.webp
 featured: false
 order: 75
+role: "Full-stack engineer; took the build over from a senior engineer"
+timeline: "2023 — 2025"
 ---
 
 ## Overview

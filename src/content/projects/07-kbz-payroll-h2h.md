@@ -6,6 +6,8 @@ tech: ["TypeScript", "React", "Redux", "Zod"]
 image: /assets/covers/payroll-h2h-cover.webp
 featured: false
 order: 60
+role: "Frontend, end to end"
+timeline: "2023 — 2025"
 ---
 
 ## Overview

@@ -6,6 +6,7 @@ tech: ["React", "React-Bootstrap"]
 image: /assets/covers/master-care-cover.webp
 featured: false
 order: 45
+role: "Frontend maintenance and bug fixes (freelance)"
 ---
 
 ## Overview

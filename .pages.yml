@@ -135,6 +135,23 @@ content:
         type: number
         default: 0
         description: Higher numbers sort first.
+      - name: role
+        label: My role
+        type: string
+        description: Optional. Case-study facts under the header; empty ones are hidden.
+      - name: team
+        label: Team
+        type: string
+      - name: timeline
+        label: Timeline
+        type: string
+        description: 'e.g. "2025 — now".'
+      - name: outcome
+        label: Outcome
+        type: string
+      - name: change
+        label: What I'd change
+        type: string
       - name: body
         label: Body
         type: code

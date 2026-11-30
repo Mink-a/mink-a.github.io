@@ -82,7 +82,7 @@ export const resume: ResumeData = {
   name: "Min Khant Kyaw",
   subtitle:
     "Full-stack software engineer working in TypeScript, focused on frontend, API design, and system architecture — building production web apps end to end.",
-  location: "Yangon, Myanmar · remote (UTC+6:30)",
+  location: "Yangon, Myanmar · remote (UTC+6:30) · open to relocation",
   contact: [
     { label: "hello@minkhantkyaw.com", href: "mailto:hello@minkhantkyaw.com" },
     { label: "github.com/Mink-a", href: "https://github.com/Mink-a" },
@@ -174,7 +174,7 @@ export const resume: ResumeData = {
     {
       school: "The European International University (EIU-Paris)",
       date: "2026 — 2027 (expected)",
-      field: "Information Technology — specialising in Cloud and DevOps",
+      field: "BSc Information Science, final year, online — specialising in Cloud and DevOps",
     },
     {
       school: "University of Technology (Yadanarbon Cyber City)",

@@ -6,6 +6,7 @@ tech: ["TypeScript", "React", "NestJS", "LangChain", "RAG", "ChromaDB", "Local L
 image: /assets/covers/ai-document-management-cover.webp
 featured: true
 order: 92
+outcome: "Hackathon winner"
 ---
 
 ## Overview

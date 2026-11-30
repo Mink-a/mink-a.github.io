@@ -29,6 +29,13 @@ const projects = defineCollection({
     image: z.string().optional(),
     featured: z.boolean().default(false),
     order: z.number().default(0),
+    /** Case-study facts under the header; each one shows only when set. */
+    role: z.string().optional(),
+    team: z.string().optional(),
+    timeline: z.string().optional(),
+    outcome: z.string().optional(),
+    /** What I'd change, in hindsight. */
+    change: z.string().optional(),
   }),
 });
 
