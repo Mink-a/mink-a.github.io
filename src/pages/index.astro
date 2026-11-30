@@ -55,7 +55,8 @@ const schema = [
     address: { "@type": "PostalAddress", addressLocality: "Yangon", addressCountry: "MM" },
     knowsLanguage: ["en", "my"],
     worksFor: { "@type": "Organization", name: "Meeeetup", url: "https://meeeetup.com" },
-    alumniOf: resume.education.map((e) => ({ "@type": "EducationalOrganization", name: e.school })),
+    // Only finished studies; an in-progress degree is not an alumni relation.
+    alumniOf: resume.education.filter((e) => !e.date.includes("expected")).map((e) => ({ "@type": "EducationalOrganization", name: e.school })),
     knowsAbout: stack.flatMap((g) => g.items.map((i) => i.name)),
     sameAs: ["https://github.com/mink-a", "https://www.linkedin.com/in/min-khant-kyaw-56b05724b/", "https://t.me/mkhant"],
   },

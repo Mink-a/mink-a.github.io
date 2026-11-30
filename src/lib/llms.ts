@@ -96,7 +96,7 @@ export async function buildLlmsIndex(origin: string): Promise<string> {
 
   return `# Min Khant Kyaw
 
-> Full-stack software engineer working in TypeScript, focused on frontend, API design and system architecture. ${span}+ years building production web apps end to end. Based in ${resume.location}.
+> Full-stack software engineer working in TypeScript, focused on frontend, API design and system architecture. ${span}+ years building production web apps end to end. Based in Yangon, Myanmar; works remotely (UTC+6:30).
 
 Key facts:
 
@@ -105,7 +105,7 @@ Key facts:
 - Availability: open to full-stack roles; remote, and open to relocation.
 - Languages: English (professional), Burmese (native).
 - Contact: ${email}. Résumé PDF: ${url("/Min-Khant-Kyaw-Resume.pdf")}
-- Strengths: ${capabilities.map((c) => c.name).join(", ")}. Each is backed by a project in ${url("/llms-full.txt")}.
+- Strengths: ${capabilities.map((c) => c.name).join(", ")}. Each comes with a line of proof in ${url("/llms-full.txt")}.
 
 Every page below links to its Markdown version. Prefer these over the HTML pages; ${url("/llms-full.txt")} has all of them in one file.
 
