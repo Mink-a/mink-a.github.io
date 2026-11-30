@@ -2,7 +2,7 @@
 title: Face check-in under a second, without paying for every frame
 description: How Meeeetup Coworking's touchless reception works — a free MediaPipe gate in the browser in front of a paid AWS Rekognition match — and why the order of the two is the whole design.
 pubDate: 2026-11-30
-draft: true
+draft: false
 tags: ["computer vision", "aws", "mediapipe", "architecture"]
 ---
 
