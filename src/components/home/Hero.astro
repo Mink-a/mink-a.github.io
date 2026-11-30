@@ -20,12 +20,21 @@ import Sticker from "../Sticker.astro";
     <Button tone="accent" data-ask="" aria-controls="chat-panel">Ask about me</Button>
     <Button tone="ghost" href="/resume">Résumé</Button>
   </div>
-  <span class="hero__stk"><Sticker /></span>
+  <span class="hero__stk" data-sling-target=""><Sticker /></span>
 </section>
 
 <style is:global>
   .hero {position:relative;padding-top:64px}
-  .hero__stk {position:absolute;top:48px;right:-196px;animation:hero-fade .4s var(--ease-out) .24s both}
+  .hero__stk {position:absolute;top:48px;right:-196px;animation:hero-fade .4s var(--ease-out) .24s both;transition:transform .25s var(--ease-out)}
+  /* The owl is being aimed at it (scripts/owl-sling.ts). */
+  .hero__stk[data-brace] {transform:scale(.96)}
+  /* Every third slingshot hit, the sticker answers. */
+  .stk-tip {position:absolute;top:calc(100% + 6px);right:24px;padding:6px 10px;border-radius:10px;background:var(--color-ink);color:var(--color-ground);font:500 12px/1.2 var(--font-mono);white-space:nowrap;pointer-events:none;opacity:0;transform:translateY(-4px);transition:opacity .16s var(--ease-out),transform .2s var(--ease-out)}
+  .stk-tip[data-show] {opacity:1;transform:none;transition-duration:.2s}
+  @media (prefers-reduced-motion:reduce) {
+    .hero__stk, .stk-tip {transition:opacity .2s}
+    .hero__stk[data-brace] {transform:none}
+  }
   .hero__id {display:flex;align-items:center;gap:14px;margin-bottom:var(--spacing-8);animation:hero-in .6s var(--ease-out) both;--rise:12px}
   .hero__owl {width:52px;height:52px;display:grid;place-items:center}
   .hero-name {font-size:var(--text-lg);font-weight:600;line-height:1.3;letter-spacing:-.01em;margin:0}
@@ -50,6 +59,7 @@ import Sticker from "../Sticker.astro";
   /* Below 1064px the sticker has no gutter: it tucks into the corner at the small size. */
   @media (max-width:1063.98px) {
     .hero__stk {top:auto;bottom:22px;right:-12px;z-index:2}
+    .stk-tip {top:auto;bottom:calc(100% + 6px);right:8px;transform:translateY(4px)}
     /* The corner sticker sits over the CTA row; keep the buttons out from under it. */
     .hero__cta {padding-right:100px}
     .hero__stk .stk {width:112px;height:112px}

@@ -2,12 +2,15 @@
  * The lucky owl (components/OwlMark.astro), ported from the Doop "Owl — day"
  * frame script:
  * - press (or hold Space/Enter) on an interactive owl folds its body into an M;
- *   dragging leans and stretches it. A spring (k .2, damping .68) stepped at a
- *   fixed 60 Hz drives all three values, so the feel is the same at 120 Hz.
+ *   dragging leans and stretches it, or, where the page has a slingshot target
+ *   (the hero's "Open to work" sticker), pulls it back to launch it
+ *   (scripts/owl-sling.ts). A spring (k .2, damping .68) stepped at a
+ *   fixed 60 Hz drives the fold, lean and stretch, so the feel is the same at 120 Hz.
  * - pupils follow a mouse pointer;
  * - owls in auto mode nap while the tab is hidden, and so does the favicon.
  */
 import { syncFavicon } from "./favicon";
+import { createSling } from "./owl-sling";
 
 // Body outline as owl and as M: 62 numbers each, M x y then ten C segments.
 const OWL = [13,55,8,40,8,16,16,5,22,12,27,18,32,19,37,18,42,12,48,5,56,16,56,40,51,55,49,58,47,59.5,44,60,42,60.33,40,60.67,38,61,36,61.17,34,61.33,32,61.5,30,61.33,28,61.17,26,61,24,60.67,22,60.33,20,60,17,59.5,15,58,13,55];
@@ -29,6 +32,7 @@ function bindOwl(press: HTMLElement) {
   const face = press.querySelector<SVGGElement>(".owlm__face");
   if (!svg || !body || !face) return;
   press.dataset.owlBound = "1";
+  const sling = createSling(press);
 
   // morph, lean (deg), stretch: value, velocity, target
   let m = 0, mv = 0, mt = 0;
@@ -114,15 +118,35 @@ function bindOwl(press: HTMLElement) {
     if (e.pointerId !== pointerId) return;
     const dx = e.clientX - sx;
     const dy = e.clientY - sy;
-    if (!dragging && Math.hypot(dx, dy) > DRAG_THRESHOLD) dragging = true;
+    if (!dragging && Math.hypot(dx, dy) > DRAG_THRESHOLD) {
+      dragging = true;
+      if (sling) {
+        // The drag becomes a slingshot pull: unfold at once and hand the owl over.
+        mt = 0; lt = 0; stt = 1;
+        snap();
+        sling.begin();
+      }
+    }
     if (!dragging) return;
+    if (sling?.active) {
+      sling.aim(dx, dy);
+      return;
+    }
     mt = 0;
     lt = clamp(dx * 0.25, -28, 28);
     stt = 1 + clamp(-dy / 260, -0.14, 0.22);
     kick();
   });
-  press.addEventListener("pointerup", (e) => { if (e.pointerId === pointerId) release(); });
-  press.addEventListener("pointercancel", (e) => { if (e.pointerId === pointerId) release(); });
+  press.addEventListener("pointerup", (e) => {
+    if (e.pointerId !== pointerId) return;
+    if (sling?.active) sling.release();
+    release();
+  });
+  press.addEventListener("pointercancel", (e) => {
+    if (e.pointerId !== pointerId) return;
+    if (sling?.active) sling.cancel();
+    release();
+  });
   press.addEventListener("keydown", (e) => {
     if (e.key !== " " && e.key !== "Enter") return;
     e.preventDefault();
