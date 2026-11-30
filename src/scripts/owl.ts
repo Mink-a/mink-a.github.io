@@ -32,7 +32,11 @@ function bindOwl(press: HTMLElement) {
   const face = press.querySelector<SVGGElement>(".owlm__face");
   if (!svg || !body || !face) return;
   press.dataset.owlBound = "1";
-  const sling = createSling(press);
+  // While the slingshot is busy this owl stays folded into its M (the frame); onDone unfolds it.
+  const sling = createSling(press, () => {
+    mt = 0; lt = 0; stt = 1;
+    kick();
+  });
 
   // morph, lean (deg), stretch: value, velocity, target
   let m = 0, mv = 0, mt = 0;
@@ -121,10 +125,15 @@ function bindOwl(press: HTMLElement) {
     if (!dragging && Math.hypot(dx, dy) > DRAG_THRESHOLD) {
       dragging = true;
       if (sling) {
-        // The drag becomes a slingshot pull: unfold at once and hand the owl over.
-        mt = 0; lt = 0; stt = 1;
-        snap();
+        // The drag becomes a slingshot pull: the flying owl is copied unfolded, then this
+        // owl folds into its M and stays on the perch as the slingshot.
+        const folded = m;
+        m = 0; lean = 0; st = 1; mv = 0; lv = 0; sv = 0;
+        render();
         sling.begin();
+        m = folded; mt = 1; lt = 0; stt = 1;
+        render();
+        kick();
       }
     }
     if (!dragging) return;
@@ -139,23 +148,34 @@ function bindOwl(press: HTMLElement) {
   });
   press.addEventListener("pointerup", (e) => {
     if (e.pointerId !== pointerId) return;
-    if (sling?.active) sling.release();
-    release();
+    if (!sling?.active) {
+      release();
+      return;
+    }
+    pointerId = null;
+    dragging = false;
+    sling.release(); // the M unfolds when the owl comes home (onDone)
   });
   press.addEventListener("pointercancel", (e) => {
     if (e.pointerId !== pointerId) return;
-    if (sling?.active) sling.cancel();
-    release();
+    if (!sling?.active) {
+      release();
+      return;
+    }
+    pointerId = null;
+    dragging = false;
+    sling.cancel();
   });
   press.addEventListener("keydown", (e) => {
     if (e.key !== " " && e.key !== "Enter") return;
     e.preventDefault();
-    if (e.repeat) return;
+    if (e.repeat || sling?.active) return;
     mt = 1;
     kick();
   });
   press.addEventListener("keyup", (e) => {
     if (e.key !== " " && e.key !== "Enter") return;
+    if (sling?.active) return;
     mt = 0;
     kick();
   });

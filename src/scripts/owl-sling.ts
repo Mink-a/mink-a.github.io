@@ -1,15 +1,21 @@
 /**
  * Owl slingshot: pull the hero owl back and let go, and it arcs into the
  * "Open to work" sticker ([data-sling-target], components/home/Hero.astro).
- * Driven by scripts/owl.ts, which hands a drag over once it passes 6px.
+ * Driven by scripts/owl.ts, which hands a drag over once it passes 6px. The
+ * owl's own M (its folded shape, which owl.ts holds while the sling is busy)
+ * is the slingshot: the bands hang from its two peaks and the owl is pulled
+ * out of it; when the owl comes home, onDone lets owl.ts unfold the M again.
  *
  * Angry Birds rules: launch speed is proportional to the pull (72px max, 56 on
  * touch) and does not depend on the angle; ten fading dots preview the first
  * 0.34s of the arc while aiming. The speed is fitted to the page so a 75% pull
- * at 40° lands on the sticker, desktop or phone.
- * Juice ("Juice it or lose it", Jonasson & Purho): a launch squash, a 70ms
- * hit-stop with a white flash, a punch and spin on the sticker, padauk petals.
- * Every third hit the sticker answers. A hit never follows the sticker's link.
+ * at 40° lands on the sticker, desktop or phone. The window's sides and top are
+ * walls: the owl bounces off them, so a bank shot works, and the preview bends
+ * too. The bottom is open: a shot that drops out of the window is a miss.
+ * Juice ("Juice it or lose it", Jonasson & Purho): a launch squash, a squash
+ * against each wall, a 70ms hit-stop with a white flash, a punch and spin on
+ * the sticker, padauk petals. Every third hit the sticker answers. A hit never
+ * follows the sticker's link.
  * Transform and opacity only; physics steps at a fixed 60 Hz like owl.ts.
  * Reduced motion keeps the aim (it follows the finger) and skips the flight.
  */
@@ -19,11 +25,18 @@ const AIM_FRACTION = 0.75;
 const MIN_PULL = 12;
 const PREVIEW_S = 0.34;
 const DOTS = 10;
-const MAX_FLIGHT_S = 1.6;
+const MAX_FLIGHT_S = 2.4;
+const RESTITUTION = 0.7; // a wall keeps 70% of the speed into it
+const WALL_SQUASH_S = 0.1;
 const HIT_STOP_MS = 70;
 const BOUNCE_S = 0.45;
 const STEP_S = 1 / 60;
 const OWL_R = 20;
+// Peaks of the owl's M in its 64-unit viewBox (MSH in owl.ts): the slingshot's prongs.
+const PRONGS = [
+  { x: 10, y: 7 },
+  { x: 54, y: 7 },
+];
 const EASE_OUT = "cubic-bezier(0.23, 1, 0.32, 1)";
 const SVG_NS = "http://www.w3.org/2000/svg";
 
@@ -45,7 +58,7 @@ export interface Sling {
 
 type Phase = "idle" | "aim" | "fly" | "stop" | "bounce";
 
-export function createSling(press: HTMLElement): Sling | null {
+export function createSling(press: HTMLElement, onDone: () => void): Sling | null {
   const owl = press.querySelector<HTMLElement>(".owlm");
   const target = document.querySelector<HTMLElement>("[data-sling-target]");
   const sticker = target?.querySelector<HTMLElement>(".stk");
@@ -66,6 +79,8 @@ export function createSling(press: HTMLElement): Sling | null {
   let flightS = 0;
   let bounceS = 0;
   let spin = 0;
+  let wallS = 0;
+  let wallAxis = 0; // 1: bounced off a side, 2: off the top or bottom
   let raf = 0;
   let last = 0;
   let acc = 0;
@@ -74,6 +89,27 @@ export function createSling(press: HTMLElement): Sling | null {
   const centre = (el: Element) => {
     const r = el.getBoundingClientRect();
     return { x: r.left + r.width / 2, y: r.top + r.height / 2, r: r.width / 2 };
+  };
+
+  // The window's sides and top are walls (the bottom is open: the owl falls out).
+  // Returns 1 for a side, 2 for the top, 0 for none.
+  const bounceWalls = (p: { x: number; y: number }, v: { x: number; y: number }) => {
+    let axis = 0;
+    if (p.x < OWL_R && v.x < 0) {
+      p.x = OWL_R;
+      v.x = -v.x * RESTITUTION;
+      axis = 1;
+    } else if (p.x > innerWidth - OWL_R && v.x > 0) {
+      p.x = innerWidth - OWL_R;
+      v.x = -v.x * RESTITUTION;
+      axis = 1;
+    }
+    if (p.y < OWL_R && v.y < 0) {
+      p.y = OWL_R;
+      v.y = -v.y * RESTITUTION;
+      axis = 2;
+    }
+    return axis;
   };
 
   // Launch speed that puts a 75% pull at 40° on the sticker: solve the arc for v.
@@ -105,10 +141,7 @@ export function createSling(press: HTMLElement): Sling | null {
     const p = len / maxPull;
     // The owl stretches toward the pull and leans with it, like the drag it replaces.
     placeClone(cx, cy, Math.max(-20, Math.min(20, pull.x * 0.3)), 1 - 0.06 * p, 1 + 0.12 * p);
-    const fork = [
-      { x: rest.x + rest.w * 0.18, y: rest.y + rest.h * 0.62 },
-      { x: rest.x + rest.w * 0.82, y: rest.y + rest.h * 0.62 },
-    ];
+    const fork = PRONGS.map((pr) => ({ x: rest.x + (rest.w * pr.x) / 64, y: rest.y + (rest.h * pr.y) / 64 }));
     bands.forEach((b, i) => {
       b.setAttribute("x1", String(fork[i].x));
       b.setAttribute("y1", String(fork[i].y));
@@ -116,13 +149,22 @@ export function createSling(press: HTMLElement): Sling | null {
       b.setAttribute("y2", String(cy + 10));
       b.setAttribute("stroke-width", String(3 - 1.2 * p));
     });
-    const v = launchVelocity();
-    dots.forEach((d, i) => {
-      const t = (PREVIEW_S * (i + 1)) / DOTS;
-      d.setAttribute("cx", String(cx + v.x * t));
-      d.setAttribute("cy", String(cy + v.y * t + 0.5 * G * t * t));
+    // Preview the first 0.34s with the same steps as the flight, walls included.
+    const sp = { x: cx, y: cy };
+    const sv = launchVelocity();
+    const every = Math.max(1, Math.round(PREVIEW_S / STEP_S / DOTS));
+    for (let n = 1, i = 0; i < DOTS; n++) {
+      sv.y += G * STEP_S;
+      sp.x += sv.x * STEP_S;
+      sp.y += sv.y * STEP_S;
+      bounceWalls(sp, sv);
+      if (n % every) continue;
+      const d = dots[i];
+      d.setAttribute("cx", String(sp.x));
+      d.setAttribute("cy", String(sp.y));
       d.style.opacity = len < MIN_PULL ? "0" : String(0.9 - (0.7 * i) / (DOTS - 1));
-    });
+      i++;
+    }
   };
 
   const teardown = () => {
@@ -135,25 +177,15 @@ export function createSling(press: HTMLElement): Sling | null {
     clone = null;
     bands = [];
     dots = [];
-    owl.style.visibility = "";
     delete target.dataset.brace;
+    const was = phase;
     phase = "idle";
     if (cleanupActive === teardown) cleanupActive = null;
+    if (was !== "idle") onDone();
   };
 
-  const comeHome = () => {
-    teardown();
-    if (!reducedMotion.matches) {
-      owl.animate(
-        [
-          { transform: "scale(.5)", opacity: 0 },
-          { transform: "scale(1.12)", opacity: 1, offset: 0.6 },
-          { transform: "scale(1)", opacity: 1 },
-        ],
-        { duration: 320, easing: EASE_OUT },
-      );
-    }
-  };
+  // Home: the copy goes, and owl.ts unfolds the M back into the owl.
+  const comeHome = teardown;
 
   const reward = () => {
     hits += 1;
@@ -241,8 +273,14 @@ export function createSling(press: HTMLElement): Sling | null {
         hit(stk);
         return;
       }
-      const out = pos.x < -80 || pos.x > innerWidth + 80 || pos.y > innerHeight + 80;
-      if (out || flightS > MAX_FLIGHT_S) comeHome();
+      const axis = bounceWalls(pos, vel);
+      if (axis) {
+        wallAxis = axis;
+        wallS = WALL_SQUASH_S;
+      }
+      wallS = Math.max(0, wallS - STEP_S);
+      // Fell out of the bottom of the window, or out of time: home.
+      if (pos.y > innerHeight + 80 || flightS > MAX_FLIGHT_S) comeHome();
     } else if (phase === "bounce") {
       bounceS += STEP_S;
       if (bounceS >= BOUNCE_S) comeHome();
@@ -257,10 +295,13 @@ export function createSling(press: HTMLElement): Sling | null {
       acc -= STEP_S;
     }
     if (phase === "fly") {
-      // Squash on release, then a gentle tilt with the direction of travel.
-      const squash = Math.max(0, 1 - flightS / 0.08);
+      // Squash on release and against each wall, then a gentle tilt with the direction of travel.
+      const launch = Math.max(0, 1 - flightS / 0.08);
+      const w = wallS / WALL_SQUASH_S;
       const tilt = (Math.atan2(vel.y, vel.x) * 180) / Math.PI;
-      placeClone(pos.x, pos.y, Math.max(-35, Math.min(35, tilt * 0.35)), 1 + 0.2 * squash, 1 - 0.2 * squash);
+      const sx = 1 + 0.2 * launch - (wallAxis === 1 ? 0.22 : -0.15) * w;
+      const sy = 1 - 0.2 * launch - (wallAxis === 2 ? 0.22 : -0.15) * w;
+      placeClone(pos.x, pos.y, Math.max(-35, Math.min(35, tilt * 0.35)), sx, sy);
     } else if (phase === "bounce") {
       placeClone(pos.x, pos.y, spin * bounceS, 1, 1);
       if (clone) clone.style.opacity = String(Math.max(0, 1 - bounceS / BOUNCE_S));
@@ -283,15 +324,7 @@ export function createSling(press: HTMLElement): Sling | null {
       layer = document.createElementNS(SVG_NS, "svg");
       layer.setAttribute("class", "sling-layer");
       layer.setAttribute("aria-hidden", "true");
-      // The fork: a Y where the owl sat, so the bands have something to hang from.
-      const fx = rest.x + rest.w / 2;
-      const fork = document.createElementNS(SVG_NS, "path");
-      fork.setAttribute("class", "sling-fork");
-      fork.setAttribute(
-        "d",
-        `M${rest.x + rest.w * 0.18} ${rest.y + rest.h * 0.62}L${fx} ${rest.y + rest.h * 0.98}L${rest.x + rest.w * 0.82} ${rest.y + rest.h * 0.62}M${fx} ${rest.y + rest.h * 0.98}V${rest.y + rest.h + 12}`,
-      );
-      layer.appendChild(fork);
+      // The original owl stays at the perch, folded into its M (owl.ts): that is the slingshot.
       bands = [0, 1].map(() => {
         const l = document.createElementNS(SVG_NS, "line");
         l.setAttribute("class", "sling-band");
@@ -313,7 +346,6 @@ export function createSling(press: HTMLElement): Sling | null {
       clone.style.height = `${rest.h}px`;
       document.body.appendChild(layer);
       document.body.appendChild(clone);
-      owl.style.visibility = "hidden";
       target.dataset.brace = "";
       phase = "aim";
       cleanupActive = teardown;
@@ -345,6 +377,8 @@ export function createSling(press: HTMLElement): Sling | null {
       pos = { x: rest.x + rest.w / 2 + pull.x, y: rest.y + rest.h / 2 + pull.y };
       vel = launchVelocity();
       flightS = 0;
+      wallS = 0;
+      wallAxis = 0;
       phase = "fly";
       last = performance.now();
       acc = 0;
