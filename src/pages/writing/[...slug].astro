@@ -66,6 +66,7 @@ const schema = {
   publishedTime={post.data.pubDate.toISOString()}
   tags={post.data.tags}
   schema={schema}
+  markdown={`/writing/${post.id}.md`}
 >
   <Breadcrumb items={[
     { label: "Home", href: "/" },

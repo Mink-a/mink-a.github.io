@@ -2,3 +2,5 @@
 # prepends its own "User-agent: *" group ahead of this file. Keep only the
 # sitemap here so the served robots.txt doesn't gain a duplicate group.
 Sitemap: https://minkhantkyaw.com/sitemap-index.xml
+# For AI agents: an index of every page as Markdown is at
+# https://minkhantkyaw.com/llms.txt (everything in one file: /llms-full.txt).

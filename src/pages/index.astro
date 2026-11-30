@@ -4,6 +4,8 @@ import ExperienceList from "../components/ExperienceList.astro";
 import ProjectList from "../components/ProjectList.astro";
 import WritingList from "../components/WritingList.astro";
 import { getCollection } from "astro:content";
+import { resume } from "../data/resume";
+import { stack } from "../data/stack";
 
 const experience = await getCollection("experience");
 const hasExperience = experience.length > 0;
@@ -24,17 +26,25 @@ const schema = [
   {
     "@context": "https://schema.org",
     "@type": "Person",
+    "@id": "https://minkhantkyaw.com/#person",
     name: "Min Khant Kyaw",
-    jobTitle: "Software Engineer",
+    jobTitle: "Full-stack Software Engineer",
+    description,
     url: "https://minkhantkyaw.com",
     email: "mailto:hello@minkhantkyaw.com",
-    sameAs: ["https://github.com/mink-a"],
+    address: { "@type": "PostalAddress", addressLocality: "Yangon", addressCountry: "MM" },
+    knowsLanguage: ["en", "my"],
+    worksFor: { "@type": "Organization", name: "Meeeetup", url: "https://meeeetup.com" },
+    alumniOf: resume.education.map((e) => ({ "@type": "EducationalOrganization", name: e.school })),
+    knowsAbout: stack.flatMap((g) => g.items.map((i) => i.name)),
+    sameAs: ["https://github.com/mink-a", "https://www.linkedin.com/in/min-khant-kyaw-56b05724b/", "https://t.me/mkhant"],
   },
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Min Khant Kyaw",
     url: "https://minkhantkyaw.com",
+    author: { "@id": "https://minkhantkyaw.com/#person" },
   },
 ];
 ---

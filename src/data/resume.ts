@@ -149,7 +149,7 @@ export const resume: ResumeData = {
     {
       school: "The European International University (EIU-Paris)",
       date: "2026 — 2027 (expected)",
-      field: "Information Technology — specialising in Cloud and DevOps",
+      field: "BSc Information Science, final year, online",
     },
     {
       school: "University of Technology (Yadanarbon Cyber City)",
