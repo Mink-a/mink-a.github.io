@@ -70,6 +70,7 @@ export function createSling(press: HTMLElement, onDone: () => void): Sling | nul
   let bands: SVGLineElement[] = [];
   let dots: SVGCircleElement[] = [];
   let clone: HTMLElement | null = null;
+  let flipTimer = 0;
   let rest = { x: 0, y: 0, w: 0, h: 0 };
   let maxPull = 72;
   let vMax = 1400;
@@ -248,6 +249,10 @@ export function createSling(press: HTMLElement, onDone: () => void): Sling | nul
       { duration: 460, easing: EASE_OUT },
     );
     burst?.animate([{ transform: "rotate(0deg)" }, { transform: "rotate(120deg)" }], { duration: 600, easing: EASE_OUT });
+    // The still sticker turns to its English face for a moment (components/Sticker.astro).
+    sticker.dataset.flip = "";
+    window.clearTimeout(flipTimer);
+    flipTimer = window.setTimeout(() => delete sticker.dataset.flip, 2400);
     petals(contact, away);
     navigator.vibrate?.(10);
     stopTimer = window.setTimeout(() => {

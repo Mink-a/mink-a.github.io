@@ -20,6 +20,7 @@ const years = span >= 1 ? (span === 1 ? "1+ year" : `${span}+ years`) : null;
   <div class="hero__body">
     <p class="hero__p hero__p--now">Right now I'm at <a class="wavy" href="https://meeeetup.com" target="_blank" rel="noopener noreferrer">meeeetup.com</a>, shipping an event platform with face check-in and its coworking sibling, both for the Japanese market.</p>
     <p class="hero__p hero__p--before">Before that, frontend at KBZ Bank, Myanmar's largest private bank, and enterprise work across Myanmar, Singapore and Thailand. Off the clock: reading, and time with family.</p>
+    <p class="hero__avail"><span class="hero__dot" aria-hidden="true"></span>Open to full-stack roles · remote from Yangon (UTC+6:30) · open to relocation</p>
   </div>
   <div class="hero__cta">
     <Button tone="accent" href="/resume">Résumé</Button>
@@ -47,7 +48,9 @@ const years = span >= 1 ? (span === 1 ? "1+ year" : `${span}+ years`) : null;
   .hero__lead {font-size:var(--text-xl);line-height:1.5;letter-spacing:-.01em;color:var(--color-ink);margin:0 0 var(--spacing-6);animation:hero-in .5s var(--ease-out) .1s both;--rise:8px}
   .hero__body {animation:hero-in .5s var(--ease-out) .18s both;--rise:6px}
   .hero__p {font-size:var(--text-base);color:var(--color-ink-muted);margin:0 0 var(--spacing-3)}
-  .hero__p--before {margin-bottom:var(--spacing-8)}
+  .hero__p--before {margin-bottom:var(--spacing-6)}
+  .hero__avail {display:flex;align-items:baseline;gap:8px;margin:0 0 var(--spacing-8);font:500 var(--text-xs)/1.5 var(--font-mono);color:var(--color-ink)}
+  .hero__dot {flex:none;width:7px;height:7px;border-radius:50%;background:var(--color-thermos);transform:translateY(-1px)}
   .hero__p a {color:var(--color-ink)}
   .hero__cta {display:flex;align-items:center;gap:10px;flex-wrap:wrap;animation:hero-in .5s var(--ease-out) .24s both;--rise:4px}
   .wavy {text-decoration:underline wavy var(--color-accent);text-decoration-thickness:1.5px;text-underline-offset:5px;text-decoration-skip-ink:none;transition:text-decoration-color .2s}

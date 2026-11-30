@@ -22,9 +22,9 @@ export interface StackCategory {
 }
 
 /**
- * The Tech stack shown on Home and /stack: everything Min has shipped with,
- * from the résumé and the project write-ups (concepts like RAG or RBAC stay in
- * the prose). Every item is also in the résumé skills (src/data/resume.ts) and
+ * The full Tech stack on /stack: everything Min has shipped with, from the
+ * résumé and the project write-ups (concepts like RAG or RBAC stay in the
+ * prose). Every item is also in the résumé skills (src/data/resume.ts) and
  * the assistant's context (src/lib/portfolio-context.ts); keep the three in sync.
  * Tools without a simple-icons mark use an Iconsax line icon. AWS marks are
  * gone from current simple-icons, so their colours are the last published ones.
@@ -127,3 +127,12 @@ export const stack: StackCategory[] = [
     ],
   },
 ];
+
+/** Home shows only these daily drivers, each with how many projects use it; the rest are on /stack. */
+const CORE = ["TypeScript", "React", "Next.js", "NestJS", "PostgreSQL", "Prisma", "Tailwind CSS", "Zod"];
+
+export const core: StackItem[] = CORE.map((name) => {
+  const item = stack.flatMap((g) => g.items).find((i) => i.name === name);
+  if (!item) throw new Error(`core stack names "${name}", which is not in the stack`);
+  return item;
+});

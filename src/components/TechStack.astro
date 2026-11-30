@@ -1,9 +1,8 @@
 ---
 /**
- * The tech stack as category rows (Doop Home "Tech stack"): a mono label, then
- * the tools as pills. Used on Home and on /stack; the list is src/data/stack.ts.
- * Inside a `.fade-in-up` section (Home) the rows enter one after another when
- * the section scrolls into view; on /stack they are simply there.
+ * The full tech stack on /stack as category rows (Doop Home "Tech stack"): a
+ * mono label, then the tools as pills. The list is src/data/stack.ts; Home
+ * shows only the core tools (components/home/StackSection.astro).
  */
 import TechPill from "./TechPill.astro";
 import { stack } from "../data/stack";
