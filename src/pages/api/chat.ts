@@ -236,5 +236,41 @@ export const POST: APIRoute = async ({ request, locals }) => {
     },
   });
 
-  return result.toTextStreamResponse();
+  // Wait for the first words before answering 200: a model or gateway failure
+  // (e.g. an empty balance) used to stream an empty 200, a blank bubble.
+  const parts = result.fullStream[Symbol.asyncIterator]();
+  let first: string | null = null;
+  while (first === null) {
+    const { done, value } = await parts.next();
+    if (done) break;
+    if (value.type === "error") {
+      console.error("chat model failed:", value.error);
+      break;
+    }
+    if (value.type === "text-delta" && value.text) first = value.text;
+  }
+  if (first === null) return new Response("Ask Min is unavailable right now.", { status: 503 });
+  const firstText = first;
+
+  const encoder = new TextEncoder();
+  const body = new ReadableStream<Uint8Array>({
+    start(controller) {
+      controller.enqueue(encoder.encode(firstText));
+    },
+    async pull(controller) {
+      for (;;) {
+        const { done, value } = await parts.next();
+        if (done) return controller.close();
+        if (value.type === "error") {
+          console.error("chat model failed mid-answer:", value.error);
+          return controller.close();
+        }
+        if (value.type === "text-delta" && value.text) return controller.enqueue(encoder.encode(value.text));
+      }
+    },
+    async cancel() {
+      await parts.return?.();
+    },
+  });
+  return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 };

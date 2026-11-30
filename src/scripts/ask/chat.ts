@@ -17,6 +17,7 @@ const MAX_STORED = 30;
 export const GREETING = "Hi! I'm Min's assistant. Ask me about his experience, projects, skills, or writing.";
 const RATE_LIMITED = "You're sending messages too quickly. Please wait a moment and try again.";
 const FAILED = "Sorry, something went wrong. Please try again later.";
+const UNAVAILABLE = "Ask Min is unavailable right now. You can email Min at hello@minkhantkyaw.com.";
 const EMPTY = "(no response)";
 
 // Trivial messages answered locally — no network call, no tokens. Matched
@@ -86,7 +87,7 @@ export async function streamReply(messages: ChatMessage[], onText: (text: string
         },
       }),
     });
-    if (!res.ok || !res.body) return { ok: false, message: res.status === 429 ? RATE_LIMITED : FAILED };
+    if (!res.ok || !res.body) return { ok: false, message: res.status === 429 ? RATE_LIMITED : res.status === 503 ? UNAVAILABLE : FAILED };
 
     const reader = res.body.getReader();
     const decoder = new TextDecoder();
