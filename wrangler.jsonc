@@ -24,7 +24,8 @@
     { "binding": "SESSION", "id": "dff949d04f894d9cb70648a7872c68e8" }
   ]
 
-  // Secrets — DO NOT put here. Set them once per Pages project:
-  //   wrangler pages secret put LLM_API_KEY
-  //   wrangler pages secret put INSTANT_APP_ADMIN_TOKEN
+  // Secrets — DO NOT put here. Set them once per Pages project, then redeploy
+  // (a secret only reaches deployments made after it changed):
+  //   wrangler pages secret put LLM_API_KEY --project-name minkhantkyaw-portfolio   (an OpenRouter key, sk-or-…)
+  //   wrangler pages secret put INSTANT_APP_ADMIN_TOKEN --project-name minkhantkyaw-portfolio
 }
