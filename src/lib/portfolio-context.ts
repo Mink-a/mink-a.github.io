@@ -93,7 +93,8 @@ The site is a statically generated Astro site, so the linked pages are HTML. Pri
 
 ## Key pages
 
-- [Home / About](${url("/")}): Bio, current and past roles, featured projects, and recent writing.
+- [Home](${url("/")}): Current and past roles, featured projects, and recent writing.
+- [About](${url("/about/")}): Bio and photo: current work, background, education, and how to reach him.
 - [Projects](${url("/projects/")}): Full list of selected projects with descriptions and tech stacks.
 - [Writing](${url("/writing/")}): Engineering notes and articles.
 - [Resume](${url("/resume/")}): Condensed CV covering experience, selected projects, and contact details. Downloadable PDF: ${url("/Min-Khant-Kyaw-Resume.pdf")}

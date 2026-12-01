@@ -1,0 +1,69 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import PageHeader from "../components/PageHeader.astro";
+import BlurImage from "../components/BlurImage.astro";
+import { headshot, person } from "../data/person";
+
+// Google's profile-page markup: this page is about one person.
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": "https://minkhantkyaw.com/about/#profile",
+  url: "https://minkhantkyaw.com/about/",
+  name: "About Min Khant Kyaw",
+  mainEntity: person,
+};
+---
+<Base
+  title="About Min Khant Kyaw — Full-stack Software Engineer"
+  description="Min Khant Kyaw is a full-stack software engineer in Yangon, Myanmar: his work at Meeeetup, KBZ Bank and MIT, his education, and how to reach him."
+  schema={schema}
+>
+  <Breadcrumb visible={false} items={[
+    { label: "Home", href: "/" },
+    { label: "About" },
+  ]} />
+
+  <PageHeader
+    meta="About"
+    title="Min Khant Kyaw"
+    lead="Full-stack software engineer in Yangon, Myanmar."
+  >
+    <BlurImage
+      slot="aside"
+      src={headshot}
+      alt="Min Khant Kyaw"
+      priority
+      sizes="168px"
+      class="about-photo rounded-lg border border-line"
+    />
+  </PageHeader>
+
+  <div class="prose page-col">
+    <p>I'm Min Khant Kyaw, a full-stack software engineer based in Yangon, Myanmar. I build products end to end: the interface, the API and the architecture underneath. I'm happiest where visual design meets system design, and I lean toward simple solutions over clever ones.</p>
+
+    <h2>Now</h2>
+    <p>Since January 2025 I've been a software engineer at <a href="https://www.meeeetup.com" target="_blank" rel="noopener noreferrer">Meeeetup</a>, working remotely on products for the Japanese market: an <a href="/projects/01-event-recognition/">event platform</a> with face check-in and its <a href="/projects/02-coworking-platform/">coworking sibling</a>, both on one shared multi-tenant Next.js engine, alongside an AI face-identity SaaS. How the face check-in stays fast and cheap is in <a href="/writing/2026-11-30-face-check-in-under-a-second/">Face check-in under a second</a>.</p>
+
+    <h2>Before</h2>
+    <p>From November 2023 to January 2025 I was a frontend engineer at KBZ Bank, Myanmar's largest private bank, building customer-facing and internal systems: <a href="/projects/03-kbz-cash-management/">cash management</a> for branches and ATMs, a <a href="/projects/07-kbz-payroll-h2h/">host-to-host payroll tool</a>, and an <a href="/projects/06-kbz-nps/">NPS platform</a> that prints survey QR codes onto branch queue tickets. Before that I built Odoo ERP solutions at Myanmar Information Technology (MIT) for enterprise clients across Myanmar, Singapore and Thailand.</p>
+    <p>Alongside full-time work I take on freelance projects, such as the <a href="/projects/08-burmauni/">BurmaUni</a> operations portal and the <a href="/projects/12-myanhealth/">MyanHealth</a> health-news site.</p>
+
+    <h2>Education</h2>
+    <p>I studied Computer Engineering at the University of Technology (Yadanarbon Cyber City) from 2015 to 2020, and I'm in the final year of an online BSc in Information Science at the European International University (EIU-Paris).</p>
+
+    <h2>Outside work</h2>
+    <p>Burmese is my first language and I work in English; I <a href="/writing/">write</a> about what I build in both. Off the clock: reading, and time with family.</p>
+
+    <h2>Work with me</h2>
+    <p>I'm open to full-stack roles, remote from Yangon (UTC+6:30) or by relocation. Email <a href="mailto:hello@minkhantkyaw.com">hello@minkhantkyaw.com</a>, read my <a href="/resume/">résumé</a>, or find me on <a href="https://github.com/Mink-a" target="_blank" rel="noopener noreferrer">GitHub</a>, <a href="https://www.linkedin.com/in/min-khant-kyaw-56b05724b/" target="_blank" rel="noopener noreferrer">LinkedIn</a> and <a href="https://t.me/mkhant" target="_blank" rel="noopener noreferrer">Telegram</a>.</p>
+  </div>
+</Base>
+
+<style is:global>
+  .about-photo {width:168px}
+  @media (max-width:639.98px) {
+    .about-photo {width:136px}
+  }
+</style>

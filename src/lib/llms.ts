@@ -125,6 +125,7 @@ ${postLines}
 ## Optional
 
 - [Home](${url("/")}): the portfolio home page (HTML).
+- [About](${url("/about/")}): bio and photo (HTML).
 - [All projects](${url("/projects/")}): projects grouped by employer (HTML).
 - [Tech stack](${url("/stack/")}): every tool he has shipped with (HTML).
 - [RSS](${url("/rss.xml")}): new writing.

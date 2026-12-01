@@ -4,8 +4,7 @@ import HomePage from "../components/home/HomePage.astro";
 import DevDataToggle from "../components/home/DevDataToggle.astro";
 import { getCollection } from "astro:content";
 import { work } from "../data/work";
-import { stack } from "../data/stack";
-import { resume } from "../data/resume";
+import { person } from "../data/person";
 import type { HomeData } from "../data/home-fixtures";
 
 const projects = await getCollection("projects");
@@ -40,36 +39,10 @@ const posts = (await getCollection("writing"))
 const data: HomeData = { work: workItems, total: projects.length, rows, span, posts };
 
 const description =
-  "Min Khant Kyaw — full-stack software engineer in TypeScript, focused on frontend, API design, and system architecture. Selected projects, experience, and writing.";
-
-// Google's profile-page markup: the home page is about one person.
-const person = {
-  "@type": "Person",
-  "@id": "https://minkhantkyaw.com/#person",
-  name: "Min Khant Kyaw",
-  jobTitle: "Full-stack Software Engineer",
-  description,
-  url: "https://minkhantkyaw.com/",
-  image: "https://minkhantkyaw.com/og.png",
-  email: "mailto:hello@minkhantkyaw.com",
-  address: { "@type": "PostalAddress", addressLocality: "Yangon", addressCountry: "MM" },
-  knowsLanguage: ["en", "my"],
-  worksFor: { "@type": "Organization", name: "Meeeetup", url: "https://meeeetup.com" },
-  // Only finished studies; an in-progress degree is not an alumni relation.
-  alumniOf: resume.education.filter((e) => !e.date.includes("expected")).map((e) => ({ "@type": "EducationalOrganization", name: e.school })),
-  knowsAbout: stack.flatMap((g) => g.items.map((i) => i.name)),
-  sameAs: ["https://github.com/mink-a", "https://www.linkedin.com/in/min-khant-kyaw-56b05724b/", "https://t.me/mkhant"],
-};
+  "Min Khant Kyaw, full-stack software engineer in Yangon, Myanmar, building TypeScript products end to end: frontend, APIs and architecture.";
 
 const schema = [
-  {
-    "@context": "https://schema.org",
-    "@type": "ProfilePage",
-    "@id": "https://minkhantkyaw.com/#profile",
-    url: "https://minkhantkyaw.com/",
-    name: "Min Khant Kyaw — Full-stack Software Engineer",
-    mainEntity: person,
-  },
+  { "@context": "https://schema.org", ...person },
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -81,7 +54,7 @@ const schema = [
 ];
 ---
 <Base
-  title="Min Khant Kyaw — Full-stack Software Engineer"
+  title="Min Khant Kyaw — Full-stack Software Engineer in Yangon"
   description={description}
   width="full"
   schema={schema}
