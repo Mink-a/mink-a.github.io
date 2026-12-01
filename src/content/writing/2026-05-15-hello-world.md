@@ -44,7 +44,7 @@ Inter is served as a single variable `woff2` (latin subset) from `public/fonts`,
 
 ### The AI assistant
 
-A small chat widget answers questions about my work. It's deliberately vanilla TypeScript, so visitors never download React just to ask a question. It talks to a streaming `/api/chat` endpoint — the only route that opts out of prerendering and runs in a Cloudflare Worker. The endpoint forwards the conversation to an OpenAI-compatible model and streams the reply back token by token; greetings and thanks are answered locally without a model call at all. Requests are rate-limited per IP with Cloudflare **KV**, and each turn is logged to **InstantDB**, which a separate React admin island (`client:only`, so it's never server-rendered) reads. What gets stored is spelled out in the [privacy notice](/privacy).
+A small chat widget answers questions about my work. It's deliberately vanilla TypeScript, so visitors never download React just to ask a question. It talks to a streaming `/api/chat` endpoint — the only route that opts out of prerendering and runs in a Cloudflare Worker. The endpoint forwards the conversation to an OpenAI-compatible model and streams the reply back token by token; greetings and thanks are answered locally without a model call at all. Requests are rate-limited per IP with Cloudflare **KV**, and each turn is logged to **InstantDB**, which a separate React admin island (`client:only`, so it's never server-rendered) reads. What gets stored is spelled out in the [privacy notice](/privacy/).
 
 ### Polish and accessibility
 

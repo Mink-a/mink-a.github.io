@@ -167,7 +167,7 @@ export const resume: ResumeData = {
   ],
   projects: [resumeProject("AI Document Management"), resumeProject("CoBudget")],
   projectsLink: {
-    href: "https://minkhantkyaw.com/projects",
+    href: "https://minkhantkyaw.com/projects/",
     label: "View all projects",
   },
   education: [
