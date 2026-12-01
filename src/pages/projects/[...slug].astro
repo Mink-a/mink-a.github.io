@@ -41,11 +41,11 @@ const schema = {
   url: new URL(`/projects/${project.id}/`, site).href,
   ...(project.data.image && { image: new URL(project.data.image, site).href }),
   ...(project.data.demoUrl && { sameAs: project.data.demoUrl }),
-  creator: { "@id": "https://minkhantkyaw.com/#person" },
+  creator: { "@type": "Person", "@id": "https://minkhantkyaw.com/#person", name: "Min Khant Kyaw", url: "https://minkhantkyaw.com/" },
 };
 ---
 <Base
-  title={`${project.data.title} — Min Khant Kyaw`}
+  title={`${project.data.title} case study — Min Khant Kyaw`}
   description={project.data.description}
   image={project.data.image}
   width="wide"

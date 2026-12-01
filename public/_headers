@@ -1,0 +1,30 @@
+# Cloudflare Pages headers for static files. Responses from the Worker
+# (/api/*) don't get these.
+
+# minkhantkyaw.com is the one indexed host: keep the pages.dev copies
+# (production and every preview deployment) out of search.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+# Markdown twins (for AI agents) name their HTML page as canonical, so search
+# engines index the page, not the .md. The .en.md rule runs after the .md one
+# (which also matches it) and replaces its Link.
+/writing/:slug.md
+  Link: <https://minkhantkyaw.com/writing/:slug/>; rel="canonical"
+
+/writing/:slug.en.md
+  ! Link
+  Link: <https://minkhantkyaw.com/writing/:slug/>; rel="canonical"
+
+/projects/:slug.md
+  Link: <https://minkhantkyaw.com/projects/:slug/>; rel="canonical"
+
+/resume.md
+  Link: <https://minkhantkyaw.com/resume/>; rel="canonical"
+
+# Build assets are content-hashed: a changed file gets a new name.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

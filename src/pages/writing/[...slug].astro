@@ -33,21 +33,22 @@ const formatter = new Intl.DateTimeFormat("en-US", {
 });
 
 const site = Astro.site ?? new URL("https://minkhantkyaw.com");
+const url = new URL(`/writing/${post.id}/`, site).href;
+const author = { "@type": "Person", "@id": "https://minkhantkyaw.com/#person", name: "Min Khant Kyaw", url: "https://minkhantkyaw.com/" };
 const schema = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   headline: post.data.title,
   description: post.data.description,
   datePublished: post.data.pubDate.toISOString(),
+  inLanguage: post.data.lang,
   image: new URL(post.data.cover ?? "/og.png", site).href,
   keywords: post.data.tags.join(", "),
-  url: new URL(`/writing/${post.id}/`, site).href,
-  mainEntityOfPage: new URL(`/writing/${post.id}/`, site).href,
-  author: {
-    "@type": "Person",
-    name: "Min Khant Kyaw",
-    url: "https://minkhantkyaw.com",
-  },
+  url,
+  mainEntityOfPage: url,
+  isPartOf: { "@type": "WebSite", "@id": "https://minkhantkyaw.com/#website", name: "Min Khant Kyaw", url: "https://minkhantkyaw.com/" },
+  author,
+  publisher: author,
 };
 ---
 <Base
@@ -59,6 +60,7 @@ const schema = {
   tags={post.data.tags}
   schema={schema}
   markdown={postMarkdownUrl(post)}
+  lang={post.data.lang}
 >
   <div class="page-col">
     <Breadcrumb items={[

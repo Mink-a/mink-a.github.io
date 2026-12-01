@@ -14,6 +14,8 @@ interface Props {
   schema?: Record<string, unknown> | Record<string, unknown>[];
   /** Path of this page's Markdown version, announced to AI agents. */
   markdown?: string;
+  /** BCP-47 base code of the page's main content; drives og:locale. */
+  lang?: string;
 }
 
 const {
@@ -25,6 +27,7 @@ const {
   tags = [],
   schema,
   markdown,
+  lang = "en",
 } = Astro.props;
 
 const site = Astro.site ?? new URL("https://minkhantkyaw.com");
@@ -34,6 +37,7 @@ const ogImage = new URL(image, site).href;
 const siteCard = image === "/og.png";
 const ogAlt = siteCard ? "Min Khant Kyaw — Full-stack Software Engineer" : title;
 const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
+const ogLocale = ({ en: "en_US", my: "my_MM" } as Record<string, string>)[lang] ?? lang;
 ---
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -58,7 +62,7 @@ const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
 {siteCard && <meta property="og:image:height" content="630" />}
 <meta property="og:image:alt" content={ogAlt} />
 <meta property="og:site_name" content="Min Khant Kyaw" />
-<meta property="og:locale" content="en_US" />
+<meta property="og:locale" content={ogLocale} />
 {ogType === "article" && publishedTime && (
   <meta property="article:published_time" content={publishedTime} />
 )}

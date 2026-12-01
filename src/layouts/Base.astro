@@ -17,6 +17,8 @@ interface Props {
   schema?: Record<string, unknown> | Record<string, unknown>[];
   /** Path of this page's Markdown version, announced to AI agents. */
   markdown?: string;
+  /** BCP-47 base code of the page's main content (og:locale). */
+  lang?: string;
   /** Content column: 640px (`page`), 880px (`wide`, inner pages), or `full` (Home: each section sets its own width). */
   width?: "page" | "wide" | "full";
 }
