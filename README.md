@@ -88,7 +88,7 @@ Add a file to the matching collection; frontmatter is validated against `src/con
 | Field         | Type                  | Notes                                  |
 | ------------- | --------------------- | -------------------------------------- |
 | `title`       | string                | required                               |
-| `type`        | string                | e.g. `"AI-Powered SaaS · MeeeetUp"`    |
+| `type`        | string                | e.g. `"AI-Powered SaaS · Meeeetup"`    |
 | `description` | string                | required                               |
 | `tech`        | string[]              | required                               |
 | `repoUrl`     | url                   | optional                               |

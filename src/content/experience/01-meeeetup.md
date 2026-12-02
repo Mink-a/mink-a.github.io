@@ -1,6 +1,6 @@
 ---
 role: Software Engineer
-company: MeeeetUp
+company: Meeeetup
 companyUrl: https://meeeetup.com
 start: "Jan 2025"
 end: "Present"

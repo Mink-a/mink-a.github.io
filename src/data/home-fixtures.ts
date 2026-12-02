@@ -39,7 +39,7 @@ const worst: HomeData = {
   ],
   total: 140,
   rows: [
-    { id: "01-meeeetup", company: "MeeeetUp", role: "Senior Full-stack Software Engineer, Platform and Developer Experience · remote from Yangon", years: "2025 — now", current: true, logo: "/assets/logos/meeeetup.png" },
+    { id: "01-meeeetup", company: "Meeeetup", role: "Senior Full-stack Software Engineer, Platform and Developer Experience · remote from Yangon", years: "2025 — now", current: true, logo: "/assets/logos/meeeetup.png" },
     { id: "04-mit", company: "Myanmar Information Technology Company Limited", role: "Web Developer", years: "2022 — 2023", current: false },
     { id: "x-ab", company: "AB", role: "QA", years: "2014 — 2015", current: false },
     { id: "x-missing", company: "Kanbawza Bank Limited (KBZ Bank) — Digital Banking Division", role: "Frontend Software Engineer", years: "2023 — 2025", current: false, logo: "/assets/logos/does-not-exist.png" },
