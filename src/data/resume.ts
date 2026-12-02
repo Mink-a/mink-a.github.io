@@ -5,7 +5,6 @@
 //                                     identity/education + renderers)
 
 import { FILL_HEIGHT_MM, PAGE_MARGIN_X_MM, PAGE_MARGIN_Y_MM } from "../lib/resumeFit";
-import { ISX, type IsxName } from "../lib/icons";
 
 export interface Experience {
   role: string;
@@ -39,7 +38,6 @@ export interface ResumeData {
   skills: SkillGroup[];
   projects: Project[];
   projectsLink: { href: string; label: string };
-  /** Rendered last in the narrow column. */
   education: Education[];
   aiNote: { text: string; href: string; label: string };
   /** Names linked wherever they appear in a bullet, e.g. a product. */
@@ -53,11 +51,12 @@ export interface ResumeData {
 export const resumeProjects: readonly Project[] = [
   {
     name: "AI Document Management — RAG",
-    desc: "Hackathon-winning, Google-Drive-style document manager with a LangChain + Chroma RAG pipeline over a local LLM and per-department/user RBAC. React + NestJS.",
+    desc: "Hackathon winner: document search and Q&A with a local LLM, LangChain, Chroma, and role-based access.",
+    link: { href: "https://minkhantkyaw.com/projects/14-ai-document-management/", label: "case study" },
   },
   {
-    name: "CoBudget — Expense splitting",
-    desc: "Mobile-first, offline-first PWA for splitting shared expenses: flexible splits, a realtime feed and a close-based ledger that settles up. React, Supabase, TanStack.",
+    name: "CoBudget — Independent product",
+    desc: "Designed and built CoBudget after a group trip meant settling expenses by spreadsheet. Travelers can record costs offline and see who owes whom at the end. PostgreSQL row-level security keeps each group’s ledger private.",
     link: { href: "https://co-budget-snowy.vercel.app", label: "live demo" },
   },
   {
@@ -81,28 +80,25 @@ export const resumeProject = (name: string): Project => {
 export const resume: ResumeData = {
   name: "Min Khant Kyaw",
   subtitle:
-    "Full-stack software engineer working in TypeScript, focused on frontend, API design, and system architecture — building production web apps end to end.",
+    "Full-stack TypeScript engineer with 4+ years in SaaS and banking. I scope products with clients, design the workflows, and ship the software.",
   location: "Yangon, Myanmar · remote (UTC+6:30) · open to relocation",
   contact: [
     { label: "hello@minkhantkyaw.com", href: "mailto:hello@minkhantkyaw.com" },
     { label: "github.com/Mink-a", href: "https://github.com/Mink-a" },
-    {
-      label: "linkedin.com/in/min-khant-kyaw",
-      href: "https://www.linkedin.com/in/min-khant-kyaw-56b05724b/",
-    },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/min-khant-kyaw-56b05724b/" },
     { label: "minkhantkyaw.com", href: "https://minkhantkyaw.com" },
   ],
   experience: [
     {
       role: "Software Engineer",
-      company: "MeeeetUp",
-      companyUrl: "https://www.meeeetup.com",
+      company: "Meeeetup",
+      companyUrl: "https://meeeetup.com",
       date: "Jan 2025 — Present",
       bullets: [
-        "Build and ship two production Next.js products — an event-management platform and a coworking reception system — on a single shared, multi-tenant engine where a second product launches through configuration rather than a fork (Next.js, React, TypeScript, Turborepo monorepo).",
-        "Modeled the platform's multi-tenant relational domain in Prisma and PostgreSQL, with Zod schemas as the single source of truth across the database, API routes, server actions, and forms.",
-        "Integrated Stripe and Stripe Connect for ticketing and host payouts, and decoupled transactional email from the request path via SQS, AWS Lambda, and SES.",
-        "Engineered a touchless facial check-in pipeline layering in-browser MediaPipe quality gating in front of AWS Rekognition matching to control cost and latency.",
+        "Shipped event ticketing and coworking booking for Japan on one Next.js platform, reusing registration and payments without forking the codebase.",
+        "Built touchless check-in: MediaPipe filters frames in the browser before AWS Rekognition runs a paid match.",
+        "Integrated Stripe Connect payouts; webhook and invoice retries no longer risk duplicate billing records.",
+        "Moved transactional email off the request path with SQS, Lambda and SES.",
       ],
     },
     {
@@ -111,21 +107,18 @@ export const resume: ResumeData = {
       companyUrl: "https://www.kbzbank.com",
       date: "Nov 2023 — Jan 2025",
       bullets: [
-        "Built customer-facing and internal banking systems for Myanmar's largest private bank (500+ branches, 1,300+ ATMs, KBZPay with 19M+ customers) under tight reliability and regulatory requirements (React, NestJS, Oracle Database).",
-        "Developed a full-stack cash-management system tying branch and ATM cash requests to a transport (cash-in-transit) fulfillment workflow.",
-        "Engineered the frontend of a host-to-host payroll tool end to end — an Excel-upload, Zod-validated, editable and virtualized review table modeled as a Redux state machine.",
-        "Extended an NPS platform and integrated it with the branch queue-management system to print survey QR codes onto queue tickets per branch and topic.",
+        "Owned the corporate payroll frontend from the start. Defined the API with backend engineers and built an editor so customers could correct Excel rows before submitting payroll.",
+        "Took over the cash-management system mid-build, connecting branch and ATM cash requests to transport teams.",
+        "Integrated Net Promoter Score surveys with branch queues, printing branch- and topic-specific QR codes on tickets.",
       ],
     },
     {
       role: "Web Developer",
-      company: "MIT",
+      company: "Myanmar Information Technology",
       companyUrl: "https://www.mit.com.mm",
       date: "Oct 2022 — Nov 2023",
       bullets: [
-        "Built and customized Odoo ERP solutions for enterprise clients across vertical markets using Python backend modules and JavaScript frontends.",
-        "Engineered a drag-and-drop room-reservation calendar — a visual booking timeline — for Odoo's free Community edition, where Enterprise planning views aren't available.",
-        "Customized Odoo's point-of-sale for retail clients and integrated it into each client's wider Odoo deployment.",
+        "Built Odoo hotel booking and retail checkout workflows for clients in Myanmar, Singapore and Thailand.",
       ],
     },
     {
@@ -133,39 +126,21 @@ export const resume: ResumeData = {
       company: "Independent",
       date: "2022 — Present",
       bullets: [
-        "Architect and ship full-stack products for clients alongside full-time roles, owning technical decisions from setup through deployment.",
-        "Built BurmaUni, an EdTech operations portal, around a custom JWT-based RBAC system (route / component / action enforcement), a concurrency-safe silent-refresh interceptor, and a reusable URL-state data-table hook across ~20 server-side grids.",
-        "Built MyanHealth, a Burmese-first health-news WordPress theme, with a self-built ad manager and a modern Tailwind CSS v4 + esbuild pipeline.",
+        "Sole engineer on BurmaUni’s ~30-module operations portal. Staff can share filtered views across ~20 tables.",
+        "Replaced MyanHealth’s legacy WordPress builder, preserving published content and adding ad impression and click tracking.",
       ],
     },
   ],
   skills: [
-    { label: "Languages", items: "TypeScript, JavaScript, Python, PHP" },
-    {
-      label: "Frontend",
-      items:
-        "React, Next.js, Astro, Vite, Tailwind CSS, shadcn/ui, React-Bootstrap, TanStack Query / Router / Table, React Router, Redux, Zustand, nuqs, Axios",
-    },
-    {
-      label: "Backend",
-      items:
-        "Node.js, Bun, NestJS, Hono, Next.js (RSC & Server Actions), Odoo (Python), WordPress (PHP), Zod, NextAuth, JWT / RBAC, Stripe & Stripe Connect",
-    },
-    {
-      label: "Data & AI",
-      items: "PostgreSQL, MySQL, OracleDB, Redis, Supabase, Prisma, ChromaDB, LangChain, MediaPipe",
-    },
-    {
-      label: "Cloud",
-      items: "AWS (S3, Rekognition, SES/SNS/SQS, Lambda, Amplify), Cloudflare, Vercel, DigitalOcean, GitHub Pages",
-    },
-    {
-      label: "DevOps & Build",
-      items: "Docker, GitHub Actions, Turborepo, esbuild, PostCSS, Sharp, Satori, Pages CMS, Google Drive API",
-    },
-    { label: "Testing", items: "Vitest, Playwright, e2e (TesterArmy), Storybook" },
+    { label: "Engineering", items: "TypeScript, React, Next.js, Node.js, NestJS, PostgreSQL, Prisma, Python, Vitest, Playwright" },
+    { label: "Cloud & DevOps", items: "AWS, Cloudflare, Docker, GitHub Actions" },
+    { label: "AI & LLMs", items: "Built Ask Min, my portfolio assistant, with the AI SDK." },
+    { label: "AI-assisted coding", items: "I make the design decisions, set agent rules, write custom skills and review what ships. AI writes ~80% of my code." },
+    { label: "Product & design", items: "Defined Burmese typography rules, design tokens and reusable components in Doop before building my portfolio." },
+    { label: "Delivery & leadership", items: "Turn client priorities into scoped features, estimates and sprint plans." },
+    { label: "Communication", items: "Explain technical trade-offs to clients and write guides in English (professional) and Burmese (native)." },
   ],
-  projects: [resumeProject("AI Document Management"), resumeProject("CoBudget")],
+  projects: [resumeProject("CoBudget"), resumeProject("AI Document Management")],
   projectsLink: {
     href: "https://minkhantkyaw.com/projects/",
     label: "View all projects",
@@ -173,22 +148,27 @@ export const resume: ResumeData = {
   education: [
     {
       school: "The European International University (EIU-Paris)",
-      date: "2026 — 2027 (expected)",
-      field: "BSc Information Science, final year, online",
+      date: "Expected 2027",
+      field: "BSc Information Science",
     },
     {
       school: "University of Technology (Yadanarbon Cyber City)",
       date: "2015 — 2020",
-      field: "Computer Engineering",
+      field: "Computer Engineering studies",
     },
   ],
   aiNote: {
-    text: "Machine-readable version of this résumé for AI screeners & ATS:",
-    href: "https://minkhantkyaw.com/llms.txt",
-    label: "minkhantkyaw.com/llms.txt",
+    text: "Plain-text résumé:",
+    href: "https://minkhantkyaw.com/resume.md",
+    label: "minkhantkyaw.com/resume.md",
   },
   inlineLinks: [
-    { text: "BurmaUni", href: "https://burmauni.com" },
+    { text: "touchless check-in", href: "https://minkhantkyaw.com/writing/2026-11-30-face-check-in-under-a-second/" },
+    { text: "transactional email", href: "https://minkhantkyaw.com/projects/02-coworking-platform/" },
+    { text: "write guides", href: "https://minkhantkyaw.com/writing/" },
+    { text: "corporate payroll frontend", href: "https://minkhantkyaw.com/projects/07-kbz-payroll-h2h/" },
+    { text: "cash-management system", href: "https://minkhantkyaw.com/projects/03-kbz-cash-management/" },
+    { text: "BurmaUni", href: "https://minkhantkyaw.com/projects/08-burmauni/" },
     { text: "MyanHealth", href: "https://myanhealth.org" },
   ],
 };
@@ -197,19 +177,12 @@ export const resume: ResumeData = {
  * Styles for the résumé, scoped under `.resume-doc` so they never leak into
  * the site.
  *
- * `--density` (default `1`) is a single dial on VERTICAL whitespace — leading
- * (`line-height`) and vertical margins/gaps/padding — expressed as
- * `calc(<original value> * var(--density))` throughout, so `--density: 1`
- * reproduces the natural layout. Font sizes, letter-spacing, and the `.name`
- * heading are never multiplied. `src/lib/resumeFit.ts` sets it on the
- * document so the taller column fills the page, then overrides it on the
- * shorter column (`main` / `aside` re-derive their own `line-height`) so both
- * columns end on the same line. Horizontal-only gaps are left alone.
+ * `--density` scales the gaps between blocks, not their font sizes or line
+ * heights. `src/lib/resumeFit.ts` sets it so the content fits the page.
  *
  * The sheet is exactly one A4 page on every screen (210mm × 297mm; /resume
  * scales it down on narrow screens instead of reflowing it) and a flex
- * column, so `.layout` absorbs any sub-pixel slack and the footer always sits
- * on the bottom edge — no white tail.
+ * column, so `.content` absorbs any slack and the footer stays at the bottom.
  *
  * Page margins are the sheet's own padding, with `@page { margin: 0 }`: the
  * browser print dialog draws its header/footer (date, title, URL, page
@@ -229,25 +202,21 @@ export const resumeCSS = `
   box-sizing: border-box;
   font-family: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   color: var(--body);
-  font-size: 10.5px;
-  line-height: calc(1.46 * var(--density));
+  font-size: 11.5px;
+  line-height: 16px;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
 .resume-doc a { color: inherit; text-decoration: none; }
 /* On screen, links inside text need more than colour to stand out (WCAG 1.4.1); the PDF stays clean. */
 @media screen {
-  .resume-doc a.company, .resume-doc a.accent, .resume-doc .ai-note a {
+  .resume-doc a {
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 2px;
     text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
   }
 }
-/* Lucide icons, drawn at the site's 1.4px stroke at any size. */
-.resume-doc .ic { flex: none; }
-.resume-doc .ic * { stroke-width: 1.4px; vector-effect: non-scaling-stroke; }
-
 /* On screen: one white A4 page; its padding is the printed page margin, so
    the content box is the same 182mm x 271mm the PDF prints into. */
 @media screen {
@@ -273,10 +242,6 @@ export const resumeCSS = `
 }
 
 .resume-doc header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 28px;
   padding-bottom: calc(16px * var(--density));
   margin-bottom: calc(18px * var(--density));
   border-bottom: 1px solid var(--rule);
@@ -291,35 +256,15 @@ export const resumeCSS = `
 }
 .resume-doc .subtitle {
   font-size: 11px;
-  line-height: calc(1.5 * var(--density));
-  margin: calc(8px * var(--density)) 0 0;
-  max-width: 420px;
+  margin: 16px 0 0;
 }
 .resume-doc .contact {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0;
-  margin-top: -5px;
-  font: 500 9.75px/1.3 "Geist Mono", ui-monospace, monospace;
-  white-space: nowrap;
-  flex-shrink: 0;
+  margin: calc(5px * var(--density)) 0 0;
+  font-size: 10.5px;
 }
-/* Rows on a 24px pitch so each link meets WCAG 2.5.8's target spacing; fixed, not density-scaled. */
-.resume-doc .contact li { display: inline-flex; align-items: center; gap: 6px; min-height: 24px; margin: 0; }
-.resume-doc .contact .ic { color: var(--muted); }
-.resume-doc .layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 232px;
-  gap: 34px;
-  align-items: start;
-  flex: 1 0 auto;
-}
-.resume-doc .main,
-.resume-doc aside { line-height: calc(1.46 * var(--density)); }
+.resume-doc .contact p { margin: 0; }
+.resume-doc .contact a { color: var(--accent); }
+.resume-doc .content { flex: 1 0 auto; }
 .resume-doc h2 {
   display: flex;
   align-items: center;
@@ -327,7 +272,6 @@ export const resumeCSS = `
   color: var(--ink);
   font-size: 12px;
   font-weight: 600;
-  line-height: 1;
   letter-spacing: -0.005em;
   margin: 0 0 calc(10px * var(--density));
 }
@@ -336,38 +280,32 @@ export const resumeCSS = `
 .resume-doc section:last-child { margin-bottom: 0; }
 .resume-doc .entry { margin-bottom: calc(13px * var(--density)); break-inside: avoid; }
 .resume-doc .entry:last-child { margin-bottom: 0; }
-.resume-doc .entry-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-}
-.resume-doc .role { font-weight: 600; color: var(--ink); }
+.resume-doc .date { font-weight: 400; color: var(--muted); white-space: nowrap; }
 .resume-doc .company { color: var(--accent); font-weight: 600; }
-.resume-doc .date { font: 500 9.5px/1.4 "Geist Mono", ui-monospace, monospace; color: var(--muted); white-space: nowrap; flex-shrink: 0; }
-.resume-doc .main ul { margin: calc(5px * var(--density)) 0 0; padding-left: 14px; list-style: disc; }
-.resume-doc .main li { margin-top: calc(3px * var(--density)); }
-.resume-doc .main li::marker { color: var(--muted); }
-.resume-doc .skill-group,
+.resume-doc .entry ul { margin: calc(4px * var(--density)) 0 0; padding-left: 14px; list-style: disc; }
+.resume-doc .entry li + li { margin-top: 3px; }
+.resume-doc .entry li,
+.resume-doc .proj p { text-wrap: pretty; }
+.resume-doc .entry li::marker { color: var(--muted); }
 .resume-doc .proj,
 .resume-doc .edu { margin-bottom: calc(8px * var(--density)); break-inside: avoid; }
-.resume-doc .skill-group:last-child,
 .resume-doc .proj:last-child,
 .resume-doc .edu:last-child { margin-bottom: 0; }
-.resume-doc h3 { font-size: 10.5px; font-weight: 600; color: var(--ink); margin: 0; }
-.resume-doc .skill-group p,
+.resume-doc h3 { font-size: inherit; font-weight: 600; color: var(--ink); margin: 0; }
+.resume-doc .skill-group { margin: 0 0 3px; }
+.resume-doc .skill-group:last-child { margin-bottom: 0; }
+.resume-doc .skill-group strong { color: var(--ink); font-weight: 600; }
 .resume-doc .proj p,
 .resume-doc .edu p { margin: calc(1px * var(--density)) 0 0; }
 .resume-doc .accent { color: var(--accent); }
 .resume-doc .more { margin: calc(8px * var(--density)) 0 0; }
-.resume-doc .more a { display: inline-flex; align-items: center; gap: 4px; color: var(--accent); font-weight: 600; }
+.resume-doc .more a { color: var(--accent); font-weight: 600; }
 .resume-doc .ai-note {
   margin-top: calc(10px * var(--density));
   padding-top: calc(9px * var(--density));
   border-top: 1px solid var(--rule);
-  font: 500 9px/1.4 "Geist Mono", ui-monospace, monospace;
+  font-size: 10px;
   color: var(--muted);
-  text-align: center;
 }
 .resume-doc .ai-note a { color: var(--accent); }
 `;
@@ -392,35 +330,15 @@ const linkify = (text: string, links: ResumeData["inlineLinks"]): string =>
   );
 
 /**
- * Icon bodies on a 24 grid, inlined so the PDF script needs no icon loader:
- * Iconsax Linear (src/lib/icons.ts), plus Lucide's GitHub and LinkedIn marks
- * (Iconsax has no brand icons).
- */
-const isx = (name: IsxName): string => `<g fill="none" stroke="currentColor">${ISX[name]}</g>`;
-const ICONS = {
-  mail: isx("mail"),
-  github: '<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5c.08-1.25-.27-2.48-1-3.5c.28-1.15.28-2.35 0-3.5c0 0-1 0-3 1.5c-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5c-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></g>',
-  linkedin: '<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2a2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6M2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></g>',
-  globe: isx("global"),
-  mapPin: isx("location"),
-  arrowRight: isx("arrow-right"),
-} as const;
-const icon = (name: keyof typeof ICONS, size = 11): string =>
-  `<svg class="ic" width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
-/** The icon for a contact link, by where it points. */
-const contactIcon = (href: string): string =>
-  icon(href.startsWith("mailto:") ? "mail" : href.includes("github.com") ? "github" : href.includes("linkedin.com") ? "linkedin" : "globe");
-
-/**
  * Renders the résumé markup (the inner content of `.resume-doc`). `embedded`:
  * the sheet sits inside a page with its own <h1> (/resume, the admin preview),
  * so the name is not a heading there; the PDF keeps it as the <h1>.
  */
 export function renderResumeBody(data: ResumeData = resume, opts: { embedded?: boolean } = {}): string {
   const nameTag = opts.embedded ? "p" : "h1";
-  const contact =
-    data.contact.map((c) => `<li>${contactIcon(c.href)}<a href="${esc(c.href)}">${esc(c.label)}</a></li>`).join("") +
-    `<li>${icon("mapPin")}<span>${esc(data.location)}</span></li>`;
+  const contact = data.contact
+    .map((c) => `<a href="${esc(c.href)}">${esc(c.label)}</a>`)
+    .join(" · ");
 
   const experience = data.experience
     .map((e) => {
@@ -429,10 +347,7 @@ export function renderResumeBody(data: ResumeData = resume, opts: { embedded?: b
         : `<span class="company">${esc(e.company)}</span>`;
       return `
       <div class="entry">
-        <div class="entry-head">
-          <div class="role">${esc(e.role)} · ${company}</div>
-          <div class="date">${esc(e.date)}</div>
-        </div>
+        <h3>${esc(e.role)} · ${company} <span class="date">· ${esc(e.date)}</span></h3>
         <ul>${e.bullets.map((b) => `<li>${linkify(b, data.inlineLinks)}</li>`).join("")}</ul>
       </div>`;
     })
@@ -441,7 +356,7 @@ export function renderResumeBody(data: ResumeData = resume, opts: { embedded?: b
   const skills = data.skills
     .map(
       (s) =>
-        `<div class="skill-group"><h3>${esc(s.label)}</h3><p>${esc(s.items)}</p></div>`,
+        `<p class="skill-group"><strong>${esc(s.label)}:</strong> ${linkify(s.items, data.inlineLinks)}</p>`,
     )
     .join("");
 
@@ -459,27 +374,24 @@ export function renderResumeBody(data: ResumeData = resume, opts: { embedded?: b
   const education = data.education
     .map(
       (e) =>
-        `<div class="edu"><h3>${esc(e.school)}</h3><p class="date">${esc(e.date)}</p><p>${esc(e.field)}</p></div>`,
+        `<div class="edu"><h3>${esc(e.school)}</h3><p>${esc(e.field)} <span class="date">· ${esc(e.date)}</span></p></div>`,
     )
     .join("");
 
   return `
     <header>
-      <div>
-        <${nameTag} class="name">${esc(data.name)}</${nameTag}>
-        <p class="subtitle">${esc(data.subtitle)}</p>
+      <${nameTag} class="name">${esc(data.name)}</${nameTag}>
+      <p class="subtitle">${esc(data.subtitle)}</p>
+      <div class="contact">
+        <p>${contact}</p>
+        <p>${esc(data.location)}</p>
       </div>
-      <ul class="contact">${contact}</ul>
     </header>
-    <div class="layout">
-      <div class="main">
-        <section><h2>Experience</h2>${experience}</section>
-      </div>
-      <aside>
-        <section><h2>Skills</h2>${skills}</section>
-        <section><h2>Selected Projects</h2>${projects}<p class="more"><a class="accent" href="${esc(data.projectsLink.href)}">${esc(data.projectsLink.label)}${icon("arrowRight")}</a></p></section>
-        <section><h2>Education</h2>${education}</section>
-      </aside>
+    <div class="content">
+      <section><h2>Experience</h2>${experience}</section>
+      <section><h2>Selected Projects</h2>${projects}<p class="more"><a href="${esc(data.projectsLink.href)}">${esc(data.projectsLink.label)}</a></p></section>
+      <section><h2>Skills</h2>${skills}</section>
+      <section><h2>Education</h2>${education}</section>
     </div>
     <footer class="ai-note">${esc(data.aiNote.text)} <a href="${esc(data.aiNote.href)}">${esc(data.aiNote.label)}</a></footer>`;
 }
@@ -496,24 +408,28 @@ export function renderResumeMarkdown(data: ResumeData = resume): string {
     "## Experience",
   ];
 
+  const linked = (text: string) => data.inlineLinks.reduce(
+    (value, l) => value.replace(l.text, `[${l.text}](${l.href})`),
+    text,
+  );
   for (const e of data.experience) {
     const company = e.companyUrl ? `[${e.company}](${e.companyUrl})` : e.company;
     lines.push("", `### ${e.role} · ${company}`, `_${e.date}_`, "");
-    for (const b of e.bullets) lines.push(`- ${b}`);
+    for (const b of e.bullets) lines.push(`- ${linked(b)}`);
   }
 
-  lines.push("", "## Skills", "");
-  for (const s of data.skills) lines.push(`**${s.label}:** ${s.items}`, "");
-
-  lines.push("## Selected Projects");
+  lines.push("", "## Selected Projects");
   for (const p of data.projects) {
     lines.push("", `### ${p.name}`, p.link ? `[${p.link.label}](${p.link.href}) · ${p.desc}` : p.desc);
   }
   lines.push("", `[${data.projectsLink.label}](${data.projectsLink.href})`);
 
-  lines.push("", "## Education");
+  lines.push("", "## Skills", "");
+  for (const s of data.skills) lines.push(`**${s.label}:** ${linked(s.items)}`, "");
+
+  lines.push("## Education");
   for (const e of data.education) {
-    lines.push("", `### ${e.school}`, `_${e.date}_`, e.field);
+    lines.push("", `### ${e.school}`, e.field, `_${e.date}_`);
   }
 
   return lines.join("\n") + "\n";

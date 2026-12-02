@@ -68,11 +68,8 @@ try {
       const pdfPath = path.join(root, "public", target.file);
       const pdf = await page.pdf({ path: pdfPath, preferCSSPageSize: true, printBackground: true });
       const pages = (Buffer.from(pdf).toString("latin1").match(/\/Type\s*\/Page(?!s)/g) ?? []).length;
-      const balanced = fit.balanced
-        ? `, ${fit.balanced.column} balanced at ${fit.balanced.density}`
-        : "";
       console.log(
-        `Wrote ${path.relative(root, pdfPath)} — density ${fit.density}${balanced}, height ` +
+        `Wrote ${path.relative(root, pdfPath)} — density ${fit.density}, height ` +
           `${fit.heightMm.toFixed(1)}mm = ${((fit.heightMm / FILL_HEIGHT_MM) * 100).toFixed(1)}% ` +
           `of the fill height, ${pages} page${pages === 1 ? "" : "s"}` +
           (fit.fits ? "" : " — DOES NOT FIT at density floor"),
