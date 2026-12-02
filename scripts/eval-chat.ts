@@ -2,8 +2,7 @@
  * Ask Min eval harness: runs every case in evals/chat-cases.ts through the
  * production prompt (src/lib/chatPrompt.ts) and model, then checks the
  * answer with patterns and an LLM judge that compares each claim against
- * the knowledge base. Calls the model directly, so nothing is logged to
- * InstantDB.
+ * the knowledge base. Calls the model directly, bypassing /api/chat.
  *
  *   bun run build                  # the knowledge base comes from dist/llms-full.txt
  *   bun run eval:chat              # all cases

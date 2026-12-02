@@ -4,28 +4,7 @@ import mdx from '@astrojs/mdx';
 import icon from 'astro-icon';
 import sitemap from '@astrojs/sitemap';
 import cloudflare from '@astrojs/cloudflare';
-import react from '@astrojs/react';
 import { readFileSync, readdirSync } from 'node:fs';
-
-// The Cloudflare adapter aliases `react-dom/server` → `react-dom/server.browser`
-// for the Worker build, but that file touches `MessageChannel` at module load
-// and workerd doesn't define it, so the Worker crashes on boot (renderers.mjs is
-// imported eagerly). `server.edge` is API-compatible and avoids MessageChannel.
-// Apply it at BUILD only: in dev, `server.edge` is a CJS module whose top-level
-// `require` breaks Vite's SSR module runner ("require is not defined"), and Node
-// dev provides MessageChannel anyway.
-/** @type {import('astro').AstroIntegration} */
-const reactDomServerEdgeForWorker = {
-  name: 'react-dom-server-edge-for-worker',
-  hooks: {
-    'astro:config:setup': ({ command, updateConfig }) => {
-      if (command !== 'build') return;
-      updateConfig({
-        vite: { resolve: { alias: { 'react-dom/server': 'react-dom/server.edge' } } },
-      });
-    },
-  },
-};
 
 // @astrojs/sitemap emits bare <loc> entries. Give writing posts an accurate
 // <lastmod> from their pubDate (the freshness signal Google actually uses).
@@ -67,18 +46,15 @@ export default defineConfig({
     shikiConfig: { theme: 'github-dark-default' },
   },
   integrations: [
-    reactDomServerEdgeForWorker,
     mdx(),
     icon(),
     sitemap({
-      filter: (page) => !page.includes('/admin'),
       serialize(item) {
         const lastmod = writingLastmodByUrl[item.url];
         if (lastmod) item.lastmod = lastmod;
         return item;
       },
     }),
-    react(),
   ],
   vite: {
     plugins: [tailwindcss()],

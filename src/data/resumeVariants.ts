@@ -1,7 +1,7 @@
-// Focused résumé variants, shown ONLY in the admin panel (src/components/admin/
-// ResumeVariants.tsx). Nothing public imports this module: no page, no PDF in
-// public/, no llms.txt — it is bundled solely into the client-only admin
-// island. To change a variant, edit it here; the admin preview refits itself.
+// Focused résumé variants, rendered only locally as PDFs:
+// `bun run resume:pdf frontend` writes resumes/Min-Khant-Kyaw-Frontend.pdf
+// (gitignored). Nothing on the site imports this module: no page, no PDF in
+// public/, no llms.txt. To change a variant, edit it here and re-run.
 //
 // Identity, contact, education and the footer come from the public résumé
 // (src/data/resume.ts) so they never drift. Everything a variant is meant to
@@ -14,9 +14,7 @@ export type ResumeVariantSlug = "fullstack" | "frontend" | "backend";
 
 export interface ResumeVariant {
   slug: ResumeVariantSlug;
-  /** Tab label in the admin panel. */
-  label: string;
-  /** Suggested PDF file name (without extension). */
+  /** PDF file name (without extension). */
   fileName: string;
   data: ResumeData;
 }
@@ -150,7 +148,7 @@ const backend: ResumeData = {
 
 export const resumeVariants: readonly ResumeVariant[] = [
   // Full-stack is the public résumé as-is.
-  { slug: "fullstack", label: "Full-stack", fileName: "Min-Khant-Kyaw-Fullstack", data: resume },
-  { slug: "frontend", label: "Frontend", fileName: "Min-Khant-Kyaw-Frontend", data: frontend },
-  { slug: "backend", label: "Backend", fileName: "Min-Khant-Kyaw-Backend", data: backend },
+  { slug: "fullstack", fileName: "Min-Khant-Kyaw-Fullstack", data: resume },
+  { slug: "frontend", fileName: "Min-Khant-Kyaw-Frontend", data: frontend },
+  { slug: "backend", fileName: "Min-Khant-Kyaw-Backend", data: backend },
 ];

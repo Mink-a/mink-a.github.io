@@ -1,7 +1,7 @@
 // Single source of truth for the résumé. Consumed by:
 //   - src/pages/resume.astro         (on-page A4 sheet, fitted live)
 //   - scripts/resume-pdf.ts          (static A4 PDF in public/)
-//   - src/data/resumeVariants.ts     (admin-only focused variants: shared
+//   - src/data/resumeVariants.ts     (local-only focused variants: shared
 //                                     identity/education + renderers)
 
 import { FILL_HEIGHT_MM, PAGE_MARGIN_X_MM, PAGE_MARGIN_Y_MM } from "../lib/resumeFit";
@@ -46,7 +46,7 @@ export interface ResumeData {
 
 /**
  * Every project the résumé can show. The public résumé picks two that don't
- * repeat its Experience; the admin variants pick their own by name.
+ * repeat its Experience; the variants pick their own by name.
  */
 export const resumeProjects: readonly Project[] = [
   {
@@ -331,8 +331,8 @@ const linkify = (text: string, links: ResumeData["inlineLinks"]): string =>
 
 /**
  * Renders the résumé markup (the inner content of `.resume-doc`). `embedded`:
- * the sheet sits inside a page with its own <h1> (/resume, the admin preview),
- * so the name is not a heading there; the PDF keeps it as the <h1>.
+ * the sheet sits inside a page with its own <h1> (/resume), so the name is not
+ * a heading there; the PDF keeps it as the <h1>.
  */
 export function renderResumeBody(data: ResumeData = resume, opts: { embedded?: boolean } = {}): string {
   const nameTag = opts.embedded ? "p" : "h1";

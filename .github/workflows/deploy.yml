@@ -6,11 +6,10 @@ on:
   workflow_dispatch:
 
 # Required repo configuration (Settings → Secrets and variables → Actions):
-#   Variables: PUBLIC_INSTANT_APP_ID   (public InstantDB app id, inlined at build)
 #   Secrets:   CLOUDFLARE_API_TOKEN    (token with "Cloudflare Pages: Edit")
 #              CLOUDFLARE_ACCOUNT_ID
-# Cloudflare Pages project secrets (set once via `wrangler pages secret put`):
-#   LLM_API_KEY, INSTANT_APP_ADMIN_TOKEN
+# Cloudflare Pages project secret (set once via `wrangler pages secret put`):
+#   LLM_API_KEY
 
 concurrency:
   group: cf-pages
@@ -41,8 +40,6 @@ jobs:
         run: bun run build
         env:
           PUPPETEER_SKIP_DOWNLOAD: "true"
-          # Public, non-secret; baked into the client + worker bundles at build.
-          PUBLIC_INSTANT_APP_ID: ${{ vars.PUBLIC_INSTANT_APP_ID }}
 
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3

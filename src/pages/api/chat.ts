@@ -1,7 +1,6 @@
 import type { APIRoute } from "astro";
 import type { ModelMessage } from "ai";
 import { streamText } from "ai";
-import { init as initAdmin, id } from "@instantdb/admin";
 import { z } from "zod";
 import { buildKnowledgeBase } from "../../lib/portfolio-context";
 import { DEFAULT_MODEL, MAX_OUTPUT_TOKENS, buildSystemPrompt, chatModel } from "../../lib/chatPrompt";
@@ -19,7 +18,6 @@ const RATE_LIMIT_MAX = 20;
 const RATE_LIMIT_WINDOW_S = 60 * 60;
 
 const bodySchema = z.object({
-  visitorId: z.uuid(),
   messages: z
     .array(
       z.object({
@@ -32,39 +30,9 @@ const bodySchema = z.object({
   client: z
     .object({
       timezone: z.string().max(100).optional(),
-      locale: z.string().max(40).optional(),
-      screen: z.string().max(40).optional(),
-      referrer: z.string().max(500).optional(),
     })
     .optional(),
 });
-
-function parseUserAgent(ua: string): { browser?: string; os?: string; device?: string } {
-  const browser = /Edg\//.test(ua)
-    ? "Edge"
-    : /OPR\/|Opera/.test(ua)
-      ? "Opera"
-      : /Firefox\//.test(ua)
-        ? "Firefox"
-        : /Chrome\//.test(ua)
-          ? "Chrome"
-          : /Safari\//.test(ua)
-            ? "Safari"
-            : undefined;
-  const os = /Windows/.test(ua)
-    ? "Windows"
-    : /Android/.test(ua)
-      ? "Android"
-      : /(iPhone|iPad|iPod)/.test(ua)
-        ? "iOS"
-        : /Mac OS X/.test(ua)
-          ? "macOS"
-          : /Linux/.test(ua)
-            ? "Linux"
-            : undefined;
-  const device = /Mobi|Android|iPhone|iPad|iPod/.test(ua) ? "Mobile" : "Desktop";
-  return { browser, os, device };
-}
 
 async function checkRateLimit(
   kv: KVNamespace,
@@ -98,77 +66,6 @@ async function checkRateLimit(
   return { ok: true };
 }
 
-interface LogTurnInput {
-  appId: string;
-  adminToken: string;
-  visitorId: string;
-  userText: string;
-  userAt: number;
-  assistantText: string;
-  assistantAt: number;
-  model: string;
-  inputTokens?: number;
-  outputTokens?: number;
-  context: {
-    userAgent: string;
-    timezone?: string;
-    locale?: string;
-    screen?: string;
-    referrer?: string;
-    country?: string;
-    city?: string;
-  };
-}
-
-async function logTurn(input: LogTurnInput): Promise<void> {
-  // No schema passed on purpose: that keeps the Admin SDK in attribute
-  // auto-create mode, so logging works without a prior `instant-cli push`.
-  const db = initAdmin({ appId: input.appId, adminToken: input.adminToken });
-
-  // The session entity id IS the visitor's UUID, so we look it up by primary
-  // key (always indexed) — no dependency on a pushed/typed schema or a link.
-  const sessionId = input.visitorId;
-  const { sessions } = await db.query({
-    sessions: { $: { where: { id: sessionId } } },
-  });
-  const exists = sessions.length > 0;
-
-  const sessionTx = exists
-    ? db.tx.sessions[sessionId].update({ lastSeenAt: input.assistantAt })
-    : db.tx.sessions[sessionId].update({
-        visitorId: input.visitorId,
-        timezone: input.context.timezone ?? "unknown",
-        locale: input.context.locale ?? "unknown",
-        userAgent: input.context.userAgent,
-        ...parseUserAgent(input.context.userAgent),
-        screen: input.context.screen,
-        referrer: input.context.referrer,
-        country: input.context.country,
-        city: input.context.city,
-        startedAt: input.userAt,
-        lastSeenAt: input.assistantAt,
-      });
-
-  await db.transact([
-    sessionTx,
-    db.tx.messages[id()].update({
-      sessionId,
-      role: "user",
-      content: input.userText,
-      createdAt: input.userAt,
-    }),
-    db.tx.messages[id()].update({
-      sessionId,
-      role: "assistant",
-      content: input.assistantText,
-      model: input.model,
-      inputTokens: input.inputTokens,
-      outputTokens: input.outputTokens,
-      createdAt: input.assistantAt,
-    }),
-  ]);
-}
-
 export const POST: APIRoute = async ({ request, locals }) => {
   const env = locals.runtime.env;
 
@@ -180,7 +77,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
   if (!parsed.success) {
     return new Response("Invalid request.", { status: 400 });
   }
-  const { visitorId, messages, client } = parsed.data;
+  const { messages, client } = parsed.data;
 
   const ip = request.headers.get("cf-connecting-ip") ?? "unknown";
   const rate = await checkRateLimit(env.RATE_LIMIT, ip);
@@ -194,13 +91,8 @@ export const POST: APIRoute = async ({ request, locals }) => {
   const origin = new URL(request.url).origin;
   const system = buildSystemPrompt(await buildKnowledgeBase(origin), { timeZone: client?.timezone });
 
-  const lastUser = [...messages].reverse().find((m) => m.role === "user");
-
   const modelId = env.LLM_MODEL ?? DEFAULT_MODEL;
   const model = chatModel({ apiKey: env.LLM_API_KEY, baseURL: env.LLM_BASE_URL, model: modelId });
-  const userAt = Date.now();
-  const appId = import.meta.env.PUBLIC_INSTANT_APP_ID;
-  const canLog = Boolean(appId && env.INSTANT_APP_ADMIN_TOKEN && lastUser);
 
   const result = streamText({
     model,
@@ -208,32 +100,6 @@ export const POST: APIRoute = async ({ request, locals }) => {
     messages: messages as ModelMessage[],
     maxOutputTokens: MAX_OUTPUT_TOKENS,
     abortSignal: request.signal,
-    onFinish: ({ text, usage }) => {
-      if (!canLog || !lastUser) return;
-      locals.runtime.ctx.waitUntil(
-        logTurn({
-          appId,
-          adminToken: env.INSTANT_APP_ADMIN_TOKEN,
-          visitorId,
-          userText: lastUser.content,
-          userAt,
-          assistantText: text,
-          assistantAt: Date.now(),
-          model: modelId,
-          inputTokens: usage.inputTokens,
-          outputTokens: usage.outputTokens,
-          context: {
-            userAgent: request.headers.get("user-agent") ?? "unknown",
-            timezone: client?.timezone,
-            locale: client?.locale,
-            screen: client?.screen,
-            referrer: client?.referrer,
-            country: locals.runtime.cf?.country,
-            city: locals.runtime.cf?.city,
-          },
-        }).catch((err) => console.error("chat log failed:", err)),
-      );
-    },
   });
 
   // Wait for the first words before answering 200: a model or gateway failure

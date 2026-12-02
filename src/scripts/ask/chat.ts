@@ -1,5 +1,5 @@
 /**
- * Ask Min data and network, no DOM: visitor id, tab-scoped history, canned
+ * Ask Min data and network, no DOM: tab-scoped history, canned
  * replies for pleasantries, and the streaming call to /api/chat. Storage keys,
  * the request body and every user-facing message match the original widget.
  */
@@ -8,7 +8,6 @@ export interface ChatMessage {
   content: string;
 }
 
-const STORAGE_VISITOR = "mkk-chat-visitor";
 const STORAGE_HISTORY = "mkk-chat-history";
 const MAX_SEND = 8;
 export const MAX_CONTENT = 8000; // keep in sync with the server's per-message cap and the textarea's maxlength
@@ -36,15 +35,6 @@ export function cannedReply(raw: string): string | null {
   if (THANKS.has(t)) return "You're welcome! Anything else you'd like to know about Min?";
   if (FAREWELLS.has(t)) return "Thanks for stopping by — come back anytime!";
   return null;
-}
-
-function getVisitorId(): string {
-  let v = localStorage.getItem(STORAGE_VISITOR);
-  if (!v) {
-    v = crypto.randomUUID();
-    localStorage.setItem(STORAGE_VISITOR, v);
-  }
-  return v;
 }
 
 /** Tab-scoped history; anything that isn't a list of {role, content} messages is dropped. */
@@ -77,14 +67,8 @@ export async function streamReply(messages: ChatMessage[], onText: (text: string
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({
-        visitorId: getVisitorId(),
         messages: messages.slice(-MAX_SEND).map((m) => ({ role: m.role, content: m.content.slice(0, MAX_CONTENT) })),
-        client: {
-          timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-          locale: navigator.language,
-          screen: `${window.screen.width}x${window.screen.height}`,
-          referrer: document.referrer || undefined,
-        },
+        client: { timezone: Intl.DateTimeFormat().resolvedOptions().timeZone },
       }),
     });
     if (!res.ok || !res.body) return { ok: false, message: res.status === 429 ? RATE_LIMITED : res.status === 503 ? UNAVAILABLE : FAILED };

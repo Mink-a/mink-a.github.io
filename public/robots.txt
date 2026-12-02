@@ -1,7 +1,6 @@
 # minkhantkyaw.com — every crawler is welcome, including search engines, AI
 # search and AI assistants. Content-Signal (https://contentsignals.org): use
 # for search and as AI input (answers, agents). AI training: no stated preference.
-# /admin stays crawlable on purpose: it carries noindex, which a Disallow would hide.
 User-agent: *
 Content-Signal: search=yes, ai-input=yes
 Allow: /

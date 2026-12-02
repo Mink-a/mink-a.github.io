@@ -36,3 +36,6 @@ docs/superpowers/
 
 # Git worktrees for feature work
 .worktrees/
+
+# Local-only résumé variant PDFs (bun run resume:pdf <variant>)
+resumes/

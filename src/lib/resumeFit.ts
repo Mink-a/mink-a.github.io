@@ -141,17 +141,13 @@ async function fitResumeInBrowser(
 }
 
 /**
- * Fits a résumé sheet (by default the page's `[data-resume-doc]` element)
- * using the résumé styles in `#resume-css`, then applies the result:
- * `--density`, `data-density`, and `data-print-height-mm` on the sheet.
+ * Fits the page's résumé sheet (`[data-resume-doc]`) using the résumé styles
+ * in `#resume-css`, then applies the result: `--density`, `data-density`,
+ * and `data-print-height-mm` on the sheet.
  * Returns `undefined` when there is no résumé to fit.
- * Pass the sheet explicitly when its content can be swapped during a fit
- * (the admin preview), so a stale result lands on the measured element.
  */
-export async function fitResumeDocument(
-  fontBase: string,
-  docEl: HTMLElement | null = document.querySelector<HTMLElement>("[data-resume-doc]"),
-): Promise<FitResult | undefined> {
+export async function fitResumeDocument(fontBase: string): Promise<FitResult | undefined> {
+  const docEl = document.querySelector<HTMLElement>("[data-resume-doc]");
   const css = document.getElementById("resume-css")?.textContent;
   if (!docEl || !css) return undefined;
   const result = await fitResumeInBrowser(docEl.innerHTML, css, fontBase);
