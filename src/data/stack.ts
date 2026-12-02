@@ -24,8 +24,7 @@ export interface StackCategory {
 /**
  * The full Tech stack on /stack: everything Min has shipped with, from the
  * résumé and the project write-ups (concepts like RAG or RBAC stay in the
- * prose). Every item is also in the résumé skills (src/data/resume.ts) and
- * the assistant's context (src/lib/portfolio-context.ts); keep the three in sync.
+ * prose). The assistant uses this inventory; the A4 résumé keeps a shortlist.
  * Tools without a simple-icons mark use an Iconsax line icon. AWS marks are
  * gone from current simple-icons, so their colours are the last published ones.
  */

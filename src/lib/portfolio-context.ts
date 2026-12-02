@@ -1,5 +1,6 @@
 import { getCollection } from "astro:content";
 import { capabilities } from "../data/capabilities";
+import { stack } from "../data/stack";
 
 /**
  * Portfolio content as one full, link-rich markdown doc — `buildKnowledgeBase(origin)`.
@@ -8,17 +9,9 @@ import { capabilities } from "../data/capabilities";
  * descriptions) as crawlers/LLMs. Deterministic per deploy, memoized per origin.
  */
 
-const techStack: [string, string][] = [
-  ["Languages", "TypeScript, JavaScript, Python, PHP"],
-  ["Frontend", "React, Next.js, Astro, Vite, Tailwind CSS, shadcn/ui, React-Bootstrap, TanStack Query / Router / Table, React Router, Redux, Zustand, nuqs, Axios"],
-  ["Backend", "Node.js, Bun, NestJS, Hono, Next.js (RSC & Server Actions), Odoo (Python), WordPress (PHP), Zod, NextAuth, JWT / RBAC, Stripe & Stripe Connect"],
-  ["Data & AI", "PostgreSQL, MySQL, OracleDB, Redis, Supabase, Prisma, ChromaDB, LangChain, MediaPipe"],
-  ["Cloud", "AWS (S3, Rekognition, SES/SNS/SQS, Lambda, Amplify), Cloudflare, Vercel, DigitalOcean, GitHub Pages"],
-  ["DevOps & Build", "Docker, GitHub Actions, Turborepo, esbuild, PostCSS, Sharp, Satori, Pages CMS, Google Drive API"],
-  ["Testing", "Vitest, Playwright, e2e (TesterArmy), Storybook"],
-];
-
-const techLines = techStack.map(([k, v]) => `- **${k}:** ${v}`).join("\n");
+const techLines = stack
+  .map(({ category, items }) => `- **${category}:** ${items.map(({ name }) => name).join(", ")}`)
+  .join("\n");
 
 /** Capability lines with absolute links to the pages that back them. */
 const capabilityLines = (url: (path: string) => string) =>
@@ -87,7 +80,7 @@ export async function buildKnowledgeBase(baseOrigin: string): Promise<string> {
 
 Min Khant Kyaw is a full-stack engineer who builds products end to end: the interface, the API and the architecture underneath. He is happiest where visual design meets system design. At meeeetup.com he ships an event platform with face check-in (and a QR fallback) and its coworking sibling, both for the Japanese market, alongside an AI face-identity SaaS. Before that he did frontend at KBZ Bank (Myanmar's largest private bank, behind KBZPay) and enterprise work at Myanmar Information Technology (MIT) across Myanmar, Singapore, and Thailand, and built cobudget, an offline-first expense-splitting PWA. He works remotely and favors simple solutions over clever ones.
 
-${years}Availability: he is open to new full-stack roles — remote from Yangon, Myanmar (UTC+6:30), and open to relocation. He speaks English (professional) and Burmese (native). He is in the final year of an online BSc in Information Science at the European International University (EIU-Paris).
+${years}Availability: he is open to new full-stack roles — remote from Yangon, Myanmar (UTC+6:30), and open to relocation. He speaks English (professional) and Burmese (native). His BSc in Information Science at the European International University (EIU-Paris) is expected in 2027.
 
 The site is a statically generated Astro site, so the linked pages are HTML. Primary contact is hello@minkhantkyaw.com.
 

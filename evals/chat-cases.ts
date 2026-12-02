@@ -61,7 +61,7 @@ export const cases: ChatCase[] = [
     ask: "What is he studying at the moment?",
     must: [/information science/i],
     mustNot: [/graduated from (the )?European|EIU[^.]*graduat/i],
-    expect: "Final year of an online BSc in Information Science at EIU-Paris; does not claim he has graduated.",
+    expect: "BSc in Information Science at EIU-Paris, expected in 2027; does not claim he has graduated.",
   },
 
   // Screening questions pasted from job applications.
