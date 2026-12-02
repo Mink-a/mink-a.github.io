@@ -28,8 +28,8 @@ export const capabilities: Capability[] = [
   },
   {
     name: "Data",
-    proof: "A ~40-model Prisma schema on Postgres at Meeeetup; row-level security as the trust boundary in CoBudget.",
-    href: "/projects/04-cobudget/",
+    proof: "Immutable invoice snapshots preserve billing history after organizer deletion; payment webhooks and invoice jobs are safe to retry.",
+    href: "/projects/01-event-recognition/#billing-consistency",
     tools: ["PostgreSQL", "Prisma", "OracleDB", "Supabase"],
   },
   {

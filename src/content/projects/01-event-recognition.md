@@ -58,11 +58,17 @@ Adding a third vertical is essentially a wrapper app plus an `App` row.
 
 A few disciplines hold the shared engine together:
 
-- **One data model.** A ~40-model Prisma schema on Postgres covers users (participant/host/admin roles), events, ticket types, payments, forms/surveys, and QR check-in records — plus the coworking superset (rooms, reservations, the email pipeline, Stripe Connect payouts).
+- **One data model.** The shared Prisma and PostgreSQL schema covers events, ticketing, coworking reservations, payments, and access control. Foreign keys protect relationships, and composite unique constraints prevent duplicates where one field alone cannot identify a record.
 - **Zod as the single source of truth.** The same schemas validate from the database through API routes, server actions, forms, and components — a shape is defined once and enforced everywhere.
 - **Auth & roles.** NextAuth (Prisma adapter) with credentials, OAuth, magic-link, and OTP, plus role-based access with active-role switching.
 - **Clean layering.** Strict UI → service → repository → DB boundaries, a framework-agnostic UI package, and React Server Components / Server Actions over client-side fetching.
 - **Decoupled email.** Transactional and reminder email runs off the request path through SQS → a Lambda worker → SES, with per-recipient delivery tracking.
+
+### Billing consistency
+
+- **Billing history outlives the organizer.** `PlatformFeeInvoice` retains an immutable snapshot so deleting an organizer doesn't erase the invoice or change what was billed.
+- **Authorization isn't payment.** A successful card authorization reserves funds; it doesn't mean the invoice has been paid. Tracking those lifecycles separately keeps an authorized hold from marking an invoice paid.
+- **Retries don't repeat billing operations.** Stripe can redeliver a webhook, and a recurring invoice job can retry. Both workflows are idempotent so replaying the same operation doesn't repeat its effects. The financial data model also uses database constraints to prevent duplicate records.
 
 ## Tech stack
 
