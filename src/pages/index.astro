@@ -4,7 +4,7 @@ import HomePage from "../components/home/HomePage.astro";
 import DevDataToggle from "../components/home/DevDataToggle.astro";
 import { getCollection } from "astro:content";
 import { work } from "../data/work";
-import { person } from "../data/person";
+import { headshotImage, person } from "../data/person";
 import type { HomeData } from "../data/home-fixtures";
 
 const projects = await getCollection("projects");
@@ -38,6 +38,7 @@ const posts = (await getCollection("writing"))
 
 const data: HomeData = { work: workItems, total: projects.length, rows, span, posts };
 
+const title = "Min Khant Kyaw — Full-stack Software Engineer in Yangon";
 const description =
   "Min Khant Kyaw, full-stack software engineer in Yangon, Myanmar, building TypeScript products end to end: frontend, APIs and architecture.";
 
@@ -51,10 +52,21 @@ const schema = [
     url: "https://minkhantkyaw.com/",
     author: { "@id": "https://minkhantkyaw.com/#person" },
   },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://minkhantkyaw.com/#webpage",
+    url: "https://minkhantkyaw.com/",
+    name: title,
+    description,
+    isPartOf: { "@id": "https://minkhantkyaw.com/#website" },
+    about: { "@id": "https://minkhantkyaw.com/#person" },
+    primaryImageOfPage: { "@id": headshotImage["@id"] },
+  },
 ];
 ---
 <Base
-  title="Min Khant Kyaw — Full-stack Software Engineer in Yangon"
+  title={title}
   description={description}
   width="full"
   schema={schema}

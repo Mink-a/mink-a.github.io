@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
 import PageHeader from "../components/PageHeader.astro";
 import BlurImage from "../components/BlurImage.astro";
-import { headshot, person } from "../data/person";
+import { headshot, headshotImage, person } from "../data/person";
 
 // Google's profile-page markup: this page is about one person.
 const schema = {
@@ -13,6 +13,7 @@ const schema = {
   url: "https://minkhantkyaw.com/about/",
   name: "About Min Khant Kyaw",
   mainEntity: person,
+  primaryImageOfPage: { "@id": headshotImage["@id"] },
 };
 ---
 <Base

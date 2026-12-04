@@ -4,6 +4,17 @@ import { stack } from "./stack";
 /** Min's photo, shown on /about/ and named as the Person's image. */
 export const headshot = "/assets/min-khant-kyaw.webp";
 
+/** The headshot as a schema.org ImageObject; pages name it as their primaryImageOfPage by @id. */
+export const headshotImage = {
+  "@type": "ImageObject",
+  "@id": "https://minkhantkyaw.com/#headshot",
+  url: `https://minkhantkyaw.com${headshot}`,
+  contentUrl: `https://minkhantkyaw.com${headshot}`,
+  width: 1086,
+  height: 1448,
+  caption: "Min Khant Kyaw",
+};
+
 /**
  * Min as a schema.org Person. /about/ (a ProfilePage) and Home emit it in full;
  * posts and projects point at its @id.
@@ -16,7 +27,7 @@ export const person = {
   description:
     "Full-stack software engineer in Yangon, Myanmar, working in TypeScript and focused on frontend, API design, and system architecture.",
   url: "https://minkhantkyaw.com/",
-  image: `https://minkhantkyaw.com${headshot}`,
+  image: headshotImage,
   email: "mailto:hello@minkhantkyaw.com",
   address: { "@type": "PostalAddress", addressLocality: "Yangon", addressCountry: "MM" },
   knowsLanguage: ["en", "my"],

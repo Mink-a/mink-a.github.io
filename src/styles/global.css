@@ -537,6 +537,33 @@ html.js img.blur-up[data-loaded="true"] {
   }
 }
 
+/* "More →" link: mono, faint until hovered, the arrow nudges forward. */
+.more-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 500 var(--text-xs)/1 var(--font-mono);
+  color: var(--color-ink-faint);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.more-link svg {
+  transition: transform 0.2s var(--ease-out);
+}
+.more-link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .more-link:hover {
+    color: var(--color-ink);
+  }
+  .more-link:hover svg {
+    transform: translateX(3px);
+  }
+}
+
 /*
  * UI icons are Iconsax Linear (src/icons/isx, src/lib/icons.ts): a 24 grid
  * whose stroke would shrink with size. Pin them to 1.4px, whatever their size.

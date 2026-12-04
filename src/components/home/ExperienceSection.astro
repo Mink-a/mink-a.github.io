@@ -29,16 +29,10 @@ const { rows, years } = Astro.props;
       </ExperienceRow>
     ))}
   </ul>
-  <a class="xp-more" href="/resume/">Full résumé <Icon name="isx/arrow-right" width="12" height="12" aria-hidden="true" /></a>
+  <a class="more-link xp-more" href="/resume/">Full résumé <Icon name="isx/arrow-right" width="12" height="12" aria-hidden="true" /></a>
 </section>
 
 <style is:global>
   .xp-list {padding:0;margin:0;display:flex;flex-direction:column;gap:6px;list-style:none}
-  .xp-more {display:inline-flex;align-items:center;gap:6px;margin-top:20px;font:500 var(--text-xs)/1 var(--font-mono);color:var(--color-ink-faint);text-decoration:none;transition:color .15s}
-  .xp-more svg {transition:transform .2s var(--ease-out)}
-  .xp-more:focus-visible {outline:2px solid var(--color-accent);outline-offset:4px;border-radius:4px}
-  @media (hover:hover) and (pointer:fine) {
-    .xp-more:hover {color:var(--color-ink)}
-    .xp-more:hover svg {transform:translateX(3px)}
-  }
+  .xp-more {margin-top:20px}
 </style>
