@@ -7,8 +7,8 @@ import cloudflare from '@astrojs/cloudflare';
 import { readFileSync, readdirSync } from 'node:fs';
 
 // @astrojs/sitemap emits bare <loc> entries. Give writing posts an accurate
-// <lastmod> from their pubDate (the freshness signal Google actually uses).
-// Read at config eval (build, Node) straight from the markdown frontmatter.
+// <lastmod> from their updatedDate, else pubDate (the freshness signal Google
+// actually uses). Read at config eval (build, Node) straight from the markdown frontmatter.
 const SITE = 'https://minkhantkyaw.com';
 function writingLastmods() {
   const dir = 'src/content/writing';
@@ -20,7 +20,7 @@ function writingLastmods() {
     let src = '';
     try { src = readFileSync(`${dir}/${f}`, 'utf8'); } catch { continue; }
     if (/^draft:\s*true\b/m.test(src)) continue;
-    const d = src.match(/^pubDate:\s*(\S+)/m);
+    const d = src.match(/^updatedDate:\s*(\S+)/m) ?? src.match(/^pubDate:\s*(\S+)/m);
     if (!d) continue;
     map[`${SITE}/writing/${f.replace(/\.mdx?$/, '')}/`] = new Date(d[1]).toISOString();
   }

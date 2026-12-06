@@ -45,6 +45,8 @@ const writing = defineCollection({
     title: z.string(),
     description: z.string(),
     pubDate: z.coerce.date(),
+    /** Last substantial revision; shown beside pubDate, sent as dateModified and sitemap <lastmod>. */
+    updatedDate: z.coerce.date().optional(),
     draft: z.boolean().default(false),
     tags: z.array(z.string()).default([]),
     /** BCP-47 base code of the post's source language (drives <html lang>, the

@@ -1,79 +1,74 @@
 ---
-title: Hello, world
-description: How I rebuilt minkhantkyaw.com from a single static page into a content-driven Astro site — the architecture, the trade-offs, and the details behind it.
+title: "How minkhantkyaw.com is built: static Astro, one Worker, no framework"
+description: The architecture behind this site — prerendered Astro pages on Cloudflare Pages, a single Worker for the AI assistant, vanilla TypeScript instead of a client framework, and a Markdown copy of every page for AI agents.
 pubDate: 2026-05-15
+updatedDate: 2026-12-06
 draft: false
-tags: ["meta", "astro", "performance"]
+tags: ["meta", "astro", "cloudflare", "performance"]
 ---
 
-This is the first post on the redesigned site, so it may as well be about the site itself.
+This was the first post on the site, and it was about the site itself. The site was redesigned in November 2026, so I've rewritten the post to describe what actually runs today.
 
-The previous version was a single static `index.html` — fine for getting something online, painful for adding anything beyond it. Every change meant editing one growing file by hand. I wanted the opposite: content I can add as plain files, a layout that stays out of the way, and a site fast enough that performance stops being something I think about. So I rebuilt it on Astro.
+## The goal
 
-## Why rebuild
+The site started as one hand-edited `index.html`. I rebuilt it so that adding a project, a job, or a post is a one-file change that can't silently break the build, and so that nothing needs a server to babysit. Two rules came out of that: **content is plain files**, and **work happens at build time, not in the visitor's browser**.
 
-The goal wasn't a redesign for its own sake. It was to make the site *cheap to extend*. Adding a project, an experience entry, or a post should be a one-file change that can't silently break the build, and the rest of the site should keep working without me touching it. That pushed me toward a content-first architecture and away from anything with a runtime to babysit.
+## Content as files
 
-## How it's built
+Every page is generated from `src/content`. Astro content collections load three folders — `experience`, `projects` and `writing` — and validate each file's frontmatter against a Zod schema, so a typo or a missing field fails the build instead of shipping a broken page. The résumé, the tech stack and the project groupings are small TypeScript data modules.
 
-Everything visible is a *projection* of files in `src/content`. Astro **content collections** load each Markdown/MDX file through a `glob` loader and validate its frontmatter against a **Zod** schema, so a typo or a missing field fails the build instead of shipping a broken page. There are three collections — `experience`, `projects`, and `writing` — and a couple of plain data modules for the tech-stack grid and the résumé.
-
-The site builds in `output: 'static'` mode, so every route is prerendered to HTML at build time. The one exception is the chat API, which opts out with `prerender = false` and runs on demand in a Cloudflare Worker. And there's no client framework: interactivity is hand-written vanilla TypeScript, loaded per layout, rather than a framework runtime shipped to every visitor.
-
-## Key features
-
-### Two layouts, one sidebar
-
-The home page uses a wide two-column layout (`Base.astro`); detail pages use a compact inner layout (`InnerLayout.astro`). Both share a sticky sidebar, and the shared pieces carry the same `transition:name`, so the sidebar and main column *morph* between the two layouts instead of hard-cutting.
-
-### Dark / light theme
-
-A stone + amber palette driven entirely by CSS custom properties, with system-preference detection and `localStorage` persistence. An inline script in `<head>` sets the theme before first paint, so there's no flash of the wrong colors, and a short `.theme-transitioning` window animates the tokens only while you actually toggle.
-
-### View Transitions
-
-Astro's `ClientRouter` cross-fades routes and morphs the shared sidebar/main pieces. The chat widget rides along via `transition:persist`, so its open/closed state and conversation survive navigations rather than resetting on every page change.
-
-### Build-time images with ThumbHash blur-up
-
-`src/lib/images.ts` reads each referenced image with `sharp` at build time, derives its real dimensions, and computes a tiny **ThumbHash** placeholder encoded straight into the markup. `BlurImage.astro` reserves a box with the correct aspect ratio, paints the placeholder, and fades the full image in once it decodes (`img-blur.ts`). The layout never shifts, and above-the-fold images can opt into `loading="eager"` + `fetchpriority="high"`. Project covers ship as WebP.
-
-### Self-hosted fonts, no swap shift
-
-Inter is served as a single variable `woff2` (latin subset) from `public/fonts`, preloaded, with no Google Fonts request. It's paired with a metric-matched `Inter Fallback` (`size-adjust` plus ascent/descent overrides) so the fallback occupies the same box as Inter — the swap on load doesn't move any text.
-
-### The AI assistant
-
-A small chat widget answers questions about my work. It's deliberately vanilla TypeScript, so visitors never download React just to ask a question. It talks to a streaming `/api/chat` endpoint — the only route that opts out of prerendering and runs in a Cloudflare Worker. The endpoint forwards the conversation to an OpenAI-compatible model and streams the reply back token by token; greetings and thanks are answered locally without a model call at all. Requests are rate-limited per IP with Cloudflare **KV**, and each turn is logged to **InstantDB**, which a separate React admin island (`client:only`, so it's never server-rendered) reads. What gets stored is spelled out in the [privacy notice](/privacy/).
-
-### Polish and accessibility
-
-A spotlight cursor, hover-dimmed cards, a cycling text-scramble bio, scroll-triggered fade-ins, an animated dot-pattern divider on mobile, and a back-to-top button. Underneath: a skip-to-content link, `focus-visible` outlines, `aria-current` indicators, and `prefers-reduced-motion` fallbacks for every animation, down to the cursor parallax.
-
-## Performance
-
-The architecture does most of the work here. Shipping static HTML with no client framework keeps the main thread mostly idle; the inline ThumbHash placeholders reserve every image box up front, so nothing reflows as images load; and the metric-matched fallback font means the Inter swap doesn't nudge text around. The interactive layer is a few kilobytes of hand-written TypeScript loaded per layout, not a framework runtime — so the fast numbers fall out of the design rather than from chasing a benchmark after the fact.
-
-## Content model
-
-A post is just a file. The frontmatter is validated by the Zod schema in `src/content/config.ts`:
+A post is one Markdown file:
 
 ```markdown
 ---
 title: Hello, world
-description: A short summary used for the page meta and the listing.
+description: Used for the page meta and the listing.
 pubDate: 2026-05-15
-draft: false
 tags: ["meta"]
 ---
 ```
 
-`draft: true` keeps a post out of the build, and `pubDate` drives ordering (newest first). Adding writing is the whole routine: drop a `.md`/`.mdx` file into `src/content/writing/` and build. The same idea applies to projects and experience — each is one validated file.
+`draft: true` keeps a post out of the build. Posts can be written in Burmese: `lang: my` sets the page language, and the build produces an English Markdown version with a language model. Translations are cached in a committed file keyed by a hash of the source, so a deploy only re-translates posts that changed.
 
-## Deployment
+## Static pages, one Worker
 
-Pushing to `main` triggers a GitHub Actions workflow that installs with **Bun**, runs `bun run build` (which is `astro check && astro build`, so a type error fails the deploy), and publishes to **Cloudflare Pages** via `wrangler-action`. The prerendered pages are served straight from the CDN, while the chat API runs as a Pages Worker. The model key and database admin token live as Pages project secrets, never in the repo.
+The site builds with `output: 'static'`: every page is prerendered HTML served from Cloudflare's CDN. The only server code is `/api/chat`, the one route that opts out with `prerender = false` and runs as a Pages Function.
+
+Pushing to `main` runs a GitHub Actions workflow: `bun install --frozen-lockfile`, then `bun run build` (`astro check && astro build`, so a type error fails the deploy), then `wrangler pages deploy`. The whole deploy takes about 40 seconds.
+
+## No client framework
+
+There's no React or Vue on the page. Interactivity is vanilla TypeScript, and Astro's `ClientRouter` handles navigation with view transitions. The nav and the Ask sheet use `transition:persist`, so they survive page changes instead of re-rendering.
+
+Shipping so little JavaScript leaves room for details:
+
+- an owl mark that folds into an "M" when you press it, follows the pointer with its eyes, and on the home page doubles as a slingshot you can launch at the "Open to work" sticker;
+- a Bagan skyline in the footer, with temples, toddy palms and a bullock cart, that changes with the season, next to a live Myanmar clock;
+- a hot-air balloon that carries you back to the top;
+- interactive demos of real projects in the home page's work slider: a face check-in, a coworking booking and a CoBudget split.
+
+Animations respect `prefers-reduced-motion`, and the owl and the Ask sheet work from the keyboard too.
+
+## Design: Padauk Night
+
+The site is dark only: the gold of the padauk flower against a monsoon-indigo dusk. The palette was designed as tokens on a Doop canvas and lives as CSS custom properties in a Tailwind v4 `@theme`. Text is set in Geist and Geist Mono, with Pyidaungsu and Myittar for Burmese. Every font is self-hosted, so there's no Google Fonts request. Project covers are designed on the same canvas and exported as WebP.
+
+At build time, `sharp` measures each image and computes a tiny ThumbHash placeholder that is inlined into the HTML. The image box is reserved at its real aspect ratio and the placeholder paints first, so nothing shifts as images load.
+
+## The AI assistant
+
+"Ask Min" answers questions about my work: a side sheet on desktop, a draggable bottom sheet on phones. The endpoint builds a knowledge base from the same content files as the site, sends the conversation to a model through an OpenAI-compatible API, and streams the reply back. It waits for the first token before answering `200`, so a provider failure shows up as an error instead of an empty bubble. Links in an answer become source pills.
+
+Requests are rate-limited per IP with a Cloudflare KV counter that expires within an hour. Conversations are not stored on the server: the transcript lives in your browser's session storage, which is cleared when you close the tab. The [privacy notice](/privacy/) has the details.
+
+## Readable by AI agents
+
+Every page has a Markdown version: posts at `/writing/<slug>.md`, case studies at `/projects/<slug>.md`, and the résumé at `/resume.md`. Each one names the HTML page as its canonical URL, so search engines index the page rather than the copy. [`/llms.txt`](/llms.txt) indexes them all, and `/llms-full.txt` puts everything in one file. Posts also have a "Copy page" button and "Open in …" links for AI assistants.
+
+## The résumé
+
+The [résumé](/resume/) is a page on the site and a PDF built from the same data. One function measures the rendered page and picks the most vertical spacing that still fits on one A4 page. The web page and the headless-Chrome PDF script both call it, so the screen and the PDF can't disagree.
 
 ## What I took away
 
-The theme running through all of this is pushing work to build time and keeping content as plain files. Deriving every page from a single validated source, rendering placeholders and metadata ahead of time, and reserving for an empty server most of the time means the shipped site is fast, cheap to host, and genuinely easy to extend — which was the entire point of the rebuild. The next entries here can just be files.
+Push work to build time, keep content as plain files, and derive every surface from that one source: the pages, the RSS feed, the Markdown copies and the chat's knowledge base. The site is cheap to host and fast without tuning, and adding to it is still a one-file change.
