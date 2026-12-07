@@ -84,6 +84,7 @@ export const resume: ResumeData = {
   location: "Yangon, Myanmar · remote (UTC+6:30) · open to relocation",
   contact: [
     { label: "hello@minkhantkyaw.com", href: "mailto:hello@minkhantkyaw.com" },
+    { label: "+95 9 792 113 156", href: "tel:+959792113156" },
     { label: "github.com/Mink-a", href: "https://github.com/Mink-a" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/min-khant-kyaw-56b05724b/" },
     { label: "minkhantkyaw.com", href: "https://minkhantkyaw.com" },
