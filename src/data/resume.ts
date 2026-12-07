@@ -80,7 +80,7 @@ export const resumeProject = (name: string): Project => {
 export const resume: ResumeData = {
   name: "Min Khant Kyaw",
   subtitle:
-    "Full-stack TypeScript engineer with 4+ years in SaaS and banking. I scope products with clients, design the workflows, and ship the software.",
+    "Full-stack TypeScript engineer, 4+ years building SaaS and banking products (Next.js, Node.js, PostgreSQL, AWS). Works directly with clients to scope features, then designs and ships them end to end.",
   location: "Yangon, Myanmar · remote (UTC+6:30) · open to relocation",
   contact: [
     { label: "hello@minkhantkyaw.com", href: "mailto:hello@minkhantkyaw.com" },
@@ -96,21 +96,21 @@ export const resume: ResumeData = {
       companyUrl: "https://meeeetup.com",
       date: "Jan 2025 — Present",
       bullets: [
-        "Shipped event ticketing and coworking booking for Japan on one Next.js platform, reusing registration and payments without forking the codebase.",
-        "Built touchless check-in: MediaPipe filters frames in the browser before AWS Rekognition runs a paid match.",
-        "Integrated Stripe Connect payouts; webhook and invoice retries no longer risk duplicate billing records.",
-        "Moved transactional email off the request path with SQS, Lambda and SES.",
+        "Built event ticketing and coworking booking for Japan on one shared Next.js platform, reusing registration and payments.",
+        "Built touchless check-in that admits guests in under a second; on-device MediaPipe sends only usable frames to paid AWS Rekognition.",
+        "Integrated Stripe ticketing and Connect payouts; made payment webhooks idempotent so retries never double-bill.",
+        "Moved transactional email to a background queue (SQS → Lambda → SES) with per-recipient delivery tracking.",
       ],
     },
     {
       role: "Frontend Software Engineer",
       company: "KBZ Bank",
       companyUrl: "https://www.kbzbank.com",
-      date: "Nov 2023 — Jan 2025",
+      date: "Nov 2023 — Dec 2024",
       bullets: [
-        "Owned the corporate payroll frontend from the start. Defined the API with backend engineers and built an editor so customers could correct Excel rows before submitting payroll.",
-        "Took over the cash-management system mid-build, connecting branch and ATM cash requests to transport teams.",
-        "Integrated Net Promoter Score surveys with branch queues, printing branch- and topic-specific QR codes on tickets.",
+        "Owned the corporate payroll frontend; built a spreadsheet-style editor so customers fix Excel errors before submitting.",
+        "Took over the cash-management system mid-build and shipped it, connecting branch and ATM cash requests to transport teams.",
+        "Built a customer survey (NPS) platform that prints branch- and topic-specific QR codes on queue tickets.",
       ],
     },
     {
@@ -120,26 +120,26 @@ export const resume: ResumeData = {
       date: "Oct 2022 — Nov 2023",
       bullets: [
         "Built Odoo hotel booking and retail checkout workflows for clients in Myanmar, Singapore and Thailand.",
+        "Added a drag-and-drop room booking calendar to Odoo and customized point-of-sale workflows.",
       ],
     },
     {
-      role: "Freelance Developer",
+      role: "Freelance Developer (part-time)",
       company: "Independent",
       date: "2022 — Present",
       bullets: [
-        "Sole engineer on BurmaUni’s ~30-module operations portal. Staff can share filtered views across ~20 tables.",
-        "Replaced MyanHealth’s legacy WordPress builder, preserving published content and adding ad impression and click tracking.",
+        "Sole engineer on BurmaUni’s ~30-module operations portal; staff filter and share saved views across ~20 tables.",
+        "Replaced MyanHealth’s legacy WordPress builder with no content lost; added ad impression and click tracking.",
       ],
     },
   ],
   skills: [
-    { label: "Engineering", items: "TypeScript, React, Next.js, Node.js, NestJS, PostgreSQL, Prisma, Python, Vitest, Playwright" },
-    { label: "Cloud & DevOps", items: "AWS, Cloudflare, Docker, GitHub Actions" },
-    { label: "AI & LLMs", items: "Built Ask Min, my portfolio assistant, with the AI SDK." },
-    { label: "AI-assisted coding", items: "I make the design decisions, set agent rules, write custom skills and review what ships. AI writes ~80% of my code." },
-    { label: "Product & design", items: "Defined Burmese typography rules, design tokens and reusable components in Doop before building my portfolio." },
-    { label: "Delivery & leadership", items: "Turn client priorities into scoped features, estimates and sprint plans." },
-    { label: "Communication", items: "Explain technical trade-offs to clients and write guides in English (professional) and Burmese (native)." },
+    { label: "Languages & frameworks", items: "TypeScript, JavaScript, React, Next.js, Node.js, NestJS, Python, Vitest, Playwright" },
+    { label: "Data", items: "PostgreSQL, Prisma, row-level security" },
+    { label: "Cloud", items: "AWS (Lambda, SQS, SES, S3, Rekognition, Amplify), Cloudflare, Docker, GitHub Actions" },
+    { label: "Payments & AI", items: "Stripe, Stripe Connect, AI SDK, LangChain, RAG, MediaPipe" },
+    { label: "AI-assisted coding", items: "Set architecture and rules for AI coding agents, write custom agent skills, review every change." },
+    { label: "Languages", items: "English (professional), Burmese (native)" },
   ],
   projects: [resumeProject("CoBudget"), resumeProject("AI Document Management")],
   projectsLink: {
@@ -166,7 +166,6 @@ export const resume: ResumeData = {
   inlineLinks: [
     { text: "touchless check-in", href: "https://minkhantkyaw.com/writing/2026-11-30-face-check-in-under-a-second/" },
     { text: "transactional email", href: "https://minkhantkyaw.com/projects/02-coworking-platform/" },
-    { text: "write guides", href: "https://minkhantkyaw.com/writing/" },
     { text: "corporate payroll frontend", href: "https://minkhantkyaw.com/projects/07-kbz-payroll-h2h/" },
     { text: "cash-management system", href: "https://minkhantkyaw.com/projects/03-kbz-cash-management/" },
     { text: "BurmaUni", href: "https://minkhantkyaw.com/projects/08-burmauni/" },
