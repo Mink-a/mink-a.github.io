@@ -1,3 +1,5 @@
+import { aiAssistedCoding } from "./capabilities";
+
 export interface StackItem {
   name: string;
   /** astro-icon name, e.g. "simple-icons:typescript" or "isx/code" */
@@ -24,7 +26,7 @@ export interface StackCategory {
 /**
  * The full Tech stack on /stack: everything Min has shipped with, from the
  * résumé and the project write-ups (concepts like RAG or RBAC stay in the
- * prose). The assistant uses this inventory; the A4 résumé keeps a shortlist.
+ * prose). The assistant and résumé share this complete inventory.
  * Tools without a simple-icons mark use an Iconsax line icon. AWS marks are
  * gone from current simple-icons, so their colours are the last published ones.
  */
@@ -124,5 +126,9 @@ export const stack: StackCategory[] = [
       { name: "Storybook", icon: "simple-icons:storybook", color: "#FF4785" },
       { name: "TesterArmy", icon: "isx/tick" },
     ],
+  },
+  {
+    category: aiAssistedCoding.name,
+    items: aiAssistedCoding.tools.map((name) => ({ name, icon: "isx/code" })),
   },
 ];

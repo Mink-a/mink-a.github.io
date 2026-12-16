@@ -3,12 +3,11 @@
 // (gitignored). Nothing on the site imports this module: no page, no PDF in
 // public/, no llms.txt. To change a variant, edit it here and re-run.
 //
-// Identity, contact, education and the footer come from the public résumé
-// (src/data/resume.ts) so they never drift. Everything a variant is meant to
-// re-emphasise — headline, bullet order, skills order, projects — is written
-// out in full so it can be reworded per variant.
+// Identity, skills, AI-assisted coding and the footer come from the public
+// résumé (src/data/resume.ts); background details use its shared catalogue.
+// Role-specific headlines, bullets and projects are written out in full.
 
-import { resume, resumeProject as project, type ResumeData } from "./resume";
+import { resume, resumeEducation, resumeLanguages, resumeProject as project, type ResumeData } from "./resume";
 
 export type ResumeVariantSlug = "fullstack" | "frontend" | "backend";
 
@@ -22,34 +21,25 @@ export interface ResumeVariant {
 /** Shared, never re-emphasised: who you are and where you studied. */
 const shared = {
   name: resume.name,
+  title: resume.title,
   location: resume.location,
   contact: resume.contact,
-  projectsLink: resume.projectsLink,
-  education: resume.education,
+  education: resumeEducation,
+  languages: resumeLanguages,
   aiNote: resume.aiNote,
   inlineLinks: resume.inlineLinks,
+  skills: resume.skills,
 } satisfies Partial<ResumeData>;
 
-// Role headers (title, company, link, dates), skill groups and projects come
-// from the base résumé, so a variant can only reorder and reword bullets and
-// reorder skills — never change an employer, a date, or a skill list.
+// Role headers come from the base résumé; variants reword and reorder bullets
+// without changing an employer or a date.
 const [meeeetup, kbz, mit, freelance] = resume.experience;
-/** Every base skill group, in the given order. */
-const skills = (order: string[]) => {
-  if (order.length !== resume.skills.length || new Set(order).size !== order.length) {
-    throw new Error("A variant must order every skill group exactly once");
-  }
-  return order.map((label) => {
-    const s = resume.skills.find((x) => x.label === label);
-    if (!s) throw new Error(`Unknown skill group: ${label}`);
-    return s;
-  });
-};
 
 const frontend: ResumeData = {
   ...shared,
+  title: "Frontend engineer",
   subtitle:
-    "Frontend engineer specialising in React, Next.js and TypeScript — building production web interfaces, from virtualized data tables to in-browser computer vision.",
+    "Specialising in React, Next.js and TypeScript — building production web interfaces, from virtualized data tables to in-browser computer vision.",
   experience: [
     {
       ...meeeetup,
@@ -80,24 +70,18 @@ const frontend: ResumeData = {
       bullets: [
         "Sole engineer on BurmaUni: built role-based access controls and URL-driven tables reused across ~20 grids.",
         "Replaced MyanHealth’s legacy WordPress builder while preserving published content and adding ad tracking.",
+        "Built WP Auto Social’s preview/approval workflow and custom captions/images, with automatic sharing to Facebook, YouTube, Telegram, and PostPeer-connected networks.",
       ],
     },
   ],
-  skills: skills([
-    "Languages & frameworks",
-    "Data",
-    "Payments & AI",
-    "AI-assisted coding",
-    "Cloud",
-    "Languages",
-  ]),
   projects: [project("BurmaUni"), project("Meeeetup")],
 };
 
 const backend: ResumeData = {
   ...shared,
+  title: "Backend engineer",
   subtitle:
-    "Backend engineer specialising in NestJS, TypeScript and PostgreSQL — designing relational domains, APIs, payments and event-driven AWS pipelines.",
+    "Specialising in NestJS, TypeScript and PostgreSQL — designing relational domains, APIs, payments and event-driven AWS pipelines.",
   experience: [
     {
       ...meeeetup,
@@ -130,17 +114,10 @@ const backend: ResumeData = {
       bullets: [
         "Sole engineer on BurmaUni: designed role-based access controls and a single-flight JWT refresh flow for the admin portal.",
         "Replaced MyanHealth’s legacy WordPress builder while preserving content and adding ad impression and click tracking.",
+        "Built WP Auto Social integrations for Facebook, YouTube, Telegram, and PostPeer, including automatic sharing, post history, and Facebook-to-draft imports.",
       ],
     },
   ],
-  skills: skills([
-    "Languages & frameworks",
-    "Data",
-    "Cloud",
-    "Payments & AI",
-    "AI-assisted coding",
-    "Languages",
-  ]),
   projects: [project("AI Document Management"), project("Meeeetup")],
 };
 

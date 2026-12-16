@@ -78,7 +78,7 @@ export async function buildKnowledgeBase(baseOrigin: string): Promise<string> {
 
 > Personal portfolio and writing site of Min Khant Kyaw, a full-stack software engineer working in TypeScript with a focus on frontend, API design, and system architecture. Use this file to answer questions about his background, projects, experience, and skills.
 
-Min Khant Kyaw is a full-stack engineer who builds products end to end: the interface, the API and the architecture underneath. He is happiest where visual design meets system design. At meeeetup.com he ships an event platform with face check-in (and a QR fallback) and its coworking sibling, both for the Japanese market, alongside an AI face-identity SaaS. Before that he did frontend at KBZ Bank (Myanmar's largest private bank, behind KBZPay) and enterprise work at Myanmar Information Technology (MIT) across Myanmar, Singapore, and Thailand, and built cobudget, an offline-first expense-splitting PWA. He works remotely and favors simple solutions over clever ones.
+Min Khant Kyaw is a full-stack engineer who builds products end to end: the interface, the API and the architecture underneath. He is happiest where visual design meets system design. From January 2025 to October 2026, he worked at meeeetup.com, shipping an event platform with face check-in (and a QR fallback) and its coworking sibling, both for the Japanese market, alongside an AI face-identity SaaS. Before that he did frontend at KBZ Bank (Myanmar's largest private bank, behind KBZPay) and enterprise work at Myanmar Information Technology (MIT) across Myanmar, Singapore, and Thailand, and built cobudget, an offline-first expense-splitting PWA. He works remotely and favors simple solutions over clever ones.
 
 ${years}Availability: he is open to new full-stack roles — remote from Yangon, Myanmar (UTC+6:30), and open to relocation. He speaks English (professional) and Burmese (native). His BSc in Information Science at the European International University (EIU-Paris) is expected in 2027.
 
@@ -118,7 +118,7 @@ ${writingLines}
 ## Contact
 
 - [GitHub](https://github.com/Mink-a)
-- [LinkedIn](https://www.linkedin.com/in/min-khant-kyaw-56b05724b/)
+- [LinkedIn](https://www.linkedin.com/in/min-khant-kyaw-swe)
 - [Telegram](https://t.me/mkhant)
 - [Email](mailto:hello@minkhantkyaw.com)
 

@@ -1,4 +1,4 @@
-import { resume } from "./resume";
+import { resumeEducation } from "./resume";
 import { stack } from "./stack";
 
 /** Min's photo, shown on /about/ and named as the Person's image. */
@@ -31,11 +31,10 @@ export const person = {
   email: "mailto:hello@minkhantkyaw.com",
   address: { "@type": "PostalAddress", addressLocality: "Yangon", addressCountry: "MM" },
   knowsLanguage: ["en", "my"],
-  worksFor: { "@type": "Organization", name: "Meeeetup", url: "https://meeeetup.com" },
   // Only finished studies; an in-progress degree is not an alumni relation.
-  alumniOf: resume.education
+  alumniOf: resumeEducation
     .filter((e) => !e.date.includes("expected"))
     .map((e) => ({ "@type": "EducationalOrganization", name: e.school })),
   knowsAbout: stack.flatMap((g) => g.items.map((i) => i.name)),
-  sameAs: ["https://github.com/mink-a", "https://www.linkedin.com/in/min-khant-kyaw-56b05724b/", "https://t.me/mkhant"],
+  sameAs: ["https://github.com/mink-a", "https://www.linkedin.com/in/min-khant-kyaw-swe", "https://t.me/mkhant"],
 };

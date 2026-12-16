@@ -5,6 +5,8 @@
 //                                     identity/education + renderers)
 
 import { FILL_HEIGHT_MM, PAGE_MARGIN_X_MM, PAGE_MARGIN_Y_MM } from "../lib/resumeFit";
+import { stack } from "./stack";
+import { aiAssistedCoding } from "./capabilities";
 
 export interface Experience {
   role: string;
@@ -17,6 +19,7 @@ export interface Experience {
 export interface SkillGroup {
   label: string;
   items: string;
+  description?: string;
 }
 export interface Project {
   name: string;
@@ -28,41 +31,42 @@ export interface Education {
   date: string;
   field: string;
 }
+export interface Language {
+  name: string;
+  level: string;
+}
 
 export interface ResumeData {
   name: string;
+  title: string;
   subtitle: string;
   location: string;
   contact: { label: string; href: string }[];
   experience: Experience[];
   skills: SkillGroup[];
   projects: Project[];
-  projectsLink: { href: string; label: string };
   education: Education[];
+  /** Sidebar "Languages" — separate from the Skills section (like Brittany's Interests). */
+  languages: Language[];
   aiNote: { text: string; href: string; label: string };
   /** Names linked wherever they appear in a bullet, e.g. a product. */
   inlineLinks: { text: string; href: string }[];
 }
 
-/**
- * Every project the résumé can show. The public résumé picks two that don't
- * repeat its Experience; the variants pick their own by name.
- */
+/** Project catalogue shared by the public résumé and local variants. */
 export const resumeProjects: readonly Project[] = [
   {
     name: "AI Document Management — RAG",
-    desc: "Hackathon winner: document search and Q&A with a local LLM, LangChain, Chroma, and role-based access.",
-    link: { href: "https://minkhantkyaw.com/projects/14-ai-document-management/", label: "case study" },
+    desc: "Hackathon-winning, Google-Drive-style document manager with a LangChain + Chroma RAG pipeline over a local LLM and per-department/user RBAC. React + NestJS.",
   },
   {
-    name: "CoBudget — Independent product",
-    desc: "Designed and built CoBudget after a group trip meant settling expenses by spreadsheet. Travelers can record costs offline and see who owes whom at the end. PostgreSQL row-level security keeps each group’s ledger private.",
-    link: { href: "https://co-budget-snowy.vercel.app", label: "live demo" },
+    name: "MyanHealth — Health News",
+    desc: "Burmese-first health news: custom WordPress theme, ad tracking, and WP Auto Social publishing.",
+    link: { href: "https://myanhealth.org", label: "Live site" },
   },
   {
     name: "BurmaUni — EdTech Admin Portal",
     desc: "~30-module operations portal around a custom JWT/RBAC system and a reusable URL-state data-table hook.",
-    link: { href: "https://burmauni.com", label: "burmauni.com" },
   },
   {
     name: "Meeeetup — Event & Coworking",
@@ -77,29 +81,49 @@ export const resumeProject = (name: string): Project => {
   return p;
 };
 
+/** Background details used by identity metadata and local résumé variants. */
+export const resumeEducation: Education[] = [
+  {
+    school: "The European International University (EIU-Paris)",
+    date: "Expected 2027",
+    field: "BSc Information Science",
+  },
+  {
+    school: "University of Technology (Yadanarbon Cyber City)",
+    date: "2015 — 2020",
+    field: "Computer Engineering studies",
+  },
+];
+
+export const resumeLanguages: Language[] = [
+  { name: "English", level: "professional" },
+  { name: "Burmese", level: "native" },
+];
+
 export const resume: ResumeData = {
   name: "Min Khant Kyaw",
+  title: "Full-stack software engineer",
   subtitle:
-    "Full-stack TypeScript engineer, 4+ years building SaaS and banking products (Next.js, Node.js, PostgreSQL, AWS). Works directly with clients to scope features, then designs and ships them end to end.",
-  location: "Yangon, Myanmar · remote (UTC+6:30) · open to relocation",
+    "with 4+ years of experience working in TypeScript, focused on frontend, API design, and system architecture — shipping secure, reliable production applications end to end.",
+  location: "Remote | Open to relocate",
   contact: [
     { label: "hello@minkhantkyaw.com", href: "mailto:hello@minkhantkyaw.com" },
-    { label: "+95 9 792 113 156", href: "tel:+959792113156" },
+    { label: "+959 79211 3156", href: "tel:+959792113156" },
     { label: "github.com/Mink-a", href: "https://github.com/Mink-a" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/min-khant-kyaw-56b05724b/" },
+    { label: "linkedin.com/in/min-khant-kyaw-swe", href: "https://www.linkedin.com/in/min-khant-kyaw-swe" },
     { label: "minkhantkyaw.com", href: "https://minkhantkyaw.com" },
   ],
   experience: [
     {
       role: "Software Engineer",
-      company: "Meeeetup",
+      company: "MeeeetUp",
       companyUrl: "https://meeeetup.com",
-      date: "Jan 2025 — Present",
+      date: "Jan 2025 — Oct 2026",
       bullets: [
-        "Built event ticketing and coworking booking for Japan on one shared Next.js platform, reusing registration and payments.",
-        "Built touchless check-in that admits guests in under a second; on-device MediaPipe sends only usable frames to paid AWS Rekognition.",
-        "Integrated Stripe ticketing and Connect payouts; made payment webhooks idempotent so retries never double-bill.",
-        "Moved transactional email to a background queue (SQS → Lambda → SES) with per-recipient delivery tracking.",
+        "Built and shipped two production Next.js products — an event-management platform and a coworking reception system — on a single shared, multi-tenant engine where a second product launches through configuration rather than a fork (Next.js, React, TypeScript, Turborepo monorepo).",
+        "Engineered a touchless facial check-in pipeline layering in-browser MediaPipe quality gating in front of AWS Rekognition matching to control cost and latency.",
+        "Modeled a ~40-table domain in Prisma and PostgreSQL with Zod schemas as the single source of truth across the database, API routes, server actions, and forms.",
+        "Integrated Stripe and Stripe Connect for ticketing and host payouts, and decoupled transactional email from the request path via SQS, AWS Lambda, and SES.",
       ],
     },
     {
@@ -108,9 +132,10 @@ export const resume: ResumeData = {
       companyUrl: "https://www.kbzbank.com",
       date: "Nov 2023 — Dec 2024",
       bullets: [
-        "Owned the corporate payroll frontend; built a spreadsheet-style editor so customers fix Excel errors before submitting.",
-        "Took over the cash-management system mid-build and shipped it, connecting branch and ATM cash requests to transport teams.",
-        "Built a customer survey (NPS) platform that prints branch- and topic-specific QR codes on queue tickets.",
+        "Built customer-facing and internal banking systems for Myanmar's largest private bank under tight reliability and regulatory requirements (React, NestJS, Oracle Database).",
+        "Engineered the frontend of a host-to-host payroll tool end to end — an Excel-upload, Zod-validated, editable and virtualized review table modeled as a Redux state machine.",
+        "Led delivery of a full-stack cash-management system inherited mid-build from a senior engineer, linking branch and ATM cash requests to cash-in-transit fulfillment.",
+        "Extended an NPS platform and integrated it with the branch queue-management system to print survey QR codes onto queue tickets per branch and topic.",
       ],
     },
     {
@@ -119,58 +144,51 @@ export const resume: ResumeData = {
       companyUrl: "https://www.mit.com.mm",
       date: "Oct 2022 — Nov 2023",
       bullets: [
-        "Built Odoo hotel booking and retail checkout workflows for clients in Myanmar, Singapore and Thailand.",
-        "Added a drag-and-drop room booking calendar to Odoo and customized point-of-sale workflows.",
+        "Built and customized Odoo ERP solutions for enterprise clients across vertical markets using Python backend modules and JavaScript frontends.",
+        "Engineered a drag-and-drop room-reservation calendar — a visual booking timeline — for Odoo's free Community edition, where Enterprise planning views aren't available.",
+        "Customized Odoo's point-of-sale for retail clients and integrated it into each client's wider Odoo deployment.",
       ],
     },
     {
-      role: "Freelance Developer (part-time)",
+      role: "Freelance Developer",
       company: "Independent",
       date: "2022 — Present",
       bullets: [
-        "Sole engineer on BurmaUni’s ~30-module operations portal; staff filter and share saved views across ~20 tables.",
-        "Replaced MyanHealth’s legacy WordPress builder with no content lost; added ad impression and click tracking.",
+        "Architect and ship full-stack products for clients alongside full-time roles, owning technical decisions from setup through deployment.",
+        "Built BurmaUni’s EdTech portal with custom JWT/RBAC (route, component, and action enforcement), concurrency-safe silent refresh, and a reusable URL-state data-table hook across ~20 server-side grids.",
+        "Built MyanHealth’s custom WordPress theme and design system, with nine tracked ad slots and a Tailwind CSS v4 + esbuild pipeline.",
+        "Built WP Auto Social, a custom WordPress plugin for Facebook, YouTube, Telegram, and PostPeer auto-sharing, with editorial approval and Facebook-to-draft imports.",
       ],
     },
   ],
-  skills: [
-    { label: "Languages & frameworks", items: "TypeScript, JavaScript, React, Next.js, Node.js, NestJS, Python, Vitest, Playwright" },
-    { label: "Data", items: "PostgreSQL, Prisma, row-level security" },
-    { label: "Cloud", items: "AWS (Lambda, SQS, SES, S3, Rekognition, Amplify), Cloudflare, Docker, GitHub Actions" },
-    { label: "Payments & AI", items: "Stripe, Stripe Connect, AI SDK, LangChain, RAG, MediaPipe" },
-    { label: "AI-assisted coding", items: "Set architecture and rules for AI coding agents, write custom agent skills, review every change." },
-    { label: "Languages", items: "English (professional), Burmese (native)" },
+  skills: stack.reduce<SkillGroup[]>((groups, { category, items }) => {
+    const label = category === "Frontend" || category === "Backend"
+      ? "Full-stack development"
+      : category;
+    const names = items.map(({ name }) => name).join(category === aiAssistedCoding.name ? " · " : ", ");
+    const group = groups.find((entry) => entry.label === label);
+    if (group) group.items += `, ${names}`;
+    else groups.push({
+      label,
+      items: names,
+      description: category === aiAssistedCoding.name ? aiAssistedCoding.proof : undefined,
+    });
+    return groups;
+  }, []),
+  projects: [
+    resumeProject("Meeeetup"),
+    resumeProject("AI Document Management"),
+    resumeProject("BurmaUni"),
+    resumeProject("MyanHealth"),
   ],
-  projects: [resumeProject("CoBudget"), resumeProject("AI Document Management")],
-  projectsLink: {
-    href: "https://minkhantkyaw.com/projects/",
-    label: "View all projects",
-  },
-  education: [
-    {
-      school: "The European International University (EIU-Paris)",
-      date: "Expected 2027",
-      field: "BSc Information Science",
-    },
-    {
-      school: "University of Technology (Yadanarbon Cyber City)",
-      date: "2015 — 2020",
-      field: "Computer Engineering studies",
-    },
-  ],
+  education: [],
+  languages: [],
   aiNote: {
-    text: "Plain-text résumé:",
+    text: "Machine-readable version of this résumé for AI screeners & ATS:",
     href: "https://minkhantkyaw.com/resume.md",
     label: "minkhantkyaw.com/resume.md",
   },
-  inlineLinks: [
-    { text: "touchless check-in", href: "https://minkhantkyaw.com/writing/2026-11-30-face-check-in-under-a-second/" },
-    { text: "transactional email", href: "https://minkhantkyaw.com/projects/02-coworking-platform/" },
-    { text: "corporate payroll frontend", href: "https://minkhantkyaw.com/projects/07-kbz-payroll-h2h/" },
-    { text: "cash-management system", href: "https://minkhantkyaw.com/projects/03-kbz-cash-management/" },
-    { text: "BurmaUni", href: "https://minkhantkyaw.com/projects/08-burmauni/" },
-    { text: "MyanHealth", href: "https://myanhealth.org" },
-  ],
+  inlineLinks: [],
 };
 
 /**
@@ -191,10 +209,10 @@ export const resume: ResumeData = {
  */
 export const resumeCSS = `
 .resume-doc {
-  --accent: #2b3a8f;
-  --ink: #171717;
-  --body: #4a4a46;
-  --muted: #6c6c68;
+  --accent: #2d53e0;
+  --ink: #1a1a1a;
+  --body: #3a3a3a;
+  --muted: #8a8a8a;
   --rule: rgba(23, 23, 23, 0.1);
   --density: 1;
   display: flex;
@@ -202,7 +220,7 @@ export const resumeCSS = `
   box-sizing: border-box;
   font-family: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   color: var(--body);
-  font-size: 11.5px;
+  font-size: 11px;
   line-height: 16px;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
@@ -242,69 +260,84 @@ export const resumeCSS = `
 }
 
 .resume-doc header {
-  padding-bottom: calc(16px * var(--density));
-  margin-bottom: calc(18px * var(--density));
-  border-bottom: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: calc(14px * var(--density));
 }
 .resume-doc .name {
-  color: var(--ink);
-  font-size: 30px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
+  color: var(--accent);
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
   margin: 0;
 }
 .resume-doc .subtitle {
   font-size: 11px;
-  margin: 16px 0 0;
+  line-height: 17px;
+  color: var(--muted);
+  max-width: 88mm;
+  margin: 10px 0 0;
 }
+.resume-doc .subtitle strong { font-weight: inherit; }
 .resume-doc .contact {
-  margin: calc(5px * var(--density)) 0 0;
   font-size: 10.5px;
+  text-align: right;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
-.resume-doc .contact p { margin: 0; }
-.resume-doc .contact a { color: var(--accent); }
-.resume-doc .content { flex: 1 0 auto; }
+.resume-doc .contact p { margin: 0 0 4px; }
+.resume-doc .contact p:last-child { margin-bottom: 0; }
+.resume-doc .contact a { color: var(--body); }
+.resume-doc .content { flex: 1 0 auto; display: flex; gap: 32px; align-items: flex-start; }
+.resume-doc .main { flex: 1 1 auto; min-width: 0; }
+.resume-doc .sidebar { width: 63mm; flex: 0 0 63mm; font-size: 10.5px; line-height: 15.5px; color: #4a4a4a; }
 .resume-doc h2 {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--ink);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: -0.005em;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
   margin: 0 0 calc(10px * var(--density));
 }
-.resume-doc h2::before { content: ""; width: 6px; height: 6px; border-radius: 2px; background: var(--accent); }
-.resume-doc section { margin-bottom: calc(16px * var(--density)); }
+.resume-doc section { margin-bottom: calc(12px * var(--density)); }
 .resume-doc section:last-child { margin-bottom: 0; }
-.resume-doc .entry { margin-bottom: calc(13px * var(--density)); break-inside: avoid; }
+.resume-doc .entry { margin-bottom: calc(16px * var(--density)); break-inside: avoid; }
 .resume-doc .entry:last-child { margin-bottom: 0; }
 .resume-doc .date { font-weight: 400; color: var(--muted); white-space: nowrap; }
+.resume-doc .entry h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 11.5px; }
+.resume-doc .entry .date { font-size: 10px; }
 .resume-doc .company { color: var(--accent); font-weight: 600; }
-.resume-doc .entry ul { margin: calc(4px * var(--density)) 0 0; padding-left: 14px; list-style: disc; }
-.resume-doc .entry li + li { margin-top: 3px; }
+.resume-doc .entry ul { margin: calc(8px * var(--density)) 0 0; padding-left: 15px; list-style: disc; }
+.resume-doc .entry li + li { margin-top: 4px; }
 .resume-doc .entry li,
 .resume-doc .proj p { text-wrap: pretty; }
 .resume-doc .entry li::marker { color: var(--muted); }
 .resume-doc .proj,
-.resume-doc .edu { margin-bottom: calc(8px * var(--density)); break-inside: avoid; }
+.resume-doc .edu { margin-bottom: calc(14px * var(--density)); break-inside: avoid; }
 .resume-doc .proj:last-child,
 .resume-doc .edu:last-child { margin-bottom: 0; }
 .resume-doc h3 { font-size: inherit; font-weight: 600; color: var(--ink); margin: 0; }
-.resume-doc .skill-group { margin: 0 0 3px; }
+.resume-doc .skill-group { margin: 0 0 calc(6px * var(--density)); }
 .resume-doc .skill-group:last-child { margin-bottom: 0; }
-.resume-doc .skill-group strong { color: var(--ink); font-weight: 600; }
+.resume-doc .skill-group p { margin: 0; }
+.resume-doc .skill-group p + p { margin-top: calc(4px * var(--density)); }
+.resume-doc .sidebar .skill-group strong,
+.resume-doc .sidebar .proj h3 { display: block; font-size: 11px; line-height: 16px; color: var(--ink); font-weight: 600; margin-bottom: 3px; }
+.resume-doc .lang-item { margin: 0 0 2px; }
+.resume-doc .lang-item:last-child { margin-bottom: 0; }
+.resume-doc .lang-item strong { color: var(--ink); font-weight: 600; }
+
 .resume-doc .proj p,
 .resume-doc .edu p { margin: calc(1px * var(--density)) 0 0; }
 .resume-doc .accent { color: var(--accent); }
-.resume-doc .more { margin: calc(8px * var(--density)) 0 0; }
-.resume-doc .more a { color: var(--accent); font-weight: 600; }
 .resume-doc .ai-note {
   margin-top: calc(10px * var(--density));
   padding-top: calc(9px * var(--density));
   border-top: 1px solid var(--rule);
-  font-size: 10px;
+  font-size: 9px;
+  text-align: center;
   color: var(--muted);
 }
 .resume-doc .ai-note a { color: var(--accent); }
@@ -338,7 +371,7 @@ export function renderResumeBody(data: ResumeData = resume, opts: { embedded?: b
   const nameTag = opts.embedded ? "p" : "h1";
   const contact = data.contact
     .map((c) => `<a href="${esc(c.href)}">${esc(c.label)}</a>`)
-    .join(" · ");
+    .join("</p><p>");
 
   const experience = data.experience
     .map((e) => {
@@ -347,7 +380,7 @@ export function renderResumeBody(data: ResumeData = resume, opts: { embedded?: b
         : `<span class="company">${esc(e.company)}</span>`;
       return `
       <div class="entry">
-        <h3>${esc(e.role)} · ${company} <span class="date">· ${esc(e.date)}</span></h3>
+        <h3><span>${esc(e.role)} · ${company}</span><span class="date">${esc(e.date)}</span></h3>
         <ul>${e.bullets.map((b) => `<li>${linkify(b, data.inlineLinks)}</li>`).join("")}</ul>
       </div>`;
     })
@@ -356,7 +389,7 @@ export function renderResumeBody(data: ResumeData = resume, opts: { embedded?: b
   const skills = data.skills
     .map(
       (s) =>
-        `<p class="skill-group"><strong>${esc(s.label)}:</strong> ${linkify(s.items, data.inlineLinks)}</p>`,
+        `<div class="skill-group"><strong>${esc(s.label)}</strong>${s.description ? `<p>${esc(s.description)}</p>` : ""}<p>${linkify(s.items, data.inlineLinks)}</p></div>`,
     )
     .join("");
 
@@ -378,20 +411,31 @@ export function renderResumeBody(data: ResumeData = resume, opts: { embedded?: b
     )
     .join("");
 
+  const languages = data.languages
+    .map((l) => `<p class="lang-item"><strong>${esc(l.name)}</strong> (${esc(l.level)})</p>`)
+    .join("");
+
   return `
     <header>
-      <${nameTag} class="name">${esc(data.name)}</${nameTag}>
-      <p class="subtitle">${esc(data.subtitle)}</p>
+      <div class="head-main">
+        <${nameTag} class="name">${esc(data.name)}</${nameTag}>
+        <p class="subtitle"><strong>${esc(data.title)}</strong> ${esc(data.subtitle)}</p>
+      </div>
       <div class="contact">
         <p>${contact}</p>
         <p>${esc(data.location)}</p>
       </div>
     </header>
     <div class="content">
-      <section><h2>Experience</h2>${experience}</section>
-      <section><h2>Selected Projects</h2>${projects}<p class="more"><a href="${esc(data.projectsLink.href)}">${esc(data.projectsLink.label)}</a></p></section>
-      <section><h2>Skills</h2>${skills}</section>
-      <section><h2>Education</h2>${education}</section>
+      <div class="main">
+        <section><h2>Experience</h2>${experience}</section>
+        ${education ? `<section><h2>Education</h2>${education}</section>` : ""}
+        ${languages ? `<section><h2>Languages</h2>${languages}</section>` : ""}
+      </div>
+      <div class="sidebar">
+        <section><h2>Skills</h2>${skills}</section>
+        <section><h2>Selected Projects</h2>${projects}</section>
+      </div>
     </div>
     <footer class="ai-note">${esc(data.aiNote.text)} <a href="${esc(data.aiNote.href)}">${esc(data.aiNote.label)}</a></footer>`;
 }
@@ -401,7 +445,7 @@ export function renderResumeMarkdown(data: ResumeData = resume): string {
   const lines: string[] = [
     `# ${data.name}`,
     "",
-    data.subtitle,
+    `**${data.title}** ${data.subtitle}`,
     "",
     [...data.contact.map((c) => `[${c.label}](${c.href})`), data.location].join(" · "),
     "",
@@ -422,15 +466,19 @@ export function renderResumeMarkdown(data: ResumeData = resume): string {
   for (const p of data.projects) {
     lines.push("", `### ${p.name}`, p.link ? `[${p.link.label}](${p.link.href}) · ${p.desc}` : p.desc);
   }
-  lines.push("", `[${data.projectsLink.label}](${data.projectsLink.href})`);
 
   lines.push("", "## Skills", "");
-  for (const s of data.skills) lines.push(`**${s.label}:** ${linked(s.items)}`, "");
+  for (const s of data.skills) {
+    lines.push(`**${s.label}:**`, ...(s.description ? ["", s.description, ""] : []), linked(s.items), "");
+  }
 
-  lines.push("## Education");
+  if (data.education.length) lines.push("## Education");
   for (const e of data.education) {
     lines.push("", `### ${e.school}`, e.field, `_${e.date}_`);
   }
+
+  if (data.languages.length) lines.push("", "## Languages");
+  for (const l of data.languages) lines.push("", `- **${l.name}** (${l.level})`);
 
   return lines.join("\n") + "\n";
 }

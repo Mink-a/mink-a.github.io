@@ -13,6 +13,12 @@ export interface Capability {
   tools: string[];
 }
 
+export const aiAssistedCoding: Capability = {
+  name: "AI-assisted coding",
+  proof: "About 80% of my code is AI-written, inside a strong harness of agent rules, custom skills and review. The decisions and the taste stay mine.",
+  tools: ["Claude Code", "Codex", "Cursor", "Copilot", "omp"],
+};
+
 export const capabilities: Capability[] = [
   {
     name: "Frontend",
@@ -44,11 +50,7 @@ export const capabilities: Capability[] = [
     href: "/projects/14-ai-document-management/",
     tools: ["LangChain", "ChromaDB", "MediaPipe", "AI SDK"],
   },
-  {
-    name: "AI-assisted coding",
-    proof: "About 80% of my code is AI-written, inside a strong harness of agent rules, custom skills and review. The decisions and the taste stay mine.",
-    tools: ["Claude Code", "Codex", "Cursor", "Copilot", "omp"],
-  },
+  aiAssistedCoding,
   {
     name: "Product & design",
     proof: "I design before I build: this site's tokens, components and Burmese type rules came first.",
